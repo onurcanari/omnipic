@@ -1,24 +1,28 @@
 <!doctype html>
 <html lang="tr">
-<head><meta charset="utf-8"><title>Omnipic</title><link rel="stylesheet" href="popup.css"></head>
+<head>
+  <meta charset="utf-8">
+  <title>Omnipic</title>
+  <link rel="stylesheet" href="../src/lib/theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
 <body>
-  <header>
-    <img id="preview" alt="Profil fotoğrafı">
-    <div>
-      <h1>Omnipic</h1>
-      <label class="file">Fotoğraf seç<input id="file" type="file" accept="image/*"></label>
-    </div>
+  <header class="top">
+    <div class="brand"><img src="../icons/icon48.png" alt="" width="22" height="22"><span>Omnipic</span></div>
+    <button class="btn ghost icon" id="openSettings" aria-label="Ayarlar ve platformlar" title="Ayarlar ve platformlar"></button>
   </header>
-  <div class="section">Otomatik (API)</div>
-  <ul id="api"></ul>
-  <div class="section">Tek tık onaylı</div>
-  <ul id="automation"></ul>
-  <div class="section">Ayar sayfasını aç</div>
-  <ul id="manual"></ul>
-  <footer>
-    <a href="#" id="settings">Ayarlar</a>
-    <button id="syncAll" class="primary">API'leri senkronla</button>
-  </footer>
+
+  <main id="main">
+    <!-- Photo: empty state, current photo, or crop editor -->
+    <section id="photo" aria-label="Profil fotoğrafı"></section>
+
+    <section id="platforms" aria-label="Platformlar"></section>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" class="sr-only" tabindex="-1" aria-hidden="true">
+  <div id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="popup.js"></script>
 </body>
 </html>

@@ -76,7 +76,7 @@
           const next = steps.slice(i + 1).find((s) => s.file);
           if (next && findFileInput(next.file, next.pick)) continue;
         }
-        setMsg(`Adım ${i + 1}/${steps.length}…`);
+        setMsg('Fotoğraf penceresi açılıyor…', 'run', i / steps.length);
         const el = await waitFor(() => findTarget(step), step.optional ? 3000 : 10_000);
         if (!el) {
           if (step.optional) continue;
@@ -88,7 +88,7 @@
       }
 
       if (step.file) {
-        setMsg('Fotoğraf seçiliyor…');
+        setMsg('Fotoğraf seçiliyor…', 'run', i / steps.length);
         const input = await waitFor(() => findFileInput(step.file, step.pick), 10_000);
         if (!input) throw new Error('Dosya alanı bulunamadı.');
         const dt = new DataTransfer();
@@ -102,7 +102,7 @@
       }
 
       if (step.save) {
-        setMsg('Kaydediliyor…');
+        setMsg('Kaydediliyor…', 'run', i / steps.length);
         let clicked = 0;
         for (let n = 0; n < 4; n++) {
           const btn = await waitFor(() => {
@@ -137,43 +137,85 @@
     const shadow = host.attachShadow({ mode: 'open' });
     shadow.innerHTML = `
       <style>
-        .card{font:14px/1.4 system-ui,sans-serif;background:#fff;color:#111;border-radius:12px;
-              box-shadow:0 8px 30px rgba(0,0,0,.25);padding:16px;width:300px;border:1px solid #e5e7eb}
-        .row{display:flex;gap:12px;align-items:center}
-        img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
-        .btns{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
-        button{font:inherit;border-radius:8px;padding:6px 14px;cursor:pointer;border:1px solid #d1d5db;background:#fff;color:#111}
-        .primary{background:#2563eb;color:#fff;border-color:#2563eb}
-        .msg{margin-top:10px;color:#374151}
-        .err{color:#b91c1c}
+        :host { all: initial; }
+        .card { --accent:#4f46e5; --fg:#18181b; --fg2:#52525b; --bg:#fff; --line:#e4e4e7; --soft:#f4f4f5;
+          font:14px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--fg); background:var(--bg);
+          width:320px; border-radius:14px; border:1px solid var(--line); box-shadow:0 12px 40px rgba(0,0,0,.18);
+          overflow:hidden; animation:in .18s ease-out; }
+        @media (prefers-color-scheme: dark) { .card { --accent:#818cf8; --fg:#f4f4f5; --fg2:#c4c4cc; --bg:#1a1a1e; --line:#2e2e34; --soft:#232328; } }
+        @keyframes in { from { opacity:0; transform:translateY(-6px); } }
+        @media (prefers-reduced-motion: reduce) { .card, .bar i { animation:none; transition:none; } }
+        .head { display:flex; align-items:center; justify-content:space-between; padding:10px 12px 0 16px; font-size:12px; font-weight:600; color:var(--fg2); }
+        .x { all:unset; cursor:pointer; width:28px; height:28px; display:grid; place-items:center; border-radius:8px; color:var(--fg2); font-size:18px; }
+        .x:hover { background:var(--soft); }
+        .main { display:flex; gap:14px; align-items:center; padding:8px 16px 0; }
+        img { width:56px; height:56px; border-radius:50%; object-fit:cover; flex:none; background:var(--soft); }
+        .q { font-weight:600; font-size:15px; line-height:1.3; }
+        .sub { color:var(--fg2); font-size:13px; margin-top:2px; }
+        .bar { height:4px; background:var(--soft); margin:14px 16px 0; border-radius:4px; overflow:hidden; display:none; }
+        .bar i { display:block; height:100%; width:0; background:var(--accent); transition:width .3s; }
+        .msg { margin:10px 16px 0; font-size:13px; color:var(--fg2); min-height:0; }
+        .msg:empty { display:none; }
+        .err { color:#b91c1c; } @media (prefers-color-scheme: dark) { .err { color:#f87171; } }
+        .ok { color:#15803d; } @media (prefers-color-scheme: dark) { .ok { color:#4ade80; } }
+        .btns { display:flex; gap:8px; padding:14px 16px 16px; justify-content:flex-end; }
+        button.b { all:unset; box-sizing:border-box; height:36px; padding:0 16px; border-radius:8px; cursor:pointer; font-weight:500;
+          border:1px solid var(--line); display:inline-flex; align-items:center; color:var(--fg); }
+        button.b:hover { background:var(--soft); }
+        button.b:focus-visible, .x:focus-visible { box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+        button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+        button.primary:hover { filter:brightness(1.08); background:var(--accent); }
+        button[disabled] { opacity:.5; cursor:default; }
       </style>
-      <div class="card">
-        <div class="row"><img id="thumb" alt=""><div><b>Omnipic</b><br><span id="q"></span></div></div>
-        <div class="msg" id="msg"></div>
-        <div class="btns"><button id="cancel">İptal</button><button id="go" class="primary">Yükle</button></div>
+      <div class="card" role="dialog" aria-labelledby="q" aria-describedby="sub">
+        <div class="head"><span>Omnipic</span><button class="x" id="x" aria-label="Kapat">×</button></div>
+        <div class="main"><img id="thumb" alt=""><div><div class="q" id="q"></div><div class="sub" id="sub"></div></div></div>
+        <div class="bar" id="bar"><i id="fill"></i></div>
+        <div class="msg" id="msg" role="status" aria-live="polite"></div>
+        <div class="btns"><button class="b" id="cancel">Vazgeç</button><button class="b primary" id="go">Yükle</button></div>
       </div>`;
     document.documentElement.appendChild(host);
     const $ = (x) => shadow.getElementById(x);
-    $('q').textContent = `Bu fotoğraf ${name} profiline yüklensin mi?`;
-    const setMsg = (text, isErr = false) => { $('msg').textContent = text; $('msg').className = isErr ? 'msg err' : 'msg'; };
+    $('q').textContent = `${name} fotoğrafını güncelle`;
+    $('sub').textContent = 'Fotoğrafın bu hesaba yüklenecek.';
+    let finished = false;
+    const setMsg = (text, kind = 'run', fraction) => {
+      $('msg').textContent = text;
+      $('msg').className = `msg ${kind === 'error' ? 'err' : kind === 'ok' ? 'ok' : ''}`;
+      if (fraction != null) { $('bar').style.display = 'block'; $('fill').style.width = `${Math.max(8, fraction * 100)}%`; }
+    };
+    const close = () => { host.remove(); document.removeEventListener('keydown', onKey, true); };
+    const cancel = () => { if (!finished) report(false, 'cancelled'); finished = true; close(); };
+    const onKey = (e) => { if (e.key === 'Escape' && !$('go').disabled) cancel(); };
+    document.addEventListener('keydown', onKey, true);
 
-    photoFile().then(({ dataUrl }) => { $('thumb').src = dataUrl; }).catch((e) => setMsg(e.message, true));
+    photoFile().then(({ dataUrl }) => { $('thumb').src = dataUrl; }).catch((e) => setMsg(e.message, 'error'));
+    $('cancel').addEventListener('click', () => (finished ? close() : cancel()));
+    $('x').addEventListener('click', () => (finished ? close() : cancel()));
+    setTimeout(() => $('go').focus(), 50);
 
-    $('cancel').addEventListener('click', () => { report(false, 'Kullanıcı iptal etti.'); host.remove(); });
     $('go').addEventListener('click', async () => {
       $('go').disabled = true;
       $('cancel').disabled = true;
+      $('go').textContent = 'Yükleniyor…';
       document.documentElement.setAttribute('data-omnipic-armed', '');
       document.addEventListener('click', blockPicker, true);
       try {
         const { file } = await photoFile();
         await runRecipe(recipe, file, setMsg);
-        setMsg('Fotoğraf yüklendi. Sayfada görünüyorsa işlem tamam.');
+        finished = true;
+        setMsg('Fotoğrafın güncellendi.', 'ok', 1);
+        $('sub').textContent = 'Değişikliğin sayfada görünmesi birkaç saniye sürebilir.';
         report(true, `${name} fotoğrafı güncellendi.`);
-        setTimeout(() => host.remove(), 3000);
+        $('go').style.display = 'none';
+        $('cancel').disabled = false;
+        $('cancel').textContent = 'Kapat';
+        setTimeout(close, 3500);
       } catch (e) {
-        setMsg(`${e.message} Fotoğrafı elle seçip kaydedebilirsin.`, true);
-        report(false, `${name} otomasyonu: ${e.message}`);
+        finished = true;
+        setMsg(`${e.message} Sayfa tasarımı değişmiş olabilir. Fotoğrafı elle seçip kaydedebilirsin.`, 'error');
+        report(false, `Otomatik yükleme tamamlanamadı: ${e.message}`);
+        $('go').style.display = 'none';
         $('cancel').disabled = false;
         $('cancel').textContent = 'Kapat';
       } finally {

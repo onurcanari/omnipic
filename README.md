@@ -53,9 +53,20 @@ bsky.app'te **Ayarlar > Gizlilik ve güvenlik > Uygulama şifreleri** ile yeni b
 Kurulum yok, sadece o sitede oturumun açık olmalı. Popup'ta **Senkronla** deyince ilgili ayar sayfası yeni sekmede açılır, sağ üstte bir panel çıkar. **Yükle**'ye bastığında eklenti fotoğraf penceresini açar, dosyayı seçer ve kaydeder. İşletim sisteminin dosya seçme penceresi açılmaz, eklenti dosyayı doğrudan verir. Bir adım bulunamazsa panel bunu söyler, işlemi elle bitirebilirsin.
 
 ## Kullanım
-1. Araç çubuğundaki Omnipic simgesine tıkla, **Fotoğraf seç**.
-2. **API'leri senkronla** kurulumu yapılmış bütün API platformlarını aynı anda günceller.
-3. Otomasyonlu platformlar için satırındaki **Senkronla**, diğerleri için **Aç** düğmesini kullan.
+1. İlk kurulumda açılan sayfada kullandığın platformları seç. Kurulum isteyenlerin adımları aynı sayfada açılır, yazdıkça kaydedilir.
+2. Araç çubuğundaki Omnipic simgesine tıkla, fotoğrafını seç ya da sürükleyip bırak.
+3. Kırpma ekranında fotoğrafı sürükleyerek ortala, kaydırıcıyla yakınlaştır, **Kaydet** de. Fotoğraf çok küçükse uyarı çıkar.
+4. **Her yerde güncelle**’ye bas. API’li platformlar arka planda aynı anda güncellenir. Tek tık onaylı olanların sekmeleri sırayla açılır, her birinde **Yükle**’ye basarsın. Başarılı olan sekme kendiliğinden kapanır ve sıradaki açılır.
+5. Her platformun durumu listede görünür: Güncel, Eski fotoğraf, Sekmede onayını bekliyor, Güncellenemedi (nedeniyle birlikte).
+
+| Fotoğraf seç | Kırp | Güncelleniyor | Hepsi güncel | Koyu tema |
+|---|---|---|---|---|
+| ![](docs/screenshots/popup-empty.png) | ![](docs/screenshots/popup-crop.png) | ![](docs/screenshots/popup-running.png) | ![](docs/screenshots/popup-done.png) | ![](docs/screenshots/popup-dark.png) |
+
+Kurulum sayfası ve sitede çıkan onay paneli:
+
+![](docs/screenshots/setup.png)
+![](docs/screenshots/panel.png)
 
 ## Riskler ve sınırlar
 - **Kırılganlık:** Otomasyon sitelerin HTML yapısına bağlıdır ve site arayüzü değişince bozulur. Bütün site adımları tek dosyada, `src/content/recipes.js` içinde durur. Tarifler sahte sayfalarla test edildi, gerçek sitelerde ilk kullanımda ayar gerekebilir.
@@ -67,7 +78,7 @@ Kurulum yok, sadece o sitede oturumun açık olmalı. Popup'ta **Senkronla** dey
 ## Geliştirme
 ```
 npm test          # sağlayıcı birim testleri (Node 20+)
-npm run test:e2e  # gerçek Chromium'da eklentiyi yükler; popup'ı ve LinkedIn, Facebook, GitHub, X akışlarını sahte sayfalarda test eder (Playwright gerekir)
+npm run test:e2e  # gerçek Chromium'da eklentiyi yükler; kurulum, kırpma, "Her yerde güncelle" sırası ve iptal akışını LinkedIn, Facebook, X, GitHub sahte sayfalarında test eder, docs/screenshots'ı yeniler (Playwright gerekir)
 npm run zip       # mağazaya yüklenecek zip
 ```
 
@@ -80,7 +91,7 @@ src/providers/           API sağlayıcıları + automation.js (sekme açıp bet
 src/content/recipes.js   site başına otomasyon adımları
 src/content/automation.js onay paneli + tarif motoru
 src/content/page-hook.js sitenin dosya seçiciyi açmasını engeller (MAIN world)
-popup/  options/         arayüz
+popup/  options/         arayüz (ortak tasarım değişkenleri: src/lib/theme.css, yardımcılar: src/lib/ui.js)
 test/                    birim ve uçtan uca testler
 ```
 

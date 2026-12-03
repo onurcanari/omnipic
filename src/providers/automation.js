@@ -40,5 +40,5 @@ export async function sync({ platform }) {
     func: (id, name) => globalThis.omnipicStart(id, name),
     args: [platform.id, platform.name],
   });
-  return { pending: true, message: `${platform.name} sekmesinde onayını bekliyor.` };
+  return { pending: true, tabId: tab.id, message: 'Sekmede onayını bekliyor.' };
 }
