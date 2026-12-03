@@ -4,13 +4,16 @@ import { dataUrlToBlob } from './lib/image.js';
 import * as slack from './providers/slack.js';
 import * as microsoft from './providers/microsoft.js';
 import * as gravatar from './providers/gravatar.js';
-import * as linkedin from './providers/linkedin.js';
+import * as mastodon from './providers/mastodon.js';
+import * as bluesky from './providers/bluesky.js';
+import * as automation from './providers/automation.js';
 
-const PROVIDERS = { slack, microsoft, gravatar, linkedin };
+const API_PROVIDERS = { slack, microsoft, gravatar, mastodon, bluesky };
+const providerFor = (platform) => (platform.kind === 'automation' ? automation : API_PROVIDERS[platform.id]);
 
 async function syncOne(id) {
   const platform = getPlatform(id);
-  const provider = PROVIDERS[id];
+  const provider = platform && providerFor(platform);
   if (!platform || !provider) throw new Error(`Bilinmeyen platform: ${id}`);
 
   const [settings, photo] = await Promise.all([getSettings(), getPhoto()]);
@@ -25,7 +28,7 @@ async function syncOne(id) {
   await setStatus(id, { state: 'running', message: 'Güncelleniyor…' });
   try {
     const blob = await dataUrlToBlob(photo.dataUrl);
-    const result = await provider.sync({ blob, settings, photo });
+    const result = await provider.sync({ blob, settings, photo, platform });
     const status = result && result.pending
       ? { state: 'pending', message: result.message }
       : { state: 'ok', message: result || 'Güncellendi.' };
@@ -65,8 +68,9 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       case 'syncAll': return syncAll();
       case 'openManual': return openManual(msg.id);
       case 'automationResult':
-        // Only trust results coming from our own content script on LinkedIn.
-        if (sender.id !== chrome.runtime.id || !sender.url?.startsWith('https://www.linkedin.com/')) return null;
+        // Only trust results from our own content script on that platform's site.
+        if (sender.id !== chrome.runtime.id) return null;
+        if (!getPlatform(msg.id) || !automation.hostAllowed(getPlatform(msg.id), sender.url)) return null;
         await setStatus(msg.id, { state: msg.ok ? 'ok' : 'error', message: msg.message });
         return null;
       default: return null;

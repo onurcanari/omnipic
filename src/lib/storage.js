@@ -2,6 +2,11 @@
 
 const DEFAULT_SETTINGS = {
   slackToken: '',
+  mastodonInstance: '',
+  mastodonToken: '',
+  bskyHandle: '',
+  bskyAppPassword: '',
+  bskyService: '',
   msClientId: '',
   gravatarClientId: '',
   gravatarEmail: '',

@@ -2,19 +2,51 @@
   "manifest_version": 3,
   "name": "Image Sync",
   "short_name": "Image Sync",
-  "version": "0.1.0",
-  "description": "Profil fotoğrafını tek yerden Slack, Microsoft 365, Gravatar, LinkedIn ve diğer platformlarda güncelle.",
-  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
-  "action": { "default_popup": "popup/popup.html", "default_title": "Image Sync" },
+  "version": "0.2.0",
+  "description": "Profil fotoğrafını tek yerden Slack, Microsoft 365, Gravatar, Mastodon, Bluesky, LinkedIn, Facebook, Instagram, X ve daha fazlasında güncelle.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Image Sync"
+  },
   "options_page": "options/options.html",
-  "background": { "service_worker": "src/background.js", "type": "module" },
-  "permissions": ["storage", "unlimitedStorage", "identity", "scripting", "tabs", "downloads"],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "identity",
+    "scripting",
+    "tabs",
+    "downloads"
+  ],
   "host_permissions": [
     "https://slack.com/*",
     "https://graph.microsoft.com/*",
     "https://login.microsoftonline.com/*",
     "https://api.gravatar.com/*",
     "https://public-api.wordpress.com/*",
-    "https://www.linkedin.com/*"
+    "https://bsky.social/*",
+    "https://*.bsky.network/*",
+    "https://www.linkedin.com/*",
+    "https://*.facebook.com/*",
+    "https://www.instagram.com/*",
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://github.com/*",
+    "https://*.reddit.com/*",
+    "https://*.pinterest.com/*",
+    "https://www.tiktok.com/*",
+    "https://discord.com/*",
+    "https://web.whatsapp.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
   ]
 }

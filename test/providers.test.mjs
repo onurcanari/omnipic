@@ -73,3 +73,48 @@ test('cached token is reused until expiry', async () => {
   await g.sync({ blob, settings: { gravatarClientId: 'gid' } });
   assert.equal(globalThis.lastAuthUrl, null);
 });
+
+test('mastodon PATCHes update_credentials with avatar', async () => {
+  const m = await import('../src/providers/mastodon.js');
+  await m.sync({ blob, settings: { mastodonInstance: 'mastodon.social', mastodonToken: 'mt' } });
+  assert.equal(calls[0].url, 'https://mastodon.social/api/v1/accounts/update_credentials');
+  assert.equal(calls[0].init.method, 'PATCH');
+  assert.equal(calls[0].init.headers.Authorization, 'Bearer mt');
+  assert.ok(calls[0].init.body.get('avatar') instanceof Blob);
+});
+
+test('bluesky logs in, uploads blob, keeps existing profile fields', async () => {
+  const b = await import('../src/providers/bluesky.js');
+  const blobRef = { $type: 'blob', ref: { $link: 'bafy' }, mimeType: 'image/jpeg', size: 3 };
+  globalThis.fetch = async (url, init = {}) => {
+    calls.push({ url: String(url), init });
+    const u = new URL(url);
+    const m = u.pathname.replace('/xrpc/', '');
+    if (m === 'com.atproto.server.createSession') return Response.json({ accessJwt: 'jwt', did: 'did:plc:me',
+      didDoc: { service: [{ id: '#atproto_pds', serviceEndpoint: 'https://pds.example' }] } });
+    if (m === 'com.atproto.repo.uploadBlob') return Response.json({ blob: blobRef });
+    if (m === 'com.atproto.repo.getRecord') return Response.json({ cid: 'cid1', value: { $type: 'app.bsky.actor.profile', displayName: 'Onur', description: 'bio' } });
+    if (m === 'com.atproto.repo.putRecord') return Response.json({ uri: 'at://x', cid: 'cid2' });
+    return new Response('{}', { status: 404 });
+  };
+  await b.sync({ blob, settings: { bskyHandle: '@me.bsky.social', bskyAppPassword: 'app-pw' } });
+  assert.equal(JSON.parse(calls[0].init.body).identifier, 'me.bsky.social');
+  assert.equal(new URL(calls[1].url).origin, 'https://pds.example');
+  const put = JSON.parse(calls[3].init.body);
+  assert.equal(put.swapRecord, 'cid1');
+  assert.equal(put.record.displayName, 'Onur');
+  assert.equal(put.record.description, 'bio');
+  assert.deepEqual(put.record.avatar, blobRef);
+});
+
+test('every automation platform has a recipe and matching hosts', async () => {
+  const { PLATFORMS } = await import('../src/lib/platforms.js');
+  await import('../src/content/recipes.js');
+  for (const p of PLATFORMS.filter((x) => x.kind === 'automation')) {
+    const r = globalThis.IMAGE_SYNC_RECIPES[p.id];
+    assert.ok(r, `recipe for ${p.id}`);
+    assert.deepEqual(r.hosts, p.hosts, `hosts for ${p.id}`);
+    assert.ok(r.steps.some((s) => s.file), `file step for ${p.id}`);
+    assert.ok(p.hosts.includes(new URL(p.url).host), `url host for ${p.id}`);
+  }
+});

@@ -12,16 +12,19 @@ import https from 'node:https';
 import { execFileSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const mock = fs.readFileSync(path.join(root, 'test/mock-linkedin.html'), 'utf8');
+const MOCKS = {
+  'www.linkedin.com': 'linkedin', 'www.facebook.com': 'facebook', 'github.com': 'github', 'x.com': 'x',
+};
+const mockFor = (host) => fs.readFileSync(path.join(root, 'test/mocks', `${MOCKS[host]}.html`), 'utf8');
 const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'imgsync-'));
 
 // Serve the mock over HTTPS and point www.linkedin.com at it, so the real
 // extension code (chrome.tabs.create + chrome.scripting) runs unchanged.
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'imgsync-cert-'));
-execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=www.linkedin.com',
+execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=mock',
   '-keyout', path.join(tmp, 'k.pem'), '-out', path.join(tmp, 'c.pem')], { stdio: 'ignore' });
 const server = https.createServer({ key: fs.readFileSync(path.join(tmp, 'k.pem')), cert: fs.readFileSync(path.join(tmp, 'c.pem')) },
-  (req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(mock); });
+  (req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(mockFor(req.headers.host.split(':')[0])); });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
 
@@ -30,7 +33,7 @@ const ctx = await chromium.launchPersistentContext(userDataDir, {
   channel: 'chromium',
   ignoreHTTPSErrors: true,
   args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`,
-    `--host-resolver-rules=MAP www.linkedin.com:443 127.0.0.1:${port}`, '--ignore-certificate-errors', '--no-proxy-server'],
+    `--host-resolver-rules=${Object.keys(MOCKS).map((h) => `MAP ${h}:443 127.0.0.1:${port}`).join(',')}`, '--ignore-certificate-errors', '--no-proxy-server'],
 });
 try {
   let [sw] = ctx.serviceWorkers();
@@ -57,22 +60,26 @@ try {
   console.log('ok popup: photo cropped to', dims.join('x'));
 
   const rows = await popup.locator('li').count();
-  assert.equal(rows, 9);
+  assert.equal(rows, 17);
   assert.match(await popup.locator('#api li').first().innerText(), /Kurulum gerekli/);
-  console.log('ok popup: 9 platforms listed, API ones ask for setup');
+  console.log('ok popup: 17 platforms listed, API ones ask for setup');
   await popup.screenshot({ path: path.join(root, 'test/popup.png') });
 
-  const tabPromise = ctx.waitForEvent('page');
-  const res = await popup.evaluate(() => chrome.runtime.sendMessage({ type: 'sync', id: 'linkedin' }));
-  assert.equal(res.value.state, 'pending', JSON.stringify(res));
-  const li = await tabPromise;
-  await li.locator('#go').click();
-  await li.waitForFunction(() => window.result, null, { timeout: 30000 });
-  const result = await li.evaluate(() => window.result);
-  assert.equal(result.type, 'image/jpeg');
-  assert.ok(result.size > 1000);
-  await popup.waitForFunction(async () => (await chrome.storage.local.get('statuses')).statuses?.linkedin?.state === 'ok');
-  console.log('ok linkedin: uploaded', result, 'and status is ok');
+  for (const id of ['linkedin', 'facebook', 'github', 'x']) {
+    const tabPromise = ctx.waitForEvent('page');
+    const res = await popup.evaluate((pid) => chrome.runtime.sendMessage({ type: 'sync', id: pid }), id);
+    assert.equal(res.value.state, 'pending', `${id}: ${JSON.stringify(res)}`);
+    const tab = await tabPromise;
+    await tab.locator('#image-sync-panel #go').click();
+    await tab.waitForFunction(() => window.result, null, { timeout: 40000 });
+    const result = await tab.evaluate(() => window.result);
+    assert.equal(result.type, 'image/jpeg', id);
+    assert.ok(result.size > 1000, id);
+    if (id === 'x') assert.equal(result.input, 'avatar');
+    await popup.waitForFunction(async (pid) => (await chrome.storage.local.get('statuses')).statuses?.[pid]?.state === 'ok', id);
+    console.log(`ok ${id}: uploaded`, JSON.stringify(result), 'and status is ok');
+    await tab.close();
+  }
 } finally {
   await ctx.close();
   server.close();

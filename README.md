@@ -9,8 +9,10 @@ Fotoğrafı bir kere seçersin. Eklenti onu kare olarak kırpar (en fazla 1024×
 | Slack | Resmi API (`users.setPhoto`) | Kendi Slack uygulamanın user token'ı |
 | Microsoft 365 (Teams, Outlook) | Microsoft Graph (`PUT /me/photo/$value`) | Entra ID uygulama kaydı (client ID) |
 | Gravatar | Gravatar REST API v3 (`POST /v3/me/avatars`) | Gravatar geliştirici uygulaması (client ID) |
-| LinkedIn | Açık oturumunda arayüz otomasyonu, **tek tık onaylı** | Gerekmez |
-| GitHub, Google, X, Facebook, Instagram | Ayar sayfasını açar ve fotoğrafı indirir | Gerekmez |
+| Mastodon | Resmi API (`PATCH /api/v1/accounts/update_credentials`) | Sunucu adresi + `write:accounts` token'ı |
+| Bluesky | AT Protocol (`uploadBlob` + profil kaydı) | Kullanıcı adı + uygulama şifresi |
+| LinkedIn, Facebook, Instagram, X, GitHub, Reddit, Pinterest, TikTok, Discord, WhatsApp Web | Açık oturumunda arayüz otomasyonu, **tek tık onaylı** | Gerekmez |
+| Google (YouTube, Gmail), Telegram | Ayar sayfasını açar ve fotoğrafı indirir | Gerekmez |
 
 Şifre saklanmaz, sunucu yoktur. Token'lar ve fotoğraf sadece tarayıcının `chrome.storage.local` alanında durur.
 
@@ -41,24 +43,31 @@ Not: Graph'ta fotoğraf güncelleme iş/okul hesaplarında çalışır, kişisel
 1. https://gravatar.com/developers adresinde yeni uygulama oluştur, redirect URL olarak eklentinin yönlendirme adresini ekle.
 2. Client ID'yi ayarlara yapıştır. İstersen fotoğrafın atanacağı e-posta adresini de gir.
 
-### LinkedIn
-Kurulum yok. LinkedIn'de oturumun açık olmalı. Popup'ta **Senkronla** deyince profilin yeni sekmede açılır, sağ üstte bir panel çıkar. **Yükle**'ye bastığında eklenti fotoğraf penceresini açar, dosyayı seçer ve kaydeder. Bir adım bulunamazsa panel bunu söyler, işlemi elle bitirebilirsin.
+### Mastodon
+Sunucunda **Tercihler > Geliştirme > Yeni uygulama**, sadece `write:accounts` iznini seç, erişim token'ını ve sunucu adresini ayarlara yapıştır. Kaydederken tarayıcı o sunucuya erişim izni ister.
+
+### Bluesky
+bsky.app'te **Ayarlar > Gizlilik ve güvenlik > Uygulama şifreleri** ile yeni bir şifre oluştur. Kullanıcı adınla birlikte ayarlara gir. Ana şifreni kullanma. Profilindeki isim, açıklama ve kapak fotoğrafı korunur, sadece avatar değişir.
+
+### Otomasyonlu platformlar (LinkedIn, Facebook, Instagram, X, GitHub, Reddit, Pinterest, TikTok, Discord, WhatsApp Web)
+Kurulum yok, sadece o sitede oturumun açık olmalı. Popup'ta **Senkronla** deyince ilgili ayar sayfası yeni sekmede açılır, sağ üstte bir panel çıkar. **Yükle**'ye bastığında eklenti fotoğraf penceresini açar, dosyayı seçer ve kaydeder. İşletim sisteminin dosya seçme penceresi açılmaz, eklenti dosyayı doğrudan verir. Bir adım bulunamazsa panel bunu söyler, işlemi elle bitirebilirsin.
 
 ## Kullanım
 1. Araç çubuğundaki Image Sync simgesine tıkla, **Fotoğraf seç**.
-2. **API'leri senkronla** Slack, Microsoft ve Gravatar'ı aynı anda günceller.
-3. LinkedIn için satırındaki **Senkronla**, diğerleri için **Aç** düğmesini kullan.
+2. **API'leri senkronla** kurulumu yapılmış bütün API platformlarını aynı anda günceller.
+3. Otomasyonlu platformlar için satırındaki **Senkronla**, diğerleri için **Aç** düğmesini kullan.
 
 ## Riskler ve sınırlar
-- **Kırılganlık:** LinkedIn otomasyonu sayfanın HTML yapısına bağlıdır. LinkedIn arayüzü değişince bozulur. Seçiciler `src/content/linkedin.js` dosyasının başındaki `SEL` nesnesinde toplu durur.
-- **Kullanım şartları:** LinkedIn, Facebook ve Instagram'ın kullanım şartları otomasyonu kısıtlar. Bu yüzden eklenti her yüklemeden önce kullanıcıdan tek tık onay alır ve arka planda kendiliğinden işlem yapmaz. Facebook ve Instagram'da şimdilik otomasyon yok, sadece ayar sayfası açılıyor.
-- **Token'lar:** Slack token'ı ve OAuth token'ları tarayıcıda şifrelenmeden saklanır (Chrome eklentilerinde standart durum). Microsoft ve Gravatar token'ları kısa ömürlüdür, süre dolunca yeniden giriş istenir.
+- **Kırılganlık:** Otomasyon sitelerin HTML yapısına bağlıdır ve site arayüzü değişince bozulur. Bütün site adımları tek dosyada, `src/content/recipes.js` içinde durur. Tarifler sahte sayfalarla test edildi, gerçek sitelerde ilk kullanımda ayar gerekebilir.
+- **Kullanım şartları:** LinkedIn, Facebook, Instagram, X, TikTok ve diğerlerinin kullanım şartları otomasyonu kısıtlar. Bu yüzden eklenti her yüklemeden önce kullanıcıdan tek tık onay alır ve arka planda kendiliğinden hiçbir siteye dokunmaz. Mağaza incelemesinde bu kısım sorun çıkarabilir.
+- **Google ve Telegram:** Google profil fotoğrafı penceresi başka bir alan adından gelen bir iframe içinde açılıyor, Telegram'ın da resmi kullanıcı API'si (MTProto) tarayıcıdan kullanmak için ağır. İkisi şimdilik "ayar sayfasını aç" modunda.
+- **Token'lar:** Slack, Mastodon token'ları, Bluesky uygulama şifresi ve OAuth token'ları tarayıcıda şifrelenmeden saklanır (Chrome eklentilerinde standart durum). Microsoft ve Gravatar token'ları kısa ömürlüdür, süre dolunca yeniden giriş istenir.
 - **Chrome Web Store:** Yayınlarken `tabs`, `scripting`, `downloads` ve LinkedIn host izninin gerekçesini mağaza formunda açıklaman gerekir. Gizlilik politikası sayfası da istenir.
 
 ## Geliştirme
 ```
 npm test          # sağlayıcı birim testleri (Node 20+)
-npm run test:e2e  # gerçek Chromium'da eklentiyi yükler, popup ve LinkedIn akışını sahte sayfada test eder (Playwright gerekir)
+npm run test:e2e  # gerçek Chromium'da eklentiyi yükler; popup'ı ve LinkedIn, Facebook, GitHub, X akışlarını sahte sayfalarda test eder (Playwright gerekir)
 npm run zip       # mağazaya yüklenecek zip
 ```
 
@@ -67,15 +76,16 @@ npm run zip       # mağazaya yüklenecek zip
 manifest.json
 src/background.js        servis çalışanı: senkron, durumlar, mesajlar
 src/lib/                 platform listesi, OAuth, depolama
-src/providers/           slack, microsoft, gravatar, linkedin
-src/content/linkedin.js  LinkedIn sayfasına enjekte edilen onay paneli + otomasyon
+src/providers/           API sağlayıcıları + automation.js (sekme açıp betikleri enjekte eder)
+src/content/recipes.js   site başına otomasyon adımları
+src/content/automation.js onay paneli + tarif motoru
+src/content/page-hook.js sitenin dosya seçiciyi açmasını engeller (MAIN world)
 popup/  options/         arayüz
 test/                    birim ve uçtan uca testler
 ```
 
 ### Yeni platform eklemek
-1. `src/lib/platforms.js` içine kayıt ekle (`api`, `automation` veya `manual`).
-2. API veya otomasyon için `src/providers/<id>.js` yaz ve `src/background.js` içindeki `PROVIDERS`'a ekle.
-3. Gerekirse `manifest.json` içindeki `host_permissions`'a alan adını ekle.
+- **Otomasyon:** `src/lib/platforms.js` içine `kind: 'automation'` kaydı (url, hosts), `src/content/recipes.js` içine adımları ekle, alan adını `manifest.json` > `host_permissions`'a yaz.
+- **API:** `src/providers/<id>.js` yaz, `src/background.js` içindeki `API_PROVIDERS`'a ve `platforms.js`'e ekle.
 
-Sıradaki adaylar: Zoom (`PUT /users/me/picture`), Mastodon (`PATCH /api/v1/accounts/update_credentials`), Bluesky (`uploadBlob` + `putRecord`), Telegram, X (ücretli API katmanı gerekebilir).
+Sıradaki adaylar: Zoom (`PUT /users/me/picture`), Threads, Snapchat, Twitch, Spotify, Steam, Telegram.

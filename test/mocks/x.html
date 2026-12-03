@@ -1,0 +1,27 @@
+<!doctype html><html><body>
+<div role="dialog" id="d">
+  <h2>Edit profile</h2>
+  <input type="file" data-testid="fileInput" id="banner" accept="image/*" style="display:none">
+  <input type="file" data-testid="fileInput" id="avatar" accept="image/*" style="display:none">
+  <button data-testid="Profile_Save_Button" id="save">Save</button>
+</div>
+<script>
+  window.result = null;
+  let picked = null;
+  document.getElementById('banner').onchange = () => { picked = 'banner'; };
+  document.getElementById('avatar').onchange = (e) => {
+    picked = 'avatar';
+    const f = e.target.files[0];
+    const crop = document.createElement('div');
+    crop.setAttribute('role', 'dialog');
+    crop.innerHTML = '<button data-testid="applyButton">Apply</button>';
+    document.body.appendChild(crop);
+    crop.querySelector('button').onclick = () => crop.remove();
+    window.file = { name: f.name, size: f.size, type: f.type };
+  };
+  document.getElementById('save').onclick = () => {
+    if (!picked) return;
+    window.result = { ...window.file, input: picked };
+    document.getElementById('d').remove();
+  };
+</script></body></html>

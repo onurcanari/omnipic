@@ -1,0 +1,22 @@
+<!doctype html><html><body>
+<h1>Mock Facebook profile</h1>
+<div role="button" aria-label="Update profile picture" id="cam">📷</div>
+<script>
+  // Like many SPAs: the input is created on the fly and opened with input.click().
+  window.result = null;
+  document.getElementById('cam').onclick = () => {
+    const d = document.createElement('div');
+    d.setAttribute('role', 'dialog');
+    d.innerHTML = '<div role="button" id="up">Upload photo</div>';
+    document.body.appendChild(d);
+    d.querySelector('#up').onclick = () => {
+      const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*';
+      i.onchange = () => {
+        const f = i.files[0];
+        d.innerHTML = '<div role="button" id="save">Save</div>';
+        d.querySelector('#save').onclick = () => { window.result = { name: f.name, size: f.size, type: f.type, viaHook: i.hasAttribute('data-image-sync-target') || i.isConnected }; d.remove(); };
+      };
+      i.click();
+    };
+  };
+</script></body></html>

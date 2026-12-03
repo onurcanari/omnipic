@@ -1,0 +1,16 @@
+<!doctype html><html><body>
+<h1>Mock GitHub settings</h1>
+<label for="avatar_upload">Upload a photo…</label>
+<input type="file" id="avatar_upload" name="avatar" accept="image/*" style="display:none">
+<script>
+  window.result = null;
+  const i = document.getElementById('avatar_upload');
+  i.onchange = () => {
+    const f = i.files[0];
+    const d = document.createElement('div');
+    d.setAttribute('role', 'dialog');
+    d.innerHTML = '<p>Crop</p><button id="set">Set new profile picture</button>';
+    document.body.appendChild(d);
+    d.querySelector('#set').onclick = () => { window.result = { name: f.name, size: f.size, type: f.type }; d.remove(); };
+  };
+</script></body></html>

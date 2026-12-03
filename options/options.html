@@ -43,8 +43,28 @@
   </section>
 
   <section>
-    <h2>LinkedIn</h2>
-    <p>Kurulum gerekmez. Senkronla dediğinde profilin açılır, sağ üstte çıkan panelde <b>Yükle</b>'ye basınca fotoğraf otomatik yüklenir. LinkedIn arayüzü değişirse bu adım bozulabilir.</p>
+    <h2>Mastodon</h2>
+    <p>Kendi sunucunda <b>Tercihler &gt; Geliştirme &gt; Yeni uygulama</b> ile bir uygulama oluştur, sadece <code>write:accounts</code> iznini işaretle ve erişim token'ını kopyala.</p>
+    <label for="mastodonInstance">Sunucu adresi</label>
+    <input id="mastodonInstance" placeholder="mastodon.social">
+    <label for="mastodonToken">Erişim token'ı</label>
+    <input id="mastodonToken" type="password" autocomplete="off">
+  </section>
+
+  <section>
+    <h2>Bluesky</h2>
+    <p>bsky.app'te <b>Ayarlar &gt; Gizlilik ve güvenlik &gt; Uygulama şifreleri</b> altından yeni bir uygulama şifresi oluştur. Ana şifreni girme.</p>
+    <label for="bskyHandle">Kullanıcı adı</label>
+    <input id="bskyHandle" placeholder="ad.bsky.social">
+    <label for="bskyAppPassword">Uygulama şifresi</label>
+    <input id="bskyAppPassword" type="password" placeholder="xxxx-xxxx-xxxx-xxxx" autocomplete="off">
+    <label for="bskyService">Sunucu (isteğe bağlı)</label>
+    <input id="bskyService" placeholder="https://bsky.social">
+  </section>
+
+  <section>
+    <h2>LinkedIn, Facebook, Instagram, X, GitHub, Reddit, Pinterest, TikTok, Discord, WhatsApp Web</h2>
+    <p>Kurulum gerekmez, sadece o sitede oturumun açık olmalı. Senkronla dediğinde ilgili ayar sayfası açılır, sağ üstte çıkan panelde <b>Yükle</b>'ye basınca fotoğraf otomatik yüklenir. Site arayüzü değişirse bu adım bozulabilir, o zaman panel söyler ve işlemi elle bitirirsin.</p>
   </section>
 
   <button id="save">Kaydet</button><span id="saved"></span>
