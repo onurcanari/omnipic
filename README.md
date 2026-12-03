@@ -16,13 +16,23 @@ Fotoğrafı bir kere seçersin. Eklenti onu kare olarak kırpar (en fazla 1024×
 
 Şifre saklanmaz, sunucu yoktur. Token'lar ve fotoğraf sadece tarayıcının `chrome.storage.local` alanında durur.
 
-## Kurulum (geliştirici modu)
+## Kurulum: bir kere kur, düzeltmeler kendiliğinden gelsin
 
-1. Bu klasörü indir.
-2. Chrome'da `chrome://extensions` (Edge'de `edge://extensions`) adresini aç.
-3. Sağ üstten **Geliştirici modu**nu aç.
-4. **Paketlenmemiş öğe yükle** ile bu klasörü seç (içinde `manifest.json` olan klasör).
-5. Ayarlar sayfası kendiliğinden açılır. En üstte yazan **yönlendirme adresini** (`https://<eklenti-id>.chromiumapp.org/`) kopyala, aşağıdaki OAuth uygulamalarında kullanacaksın.
+Zip indirmene gerek yok. Klasörü bir kere klonlarsın, sonra her düzeltme kendiliğinden gelir ve eklenti kendini yeniler.
+
+1. Klonla (Git gerekir; Windows'ta PowerShell'e yapıştır):
+   ```
+   git clone -b ui-redesign https://github.com/onurcanari/omnipic.git $HOME\omnipic
+   ```
+   PR birleştikten sonra `main` dalına geçmek için: `git -C $HOME\omnipic checkout main`.
+2. Chrome'da `chrome://extensions` sayfasını aç, **Geliştirici modu**nu aç, **Paketlenmemiş öğe yükle** deyip `omnipic` klasörünü seç. Bunu sadece bir kere yaparsın.
+3. `omnipic\scripts\otomatik-guncelle.bat` dosyasına çift tıkla (macOS/Linux: `scripts/otomatik-guncelle.sh`). Pencere açık kaldıkça her 20 saniyede bir GitHub'daki yeni düzeltmeleri çeker.
+4. Eklenti, paketlenmemiş yüklendiğinde kendi dosyalarını birkaç saniyede bir kontrol eder. Dosyalar değişince kendini yeniden yükler. Senin bir şey yapmana gerek kalmaz, açık popup veya ayar sayfası varsa sadece kapanıp yeniden açılır.
+
+Notlar:
+- Otomatik yenileme sadece "Paketlenmemiş öğe yükle" ile kurulduğunda çalışır. Chrome Web Store sürümünde kapalıdır.
+- Bir "Her yerde güncelle" işlemi sürerken yenileme yapılmaz, işlem bitince yapılır.
+- Pencereyi açık tutmak istemezsen tek seferlik güncelleme için klasörde `git pull` yeterli.
 
 > Eklenti kimliği klasör yoluna göre değişir. Kimliği sabitlemek için `manifest.json` içine bir `key` ekleyebilirsin; Chrome Web Store'a yükleyince de kimlik sabit olur.
 
@@ -79,6 +89,7 @@ Kurulum sayfası ve sitede çıkan onay paneli:
 ```
 npm test          # sağlayıcı birim testleri (Node 20+)
 npm run test:e2e  # gerçek Chromium'da eklentiyi yükler; kurulum, kırpma, "Her yerde güncelle" sırası ve iptal akışını LinkedIn, Facebook, X, GitHub sahte sayfalarında test eder, docs/screenshots'ı yeniler (Playwright gerekir)
+npm run test:reload # paketlenmemiş modda dosya değişince eklentinin kendini yenilediğini test eder
 npm run zip       # mağazaya yüklenecek zip
 ```
 

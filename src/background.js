@@ -7,6 +7,7 @@ import * as gravatar from './providers/gravatar.js';
 import * as mastodon from './providers/mastodon.js';
 import * as bluesky from './providers/bluesky.js';
 import * as automation from './providers/automation.js';
+import { startDevReload } from './dev/reload.js';
 
 const API_PROVIDERS = { slack, microsoft, gravatar, mastodon, bluesky };
 const providerFor = (platform) => (platform.kind === 'automation' ? automation : API_PROVIDERS[platform.id]);
@@ -149,3 +150,5 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 chrome.runtime.onInstalled.addListener(({ reason }) => {
   if (reason === 'install') chrome.runtime.openOptionsPage();
 });
+
+startDevReload().catch((e) => console.warn('dev reload off:', e));

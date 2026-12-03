@@ -118,3 +118,14 @@ test('every automation platform has a recipe and matching hosts', async () => {
     assert.ok(p.hosts.includes(new URL(p.url).host), `url host for ${p.id}`);
   }
 });
+
+test('dev reload watches every extension source file', async () => {
+  const { WATCHED_FILES } = await import('../src/dev/reload.js');
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+  const walk = (d) => fs.readdirSync(path.join(root, d), { withFileTypes: true })
+    .flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+  const actual = ['manifest.json', ...['src', 'popup', 'options'].flatMap(walk)].filter((f) => /\.(js|css|html|json)$/.test(f)).sort();
+  assert.deepEqual([...WATCHED_FILES].sort(), actual);
+});
