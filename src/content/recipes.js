@@ -12,38 +12,51 @@
 // done: how success is judged: 'dialog-closed' (default) or 'none'.
 globalThis.OMNIPIC_RECIPES = {
   linkedin: {
+    // Checked against the live site (English UI) on 2026-12-03: the avatar is
+    // a link that opens a native <dialog>; "Update" → "Upload photo" (opens the
+    // picker via input.click(), caught by page-hook) → "Edit image" → "Save changes".
     hosts: ['www.linkedin.com'],
     steps: [
-      { click: ['button.pv-top-card-profile-picture__container', '.pv-top-card__edit-photo-button',
-        'button[aria-label*="profile photo" i]', 'button[aria-label*="profil fotoğraf" i]',
-        'img.pv-top-card-profile-picture__image--show', 'img.pv-top-card-profile-picture__image'], untilFile: true },
-      { click: [], text: /^(upload photo|add photo|change photo|edit|fotoğraf yükle|fotoğraf ekle|fotoğrafı değiştir|düzenle)$/i, untilFile: true, optional: true },
-      { file: 'input[type="file"]' },
-      { save: /^(save|save photo|apply|done|kaydet|fotoğrafı kaydet|uygula|bitti)$/i },
+      { click: ['a[aria-label="Profile photo"]', 'a[aria-label="Profil fotoğrafı"]', 'button.pv-top-card-profile-picture__container',
+        '.pv-top-card__edit-photo-button', 'button[aria-label*="profile photo" i]', 'button[aria-label*="profil fotoğraf" i]'], untilFile: true },
+      { click: [], text: /^(update|change photo|güncelle|fotoğrafı değiştir)$/i, untilFile: true, optional: true },
+      { click: [], text: /^(upload photo|add photo|fotoğraf yükle|fotoğraf ekle)$/i, untilFile: true, optional: true },
+      { file: 'input[type="file"][accept*="image"], input[type="file"]' },
+      { save: /^(save changes|save|save photo|apply|değişiklikleri kaydet|kaydet|uygula)$/i, max: 1 },
+      { wait: 3000 },
     ],
+    done: 'none',
   },
   facebook: {
+    // Checked against the live site (Turkish UI) on 2026-12-03: the camera
+    // button opens a menu, "Profil resmi seç" opens the picker dialog with a
+    // file input, then a crop dialog with "Kaydet".
     hosts: ['www.facebook.com', 'web.facebook.com', 'm.facebook.com'],
     steps: [
-      { click: ['[aria-label="Update profile picture"]', '[aria-label="Profil resmini güncelle"]',
-        '[aria-label*="profile picture" i][role="button"]', '[aria-label*="profil resmi" i][role="button"]'], untilFile: true },
+      { click: ['[role="button"][aria-label="Profil resmi işlemleri"]', '[role="button"][aria-label="Profile picture actions"]',
+        '[aria-label="Update profile picture"]', '[aria-label="Profil resmini güncelle"]'], untilFile: true },
+      { click: [], text: /^(choose profile picture|update profile picture|profil resmi seç|profil resmini güncelle)$/i, untilFile: true, optional: true },
       { click: [], text: /^(upload photo|fotoğraf yükle)$/i, untilFile: true, optional: true },
       { file: '[role="dialog"] input[type="file"]' },
-      { save: /^(save|kaydet)$/i },
+      { save: /^(save|kaydet)$/i, max: 1 },
     ],
+    doneTimeout: 30000,
   },
   instagram: {
+    // Checked against the live site on 2026-12-03: "Change photo" opens a menu,
+    // "Upload photo" calls input.click() on one of two hidden inputs (page-hook
+    // tags the right one), and Instagram saves as soon as the file changes.
     hosts: ['www.instagram.com'],
     steps: [
-      { click: [], text: /^(change photo|change profile photo|fotoğrafı değiştir|profil fotoğrafını değiştir)$/i, untilFile: true, optional: true },
-      { click: [], text: /^(upload photo|fotoğraf yükle)$/i, untilFile: true, optional: true },
-      // Instagram keeps a hidden upload form on the edit page and saves on change.
+      { click: [], text: /^(change photo|change profile photo|fotoğrafı değiştir|profil fotoğrafını değiştir)$/i },
+      { click: [], text: /^(upload photo|fotoğraf yükle)$/i, optional: true },
       { file: 'form[enctype="multipart/form-data"] input[type="file"], input[type="file"][accept*="image/jpeg"]' },
-      { wait: 4000 },
+      { wait: 5000 },
     ],
     done: 'none',
   },
   x: {
+    // Checked against the live site on 2026-12-03 (up to Apply).
     hosts: ['x.com', 'twitter.com'],
     steps: [
       { click: ['a[href="/settings/profile"]', '[data-testid="editProfileButton"]'], untilFile: true, optional: true },
@@ -53,6 +66,7 @@ globalThis.OMNIPIC_RECIPES = {
     ],
   },
   github: {
+    // Checked against the live site on 2026-12-03 (up to "Set new profile picture").
     hosts: ['github.com'],
     steps: [
       { file: '#avatar_upload, input[type="file"][name="avatar"]' },

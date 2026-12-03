@@ -8,7 +8,7 @@
   const visible = (el) => el && el.getClientRects().length > 0;
   const label = (el) => (el.innerText || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
   const CLICKABLE = 'button, [role="button"], [role="menuitem"], [role="tab"], a, label';
-  const DIALOG = '[role="dialog"], .artdeco-modal, [aria-modal="true"]';
+  const DIALOG = '[role="dialog"], dialog[open], details-dialog, .artdeco-modal, [aria-modal="true"]';
 
   async function waitFor(fn, timeoutMs = 10_000, stepMs = 250) {
     const end = Date.now() + timeoutMs;
@@ -104,7 +104,7 @@
       if (step.save) {
         setMsg('Kaydediliyor…', 'run', i / steps.length);
         let clicked = 0;
-        for (let n = 0; n < 4; n++) {
+        for (let n = 0; n < (step.max || 4); n++) {
           const btn = await waitFor(() => {
             const root = step.scope === 'document' ? document : lastDialog() || document;
             const el = findTarget({ selectors: step.selectors, save: step.save }, root);
@@ -120,7 +120,7 @@
     }
 
     if ((recipe.done || 'dialog-closed') === 'dialog-closed') {
-      const closed = await waitFor(() => !lastDialog(), 8000);
+      const closed = await waitFor(() => !lastDialog(), recipe.doneTimeout || 8000);
       if (!closed) throw new Error('Pencere kapanmadı, kaydetme doğrulanamadı.');
     }
   }

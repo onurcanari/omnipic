@@ -1,22 +1,31 @@
-<!doctype html><html><body>
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<!-- Mirrors the live Facebook flow (Turkish UI) as of 2026-12-03. -->
 <h1>Mock Facebook profile</h1>
-<div role="button" aria-label="Update profile picture" id="cam">📷</div>
+<div role="button" aria-label="Profil resmi işlemleri" id="cam">📷</div>
 <script>
-  // Like many SPAs: the input is created on the fly and opened with input.click().
   window.result = null;
   document.getElementById('cam').onclick = () => {
-    const d = document.createElement('div');
-    d.setAttribute('role', 'dialog');
-    d.innerHTML = '<div role="button" id="up">Upload photo</div>';
-    document.body.appendChild(d);
-    d.querySelector('#up').onclick = () => {
-      const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*';
+    const m = document.createElement('div');
+    m.setAttribute('role', 'menu');
+    m.innerHTML = '<div role="menuitem">Profil resmini gör</div><div role="menuitem" id="pick">Profil resmi seç</div>';
+    document.body.appendChild(m);
+    m.querySelector('#pick').onclick = () => {
+      m.remove();
+      const d = document.createElement('div');
+      d.setAttribute('role', 'dialog');
+      d.setAttribute('aria-label', 'Profil resmi seç');
+      d.innerHTML = '<div role="button" aria-label="Kapat">x</div><div role="button">Fotoğraf Yükle</div><input type="file" accept="image/*,image/heif,image/heic" style="display:none">';
+      document.body.appendChild(d);
+      const i = d.querySelector('input');
       i.onchange = () => {
         const f = i.files[0];
-        d.innerHTML = '<div role="button" id="save">Save</div>';
-        d.querySelector('#save').onclick = () => { window.result = { name: f.name, size: f.size, type: f.type, viaHook: i.hasAttribute('data-omnipic-target') || i.isConnected }; d.remove(); };
+        d.innerHTML = '<div role="button">Fotoğrafı Kırp</div><div role="button">İptal</div><div role="button" id="save">Kaydet</div>';
+        d.querySelector('#save').onclick = () => {
+          if (window.result) throw new Error('saved twice');
+          window.result = { name: f.name, size: f.size, type: f.type };
+          setTimeout(() => d.remove(), 1500); // upload takes a moment
+        };
       };
-      i.click();
     };
   };
 </script></body></html>

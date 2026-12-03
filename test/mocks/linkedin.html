@@ -1,24 +1,28 @@
-<!doctype html><html><body>
-<h1>Mock profile</h1>
-<button aria-label="Edit profile photo" id="edit"><img src="" alt="me"></button>
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<!-- Mirrors the live LinkedIn flow as of 2026-12-03 (native <dialog>s). -->
+<h1>Mock LinkedIn profile</h1>
+<a href="#" aria-label="Profile photo" id="avatar"><img alt="" width="40" height="40"></a>
+<dialog id="d"></dialog>
 <script>
   window.result = null;
-  document.getElementById('edit').onclick = () => {
-    const d = document.createElement('div');
-    d.setAttribute('role', 'dialog');
-    d.innerHTML = '<button id="up">Upload photo</button>';
-    document.body.appendChild(d);
-    d.querySelector('#up').onclick = () => {
-      const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*';
-      i.onchange = () => {
-        const f = i.files[0];
-        d.innerHTML = '<p>crop</p><button id="apply">Apply</button>';
-        d.querySelector('#apply').onclick = () => {
-          d.innerHTML = '<button id="save">Save</button>';
-          d.querySelector('#save').onclick = () => { window.result = { name: f.name, size: f.size, type: f.type }; d.remove(); };
+  const d = document.getElementById('d');
+  document.getElementById('avatar').onclick = (e) => {
+    e.preventDefault();
+    d.innerHTML = '<h2>Profile photo</h2><div role="button">Edit</div><a href="#" id="upd">Update</a><div role="button">Frames</div>';
+    d.show();
+    d.querySelector('#upd').onclick = (ev) => {
+      ev.preventDefault();
+      d.innerHTML = '<h2>Update</h2><button>Use Camera</button><button id="up">Upload photo</button>';
+      d.querySelector('#up').onclick = () => {
+        const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/jpeg,image/png,image/gif';
+        document.body.appendChild(i);
+        i.onchange = () => {
+          const f = i.files[0];
+          d.innerHTML = '<h2>Edit image</h2><button>Crop</button><button id="save">Save changes</button>';
+          d.querySelector('#save').onclick = () => { window.result = { name: f.name, size: f.size, type: f.type }; d.innerHTML = '<h2>Profile photo</h2>'; };
         };
+        i.click();
       };
-      d.appendChild(i);
     };
   };
 </script></body></html>

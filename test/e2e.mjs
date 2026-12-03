@@ -117,7 +117,7 @@ try {
       await tab.screenshot({ path: path.join(shots, 'panel.png') });
     }
     await panel.click();
-    await tab.waitForFunction(() => window.result, null, { timeout: 40000 });
+    try { await tab.waitForFunction(() => window.result, null, { timeout: 40000 }); } catch (e) { console.log('FAIL at', tab.url(), await tab.evaluate(() => document.getElementById('omnipic-panel')?.shadowRoot?.getElementById('msg')?.textContent)); throw e; }
     const result = await tab.evaluate(() => window.result);
     assert.equal(result.type, 'image/jpeg');
     if (new URL(tab.url()).host === 'x.com') assert.equal(result.input, 'avatar');
