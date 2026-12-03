@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><title>Image Sync</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header>
+    <img id="preview" alt="Profil fotoğrafı">
+    <div>
+      <h1>Image Sync</h1>
+      <label class="file">Fotoğraf seç<input id="file" type="file" accept="image/*"></label>
+    </div>
+  </header>
+  <div class="section">Otomatik (API)</div>
+  <ul id="api"></ul>
+  <div class="section">Tek tık onaylı</div>
+  <ul id="automation"></ul>
+  <div class="section">Ayar sayfasını aç</div>
+  <ul id="manual"></ul>
+  <footer>
+    <a href="#" id="settings">Ayarlar</a>
+    <button id="syncAll" class="primary">API'leri senkronla</button>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

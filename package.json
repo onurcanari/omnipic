@@ -1,0 +1,12 @@
+{
+  "name": "image-sync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser extension that syncs your profile photo across platforms",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/providers.test.mjs",
+    "test:e2e": "node test/e2e.mjs",
+    "zip": "zip -r image-sync.zip manifest.json icons src popup options -x '*.DS_Store'"
+  }
+}

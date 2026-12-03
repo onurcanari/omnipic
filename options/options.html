@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><title>Image Sync ayarları</title>
+<style>
+  :root{--bg:#f9fafb;--card:#fff;--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb}
+  @media (prefers-color-scheme: dark){:root{--bg:#0b1220;--card:#111827;--fg:#f3f4f6;--muted:#9ca3af;--line:#374151;--accent:#60a5fa}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif}
+  main{max-width:640px;margin:0 auto;padding:24px 16px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+  h2{font-size:16px;margin:0 0 4px}
+  p,li{color:var(--muted)}
+  label{display:block;margin-top:10px;font-weight:600}
+  input{width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg);font:inherit}
+  code{background:var(--line);padding:1px 4px;border-radius:4px;word-break:break-all}
+  button{font:inherit;padding:8px 16px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+  #saved{margin-left:8px;color:var(--muted)}
+</style></head>
+<body><main>
+  <h1>Image Sync ayarları</h1>
+  <p>Yönlendirme adresi (OAuth uygulamalarına bunu ekle): <code id="redirect"></code></p>
+
+  <section>
+    <h2>Slack</h2>
+    <p>api.slack.com/apps adresinde bir uygulama oluştur, <b>User Token Scopes</b> altına <code>users.profile:write</code> ekle, uygulamayı çalışma alanına kur ve <code>xoxp-</code> ile başlayan User OAuth Token'ı buraya yapıştır.</p>
+    <label for="slackToken">User OAuth Token</label>
+    <input id="slackToken" type="password" placeholder="xoxp-…" autocomplete="off">
+  </section>
+
+  <section>
+    <h2>Microsoft 365 (Teams, Outlook)</h2>
+    <p>Entra ID'de (portal.azure.com, App registrations) bir uygulama kaydet. Platform olarak <b>Web</b> ekleyip yukarıdaki yönlendirme adresini gir, <b>Access tokens (implicit)</b> seçeneğini aç, <code>User.ReadWrite</code> iznini ekle. Sadece iş/okul hesaplarında çalışır.</p>
+    <label for="msClientId">Application (client) ID</label>
+    <input id="msClientId" placeholder="00000000-0000-0000-0000-000000000000">
+  </section>
+
+  <section>
+    <h2>Gravatar</h2>
+    <p>gravatar.com/developers adresinde bir uygulama oluştur ve yönlendirme adresini ekle.</p>
+    <label for="gravatarClientId">Client ID</label>
+    <input id="gravatarClientId">
+    <label for="gravatarEmail">Gravatar e-posta adresi (isteğe bağlı)</label>
+    <input id="gravatarEmail" type="email" placeholder="Fotoğraf bu adrese atanır">
+  </section>
+
+  <section>
+    <h2>LinkedIn</h2>
+    <p>Kurulum gerekmez. Senkronla dediğinde profilin açılır, sağ üstte çıkan panelde <b>Yükle</b>'ye basınca fotoğraf otomatik yüklenir. LinkedIn arayüzü değişirse bu adım bozulabilir.</p>
+  </section>
+
+  <button id="save">Kaydet</button><span id="saved"></span>
+</main><script type="module" src="options.js"></script></body></html>

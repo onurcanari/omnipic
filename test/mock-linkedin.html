@@ -1,0 +1,24 @@
+<!doctype html><html><body>
+<h1>Mock profile</h1>
+<button aria-label="Edit profile photo" id="edit"><img src="" alt="me"></button>
+<script>
+  window.result = null;
+  document.getElementById('edit').onclick = () => {
+    const d = document.createElement('div');
+    d.setAttribute('role', 'dialog');
+    d.innerHTML = '<button id="up">Upload photo</button>';
+    document.body.appendChild(d);
+    d.querySelector('#up').onclick = () => {
+      const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*';
+      i.onchange = () => {
+        const f = i.files[0];
+        d.innerHTML = '<p>crop</p><button id="apply">Apply</button>';
+        d.querySelector('#apply').onclick = () => {
+          d.innerHTML = '<button id="save">Save</button>';
+          d.querySelector('#save').onclick = () => { window.result = { name: f.name, size: f.size, type: f.type }; d.remove(); };
+        };
+      };
+      d.appendChild(i);
+    };
+  };
+</script></body></html>
