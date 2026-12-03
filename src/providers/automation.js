@@ -37,7 +37,7 @@ export async function sync({ platform }) {
   await chrome.scripting.executeScript({ target, files: ['src/content/recipes.js', 'src/content/automation.js'] });
   await chrome.scripting.executeScript({
     target,
-    func: (id, name) => globalThis.imageSyncStart(id, name),
+    func: (id, name) => globalThis.omnipicStart(id, name),
     args: [platform.id, platform.name],
   });
   return { pending: true, message: `${platform.name} sekmesinde onayını bekliyor.` };

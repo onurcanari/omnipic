@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Image Sync",
-  "short_name": "Image Sync",
+  "name": "Omnipic",
+  "short_name": "Omnipic",
   "version": "0.2.0",
   "description": "Profil fotoğrafını tek yerden Slack, Microsoft 365, Gravatar, Mastodon, Bluesky, LinkedIn, Facebook, Instagram, X ve daha fazlasında güncelle.",
   "icons": {
@@ -11,7 +11,7 @@
   },
   "action": {
     "default_popup": "popup/popup.html",
-    "default_title": "Image Sync"
+    "default_title": "Omnipic"
   },
   "options_page": "options/options.html",
   "background": {

@@ -56,7 +56,7 @@ async function openManual(id) {
   const platform = getPlatform(id);
   const photo = await getPhoto();
   if (!platform?.url) throw new Error('Bu platformun ayar sayfası tanımlı değil.');
-  if (photo) await chrome.downloads.download({ url: photo.dataUrl, filename: 'image-sync-avatar.jpg', saveAs: false });
+  if (photo) await chrome.downloads.download({ url: photo.dataUrl, filename: 'omnipic-avatar.jpg', saveAs: false });
   await chrome.tabs.create({ url: platform.url, active: true });
   await setStatus(id, { state: 'manual', message: 'Ayar sayfası açıldı, fotoğraf indirildi.' });
 }

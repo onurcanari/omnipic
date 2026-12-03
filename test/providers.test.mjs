@@ -111,7 +111,7 @@ test('every automation platform has a recipe and matching hosts', async () => {
   const { PLATFORMS } = await import('../src/lib/platforms.js');
   await import('../src/content/recipes.js');
   for (const p of PLATFORMS.filter((x) => x.kind === 'automation')) {
-    const r = globalThis.IMAGE_SYNC_RECIPES[p.id];
+    const r = globalThis.OMNIPIC_RECIPES[p.id];
     assert.ok(r, `recipe for ${p.id}`);
     assert.deepEqual(r.hosts, p.hosts, `hosts for ${p.id}`);
     assert.ok(r.steps.some((s) => s.file), `file step for ${p.id}`);

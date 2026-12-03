@@ -1,4 +1,4 @@
-# Image Sync
+# Omnipic
 
 Profil fotoğrafını tek yerden bütün platformlarda güncelleyen Chrome/Edge eklentisi (Manifest V3).
 
@@ -53,7 +53,7 @@ bsky.app'te **Ayarlar > Gizlilik ve güvenlik > Uygulama şifreleri** ile yeni b
 Kurulum yok, sadece o sitede oturumun açık olmalı. Popup'ta **Senkronla** deyince ilgili ayar sayfası yeni sekmede açılır, sağ üstte bir panel çıkar. **Yükle**'ye bastığında eklenti fotoğraf penceresini açar, dosyayı seçer ve kaydeder. İşletim sisteminin dosya seçme penceresi açılmaz, eklenti dosyayı doğrudan verir. Bir adım bulunamazsa panel bunu söyler, işlemi elle bitirebilirsin.
 
 ## Kullanım
-1. Araç çubuğundaki Image Sync simgesine tıkla, **Fotoğraf seç**.
+1. Araç çubuğundaki Omnipic simgesine tıkla, **Fotoğraf seç**.
 2. **API'leri senkronla** kurulumu yapılmış bütün API platformlarını aynı anda günceller.
 3. Otomasyonlu platformlar için satırındaki **Senkronla**, diğerleri için **Aç** düğmesini kullan.
 

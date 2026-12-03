@@ -14,7 +14,7 @@
       i.onchange = () => {
         const f = i.files[0];
         d.innerHTML = '<div role="button" id="save">Save</div>';
-        d.querySelector('#save').onclick = () => { window.result = { name: f.name, size: f.size, type: f.type, viaHook: i.hasAttribute('data-image-sync-target') || i.isConnected }; d.remove(); };
+        d.querySelector('#save').onclick = () => { window.result = { name: f.name, size: f.size, type: f.type, viaHook: i.hasAttribute('data-omnipic-target') || i.isConnected }; d.remove(); };
       };
       i.click();
     };

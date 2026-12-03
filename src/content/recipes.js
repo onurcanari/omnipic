@@ -10,7 +10,7 @@
 //        click matching buttons repeatedly (crop "Apply", then "Save", ...)
 //   { wait: ms }
 // done: how success is judged: 'dialog-closed' (default) or 'none'.
-globalThis.IMAGE_SYNC_RECIPES = {
+globalThis.OMNIPIC_RECIPES = {
   linkedin: {
     hosts: ['www.linkedin.com'],
     steps: [

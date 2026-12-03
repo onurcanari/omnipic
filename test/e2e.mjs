@@ -16,11 +16,11 @@ const MOCKS = {
   'www.linkedin.com': 'linkedin', 'www.facebook.com': 'facebook', 'github.com': 'github', 'x.com': 'x',
 };
 const mockFor = (host) => fs.readFileSync(path.join(root, 'test/mocks', `${MOCKS[host]}.html`), 'utf8');
-const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'imgsync-'));
+const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'omnipic-'));
 
 // Serve the mock over HTTPS and point www.linkedin.com at it, so the real
 // extension code (chrome.tabs.create + chrome.scripting) runs unchanged.
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'imgsync-cert-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'omnipic-cert-'));
 execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=mock',
   '-keyout', path.join(tmp, 'k.pem'), '-out', path.join(tmp, 'c.pem')], { stdio: 'ignore' });
 const server = https.createServer({ key: fs.readFileSync(path.join(tmp, 'k.pem')), cert: fs.readFileSync(path.join(tmp, 'c.pem')) },
@@ -70,7 +70,7 @@ try {
     const res = await popup.evaluate((pid) => chrome.runtime.sendMessage({ type: 'sync', id: pid }), id);
     assert.equal(res.value.state, 'pending', `${id}: ${JSON.stringify(res)}`);
     const tab = await tabPromise;
-    await tab.locator('#image-sync-panel #go').click();
+    await tab.locator('#omnipic-panel #go').click();
     await tab.waitForFunction(() => window.result, null, { timeout: 40000 });
     const result = await tab.evaluate(() => window.result);
     assert.equal(result.type, 'image/jpeg', id);

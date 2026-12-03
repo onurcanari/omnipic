@@ -2,7 +2,7 @@
 // world page-hook.js) into a platform's settings page. It shows a confirmation
 // panel and only runs the recipe after the user clicks "Yükle".
 (() => {
-  if (globalThis.imageSyncStart) return;
+  if (globalThis.omnipicStart) return;
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const visible = (el) => el && el.getClientRects().length > 0;
@@ -43,7 +43,7 @@
   }
 
   function findFileInput(selector, pick = 'first') {
-    const tagged = document.querySelector('input[type="file"][data-image-sync-target]');
+    const tagged = document.querySelector('input[type="file"][data-omnipic-target]');
     if (tagged) return tagged;
     const all = [...document.querySelectorAll(selector)].filter((el) => el.matches('input[type="file"]'));
     return pick === 'last' ? all.pop() || null : all[0] || null;
@@ -54,8 +54,8 @@
     const input = ev.target?.closest?.('input[type="file"]');
     if (!input) return;
     ev.preventDefault();
-    document.querySelectorAll('[data-image-sync-target]').forEach((el) => el.removeAttribute('data-image-sync-target'));
-    input.setAttribute('data-image-sync-target', '');
+    document.querySelectorAll('[data-omnipic-target]').forEach((el) => el.removeAttribute('data-omnipic-target'));
+    input.setAttribute('data-omnipic-target', '');
   }
 
   async function photoFile() {
@@ -96,7 +96,7 @@
         input.files = dt.files;
         input.dispatchEvent(new Event('input', { bubbles: true }));
         input.dispatchEvent(new Event('change', { bubbles: true }));
-        input.removeAttribute('data-image-sync-target');
+        input.removeAttribute('data-omnipic-target');
         await sleep(1000);
         continue;
       }
@@ -126,13 +126,13 @@
   }
 
   function showPanel(id, name) {
-    const recipe = globalThis.IMAGE_SYNC_RECIPES?.[id];
+    const recipe = globalThis.OMNIPIC_RECIPES?.[id];
     const report = (ok, message) => chrome.runtime.sendMessage({ type: 'automationResult', id, ok, message });
     if (!recipe) { report(false, `Tarif bulunamadı: ${id}`); return; }
 
-    document.getElementById('image-sync-panel')?.remove();
+    document.getElementById('omnipic-panel')?.remove();
     const host = document.createElement('div');
-    host.id = 'image-sync-panel';
+    host.id = 'omnipic-panel';
     host.style.cssText = 'position:fixed;top:16px;right:16px;z-index:2147483647';
     const shadow = host.attachShadow({ mode: 'open' });
     shadow.innerHTML = `
@@ -148,7 +148,7 @@
         .err{color:#b91c1c}
       </style>
       <div class="card">
-        <div class="row"><img id="thumb" alt=""><div><b>Image Sync</b><br><span id="q"></span></div></div>
+        <div class="row"><img id="thumb" alt=""><div><b>Omnipic</b><br><span id="q"></span></div></div>
         <div class="msg" id="msg"></div>
         <div class="btns"><button id="cancel">İptal</button><button id="go" class="primary">Yükle</button></div>
       </div>`;
@@ -163,7 +163,7 @@
     $('go').addEventListener('click', async () => {
       $('go').disabled = true;
       $('cancel').disabled = true;
-      document.documentElement.setAttribute('data-image-sync-armed', '');
+      document.documentElement.setAttribute('data-omnipic-armed', '');
       document.addEventListener('click', blockPicker, true);
       try {
         const { file } = await photoFile();
@@ -177,11 +177,11 @@
         $('cancel').disabled = false;
         $('cancel').textContent = 'Kapat';
       } finally {
-        document.documentElement.removeAttribute('data-image-sync-armed');
+        document.documentElement.removeAttribute('data-omnipic-armed');
         document.removeEventListener('click', blockPicker, true);
       }
     });
   }
 
-  globalThis.imageSyncStart = showPanel;
+  globalThis.omnipicStart = showPanel;
 })();

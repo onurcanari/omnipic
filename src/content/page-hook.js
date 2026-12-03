@@ -1,13 +1,13 @@
-// Runs in the page's MAIN world. While Image Sync is armed, a site calling
+// Runs in the page's MAIN world. While Omnipic is armed, a site calling
 // input.click() / showPicker() on a file input does not open the OS file
 // picker; the input is tagged so the automation can fill it instead.
 (() => {
-  if (window.__imageSyncHook) return;
-  window.__imageSyncHook = true;
-  const armed = () => document.documentElement.hasAttribute('data-image-sync-armed');
+  if (window.__omnipicHook) return;
+  window.__omnipicHook = true;
+  const armed = () => document.documentElement.hasAttribute('data-omnipic-armed');
   const capture = (input) => {
-    document.querySelectorAll('[data-image-sync-target]').forEach((el) => el.removeAttribute('data-image-sync-target'));
-    input.setAttribute('data-image-sync-target', '');
+    document.querySelectorAll('[data-omnipic-target]').forEach((el) => el.removeAttribute('data-omnipic-target'));
+    input.setAttribute('data-omnipic-target', '');
     if (!input.isConnected) {
       input.style.display = 'none';
       document.body.appendChild(input);
