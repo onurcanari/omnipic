@@ -1,7 +1,7 @@
 // Platform registry. kind:
 //   api        – updated in the background through an official API
 //   automation – the extension drives the settings page in the user's own session
-//                (recipe in src/content/recipes.js), after a one-click confirmation
+//                (recipe in src/content/recipes.js), in a background tab
 //   manual     – no safe automation yet: open settings + download the photo
 //
 // setup: what the setup page shows for platforms that need credentials.

@@ -30,10 +30,30 @@ export async function getPhoto() {
   return photo || null; // { dataUrl, updatedAt }
 }
 
-export async function setStatus(id, status) {
-  const { statuses = {} } = await chrome.storage.local.get('statuses');
-  statuses[id] = { ...status, at: Date.now() };
-  await chrome.storage.local.set({ statuses });
+// Read-modify-write updates run one at a time, so platforms syncing in
+// parallel don't overwrite each other's entries.
+let writeChain = Promise.resolve();
+function serialized(fn) {
+  const next = writeChain.then(fn, fn);
+  writeChain = next.catch(() => {});
+  return next;
+}
+
+export function setStatus(id, status) {
+  return serialized(async () => {
+    const { statuses = {} } = await chrome.storage.local.get('statuses');
+    statuses[id] = { ...status, at: Date.now() };
+    await chrome.storage.local.set({ statuses });
+  });
+}
+
+// The profile photo currently shown on a platform, as read from its page.
+export function setAvatar(id, avatar) {
+  return serialized(async () => {
+    const { avatars = {} } = await chrome.storage.local.get('avatars');
+    avatars[id] = { ...avatar, at: Date.now() };
+    await chrome.storage.local.set({ avatars });
+  });
 }
 
 export async function getCachedToken(id) {

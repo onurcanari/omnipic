@@ -102,27 +102,35 @@ try {
   await shot(popup, 'popup-ready');
   console.log('ok popup: 5 chosen platforms listed, CTA targets 4');
 
-  // "Update everywhere": automation tabs open one after another and upload on their own.
+  // "Update everywhere": all automation tabs open at once in the background,
+  // upload on their own and close when done.
+  const opened = [];
+  const onPage = (p) => opened.push(p);
+  ctx.on('page', onPage);
   await popup.locator('footer .btn.primary').click();
-  const done = [];
-  for (let i = 0; i < 4; i++) {
-    const tab = await ctx.waitForEvent('page', { timeout: 30000 });
+  const deadline = Date.now() + 30000;
+  while (opened.length < 4 && Date.now() < deadline) await popup.waitForTimeout(200);
+  ctx.off('page', onPage);
+  assert.equal(opened.length, 4, 'all four automation tabs open at once');
+  await popup.waitForTimeout(300);
+  await shot(popup, 'popup-running');
+  const done = await Promise.all(opened.map(async (tab, i) => {
     await tab.waitForLoadState();
-    const panel = tab.locator('#omnipic-panel');
-    await panel.waitFor({ timeout: 20000 });
+    await tab.locator('#omnipic-panel').waitFor({ timeout: 20000 });
     if (i === 0) {
-      await popup.waitForTimeout(300);
-      await shot(popup, 'popup-running');
       await tab.setViewportSize({ width: 900, height: 420 });
       await tab.screenshot({ path: path.join(shots, 'panel.png') });
     }
     // No click: the panel starts the upload on its own.
-    try { await tab.waitForFunction(() => window.result, null, { timeout: 40000 }); } catch (e) { console.log('FAIL at', tab.url(), await tab.evaluate(() => document.getElementById('omnipic-panel')?.shadowRoot?.getElementById('msg')?.textContent)); throw e; }
-    const result = await tab.evaluate(() => window.result);
+    const host = new URL(tab.url()).host;
+    const handle = await tab.waitForFunction(() => window.result, null, { timeout: 40000 });
+    const result = await handle.jsonValue();
     assert.equal(result.type, 'image/jpeg');
-    if (new URL(tab.url()).host === 'x.com') assert.equal(result.input, 'avatar');
-    done.push(new URL(tab.url()).host);
-  }
+    if (host === 'x.com') assert.equal(result.input, 'avatar');
+    await tab.waitForEvent('close', { timeout: 20000 });
+    return host;
+  }));
+  console.log('ok run: 4 tabs uploaded in parallel and closed', done.join(', '));
   await until(popup, async () => {
     const { run, statuses } = await chrome.storage.local.get(['run', 'statuses']);
     return !run.active && ['linkedin', 'facebook', 'x', 'github'].every((id) => statuses[id]?.state === 'ok');
@@ -136,7 +144,7 @@ try {
   await popup.waitForTimeout(400); // let colour transitions finish
   await shot(popup, 'popup-dark');
   await popup.emulateMedia({ colorScheme: 'light' });
-  console.log('ok run: updated in order', done.join(' -> '));
+  console.log('ok run: all platforms up to date');
 
   // Cancelling in a tab is reported as cancelled, not as an error.
   const tabPromise = ctx.waitForEvent('page');

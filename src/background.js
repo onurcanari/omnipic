@@ -1,5 +1,5 @@
 import { PLATFORMS, getPlatform, missingSetup, isEnabled } from './lib/platforms.js';
-import { getSettings, getPhoto, setStatus } from './lib/storage.js';
+import { getSettings, getPhoto, setStatus, setAvatar } from './lib/storage.js';
 import { dataUrlToBlob } from './lib/image.js';
 import * as slack from './providers/slack.js';
 import * as microsoft from './providers/microsoft.js';
@@ -17,7 +17,7 @@ async function okStatus(message) {
   return { state: 'ok', message, photoAt: photo?.updatedAt || 0 };
 }
 
-async function syncOne(id) {
+async function syncOne(id, { active = true } = {}) {
   const platform = getPlatform(id);
   const provider = platform && providerFor(platform);
   if (!platform || !provider) throw new Error(`Bilinmeyen platform: ${id}`);
@@ -33,7 +33,7 @@ async function syncOne(id) {
   await setStatus(id, { state: 'running', message: 'Güncelleniyor…' });
   try {
     const blob = await dataUrlToBlob(photo.dataUrl);
-    const result = await provider.sync({ blob, settings, photo, platform });
+    const result = await provider.sync({ blob, settings, photo, platform, active });
     const status = result && result.pending
       ? { state: 'pending', message: result.message, tabId: result.tabId }
       : await okStatus(result || 'Güncellendi.');
@@ -47,10 +47,12 @@ async function syncOne(id) {
 }
 
 // ---- "Update everywhere" run ------------------------------------------------
-// API platforms run in parallel. Automation platforms each need the user's
-// click in their own tab, so they run one at a time. The queue lives in
-// storage and advances on events (result message, tab closed), so it survives
-// the service worker being suspended between steps.
+// Every platform runs at the same time: API platforms in the background,
+// automation platforms each in their own background tab. The run is finished
+// once every platform has a final status; it is re-checked on each event
+// (result message, tab closed), so it survives the service worker sleeping.
+
+const FINAL = ['ok', 'error', 'cancelled', 'needs-setup'];
 
 async function getRun() {
   const { run } = await chrome.storage.local.get('run');
@@ -58,57 +60,75 @@ async function getRun() {
 }
 const saveRun = (run) => chrome.storage.local.set({ run });
 
+async function checkRunDone() {
+  const run = await getRun();
+  if (!run.active) return;
+  const { statuses = {} } = await chrome.storage.local.get('statuses');
+  const done = run.ids.every((id) => statuses[id] && statuses[id].at >= run.startedAt && FINAL.includes(statuses[id].state));
+  if (done) await saveRun({ ...run, active: false, finishedAt: Date.now() });
+}
+
 async function syncAll() {
   const [settings, photo] = await Promise.all([getSettings(), getPhoto()]);
   if (!photo) throw new Error('Önce bir fotoğraf seç.');
   const enabled = PLATFORMS.filter((p) => isEnabled(p, settings));
-  const api = enabled.filter((p) => p.kind === 'api' && !missingSetup(p, settings).length);
-  const auto = enabled.filter((p) => p.kind === 'automation');
-  await saveRun({ active: true, ids: [...api, ...auto].map((p) => p.id), queue: auto.map((p) => p.id), current: null, startedAt: Date.now() });
-  await Promise.all(api.map((p) => syncOne(p.id)));
-  await nextAutomation();
-}
-
-async function nextAutomation() {
-  const run = await getRun();
-  if (!run.active) return;
-  const id = run.queue.shift();
-  if (!id) {
-    await saveRun({ ...run, active: false, current: null, finishedAt: Date.now() });
-    return;
-  }
-  await saveRun({ ...run, current: { id } });
-  const status = await syncOne(id);
-  if (status.state !== 'pending') return nextAutomation();
-  const latest = await getRun();
-  await saveRun({ ...latest, current: { id, tabId: status.tabId } });
+  const targets = enabled.filter((p) => (p.kind === 'api' && !missingSetup(p, settings).length) || p.kind === 'automation');
+  await saveRun({ active: true, ids: targets.map((p) => p.id), startedAt: Date.now() });
+  await Promise.all(targets.map((p) => syncOne(p.id, { active: false })));
+  await checkRunDone();
 }
 
 async function cancelRun() {
   const run = await getRun();
-  await saveRun({ ...run, active: false, queue: [], current: null });
+  await saveRun({ ...run, active: false });
+  // Close tabs that are still working; onRemoved marks them cancelled.
+  const { statuses = {} } = await chrome.storage.local.get('statuses');
+  for (const s of Object.values(statuses)) {
+    if (s.state === 'pending' && s.tabId) chrome.tabs.remove(s.tabId).catch(() => {});
+  }
 }
 
-async function onAutomationResult(id, ok, message) {
+async function onAutomationResult(id, ok, message, avatar) {
+  const { statuses = {} } = await chrome.storage.local.get('statuses');
+  const tabId = statuses[id]?.state === 'pending' ? statuses[id].tabId : null;
   await setStatus(id, ok ? await okStatus(message) : { state: message === 'cancelled' ? 'cancelled' : 'error',
     message: message === 'cancelled' ? 'İptal edildi.' : message });
-  const run = await getRun();
-  if (run.active && run.current?.id === id) {
-    if (ok && run.current.tabId) setTimeout(() => chrome.tabs.remove(run.current.tabId).catch(() => {}), 1200);
-    await nextAutomation();
-  }
+  if (ok && avatar) await setAvatar(id, { url: avatar, loggedIn: true });
+  // The tab was opened only for the upload: close it once it worked.
+  if (ok && tabId) await chrome.tabs.remove(tabId).catch(() => {});
+  await checkRunDone();
 }
 
 chrome.tabs.onRemoved.addListener(async (tabId) => {
   const { statuses = {} } = await chrome.storage.local.get('statuses');
   for (const [id, s] of Object.entries(statuses)) {
-    if (s.state === 'pending' && s.tabId === tabId) {
-      await setStatus(id, { state: 'cancelled', message: 'Sekme kapatıldı.' });
-      const run = await getRun();
-      if (run.active && run.current?.id === id) await nextAutomation();
-    }
+    if (s.state === 'pending' && s.tabId === tabId) await setStatus(id, { state: 'cancelled', message: 'Sekme kapatıldı.' });
   }
+  await checkRunDone();
 });
+
+// ---- Current profile photos -------------------------------------------------
+// Opens each enabled automation platform in a background tab, reads the photo
+// it shows for the signed-in user, and closes the tab.
+
+let peeking = null;
+async function peekAll() {
+  if (peeking) return peeking;
+  peeking = (async () => {
+    const settings = await getSettings();
+    const list = PLATFORMS.filter((p) => p.kind === 'automation' && isEnabled(p, settings));
+    await chrome.storage.local.set({ peek: { active: true, ids: list.map((p) => p.id), startedAt: Date.now() } });
+    await Promise.all(list.map(async (p) => {
+      try {
+        await setAvatar(p.id, await automation.peek({ platform: p }));
+      } catch (e) {
+        await setAvatar(p.id, { url: null, error: String(e.message || e) });
+      }
+    }));
+    await chrome.storage.local.set({ peek: { active: false, finishedAt: Date.now() } });
+  })().finally(() => { peeking = null; });
+  return peeking;
+}
 
 async function openManual(id) {
   const platform = getPlatform(id);
@@ -130,13 +150,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       case 'sync': return syncOne(msg.id);
       case 'syncAll': syncAll().catch((e) => console.error(e)); return null; // progress is reported via storage
       case 'cancelRun': return cancelRun();
+      case 'peekAll': peekAll().catch((e) => console.error(e)); return null; // progress is reported via storage
       case 'openManual': return openManual(msg.id);
       case 'focusTab': return focusTab(msg.tabId);
       case 'automationResult':
         // Only trust results from our own content script on that platform's site.
         if (sender.id !== chrome.runtime.id) return null;
         if (!getPlatform(msg.id) || !automation.hostAllowed(getPlatform(msg.id), sender.url)) return null;
-        return onAutomationResult(msg.id, msg.ok, msg.message);
+        return onAutomationResult(msg.id, msg.ok, msg.message, typeof msg.avatar === 'string' && /^https:/.test(msg.avatar) ? msg.avatar : null);
       default: return null;
     }
   };

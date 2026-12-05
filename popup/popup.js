@@ -19,7 +19,7 @@ const h = (tag, attrs = {}, ...children) => {
   return el;
 };
 
-let state = { settings: null, photo: null, statuses: {}, run: { active: false } };
+let state = { settings: null, photo: null, statuses: {}, avatars: {}, peek: { active: false }, run: { active: false } };
 let editing = null; // crop editor state while open
 
 function toast(text) {
@@ -199,15 +199,30 @@ function rowAction(p, status) {
     disabled: !state.photo || running || state.run.active, onclick: () => send({ type: 'sync', id: p.id }) });
 }
 
+// The photo the platform shows now (read from its page), with the platform's
+// monogram as a small badge; just the monogram when we haven't seen one yet.
+function faceView(p) {
+  const av = state.avatars[p.id];
+  if (!av?.url) return monogram(p, 32);
+  const img = h('img', { src: av.url, alt: '', referrerpolicy: 'no-referrer',
+    title: `${p.name} profilindeki fotoğraf · ${relTime(av.at)}` });
+  const face = h('span', { class: 'face' }, img, monogram(p, 14));
+  img.addEventListener('error', () => face.replaceWith(monogram(p, 32)));
+  return face;
+}
+
 function rowView(p) {
   const status = state.statuses[p.id];
   const v = statusView(p, status, state.settings, state.photo);
+  const av = state.avatars[p.id];
+  const busy = ['running', 'pending'].includes(status?.state);
   return h('li', { class: 'row' },
-    monogram(p, 32),
+    faceView(p),
     h('div', { class: 'info' },
       h('div', { class: 'name' }, p.name, p.hint ? h('small', {}, p.hint) : null),
       h('div', { class: `st tone-${v.tone}${status?.state === 'pending' ? ' no-spin' : ''}` },
         h('i', { html: v.icon, style: 'display:inline-flex' }), h('span', {}, v.label)),
+      av?.loggedIn === false && !busy ? h('div', { class: 'st tone-warn' }, h('span', {}, 'Oturum kapalı, sitede giriş yap')) : null,
       v.detail ? h('div', { class: 'detail' }, v.detail) : null),
     h('div', { class: 'act' }, rowAction(p, status)));
 }
@@ -223,8 +238,13 @@ function platformsView() {
   const groups = ['api', 'automation', 'manual']
     .map((kind) => [kind, enabled.filter((p) => p.kind === kind)])
     .filter(([, list]) => list.length);
+  const peekBtn = () => h('button', { class: 'peek', disabled: state.peek.active || state.run.active,
+    title: 'Her sitedeki mevcut profil fotoğrafını arka planda okur',
+    onclick: () => { send({ type: 'peekAll' }); toast('Siteler arka planda açılıp kapanacak.'); } },
+  state.peek.active ? 'Getiriliyor…' : 'Profilleri getir');
   return h('div', {}, ...groups.map(([kind, list]) => h('div', { class: 'group' },
-    h('h3', {}, KIND_LABEL[kind], h('span', { title: KIND_HELP[kind] }, 'ⓘ')),
+    h('h3', {}, KIND_LABEL[kind], h('span', { class: 'tools' },
+      kind === 'automation' ? peekBtn() : null, h('span', { title: KIND_HELP[kind] }, 'ⓘ'))),
     h('ul', {}, ...list.map(rowView)))),
   h('div', { class: 'group' }, h('button', { class: 'btn ghost', style: 'margin-left:-8px;color:var(--fg-2)', onclick: () => openSetup() },
     h('i', { html: ICON.plus, style: 'display:inline-flex' }), 'Platform ekle veya kaldır')));
@@ -242,27 +262,25 @@ function footerView() {
       return s && s.at >= run.startedAt && ['ok', 'error', 'cancelled', 'needs-setup'].includes(s.state);
     }).length;
     const total = run.ids?.length || 1;
-    const current = run.current && getPlatform(run.current.id);
-    const currentStatus = current && statuses[current.id];
+    const working = (run.ids || []).map(getPlatform).filter((p) => p && ['running', 'pending'].includes(statuses[p.id]?.state));
     return h('div', { class: 'run' },
       h('div', { class: 'line' }, h('b', {}, 'Güncelleniyor', h('span', { class: 'count' }, `${finished}/${total}`)),
         h('button', { class: 'btn ghost', onclick: () => send({ type: 'cancelRun' }) }, 'Durdur')),
       h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(finished) },
         Object.assign(h('i'), { style: `width:${(finished / total) * 100}%` })),
-      current ? h('div', { class: 'now' }, monogram(current, 20),
-        h('span', {}, currentStatus?.state === 'pending' ? `${current.name} sekmesinde yükleniyor…` : `${current.name} açılıyor…`),
-        currentStatus?.tabId ? h('button', { class: 'btn', onclick: () => send({ type: 'focusTab', tabId: currentStatus.tabId }) }, 'Sekmeye git') : null) : null);
+      working.length ? h('div', { class: 'now' }, ...working.slice(0, 6).map((p) => monogram(p, 20)),
+        h('span', {}, `${working.map((p) => p.name).join(', ')} aynı anda güncelleniyor`)) : null);
   }
 
   const targets = activeTargets();
   const outdated = targets.filter((p) => !isUpToDate(p, statuses[p.id], state.photo));
   const autos = outdated.filter((p) => p.kind === 'automation').length;
   const btn = h('button', { class: `btn block ${outdated.length ? 'primary' : 'done'}`, disabled: !outdated.length,
-    onclick: () => { send({ type: 'syncAll' }); if (autos) toast('Sekmeler sırayla açılacak, fotoğraf her birinde otomatik yüklenecek.'); } },
+    onclick: () => { send({ type: 'syncAll' }); if (autos) toast('Hepsi aynı anda güncelleniyor. Sekmeler arka planda açılıp iş bitince kapanacak.'); } },
   outdated.length ? h('span', {}, `Her yerde güncelle · ${outdated.length}`) : h('span', {}, 'Hepsi güncel'),
   outdated.length ? h('i', { html: ICON.arrow, style: 'display:inline-flex' }) : h('i', { html: ICON.check, style: 'display:inline-flex' }));
   return h('div', {}, btn,
-    autos ? h('div', { class: 'note' }, `${autos} platform sırayla sekmede açılıp otomatik güncellenecek.`) : null);
+    autos ? h('div', { class: 'note' }, `${autos} platform arka plan sekmelerinde aynı anda güncellenecek.`) : null);
 }
 
 // ---- Render -----------------------------------------------------------------
@@ -277,9 +295,10 @@ function render() {
 let loadSeq = 0;
 async function load() {
   const seq = ++loadSeq;
-  const [settings, data] = await Promise.all([getSettings(), chrome.storage.local.get(['photo', 'statuses', 'run'])]);
+  const [settings, data] = await Promise.all([getSettings(), chrome.storage.local.get(['photo', 'statuses', 'run', 'avatars', 'peek'])]);
   if (seq !== loadSeq) return; // a newer load is in flight; don't render stale data
-  state = { settings, photo: data.photo || null, statuses: data.statuses || {}, run: data.run || { active: false } };
+  state = { settings, photo: data.photo || null, statuses: data.statuses || {}, avatars: data.avatars || {},
+    peek: data.peek || { active: false }, run: data.run || { active: false } };
   render();
 }
 

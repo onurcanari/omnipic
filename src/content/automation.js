@@ -60,6 +60,19 @@
     input.setAttribute('data-omnipic-target', '');
   }
 
+  // The signed-in user's current profile photo on this page, from the
+  // recipe's avatar selectors (an <img>, or an SVG <image> as on Facebook).
+  function avatarUrl(recipe) {
+    for (const s of recipe?.avatar || []) {
+      for (const el of document.querySelectorAll(s)) {
+        if (!visible(el)) continue;
+        const src = el.currentSrc || el.src || el.href?.baseVal || el.getAttribute('xlink:href') || el.getAttribute('href');
+        if (src && /^https:/.test(src)) return src;
+      }
+    }
+    return null;
+  }
+
   async function photoFile() {
     const { photo } = await chrome.storage.local.get('photo');
     if (!photo) throw new Error('Eklentide kayıtlı fotoğraf yok.');
@@ -211,10 +224,14 @@
         finished = true;
         setMsg('Fotoğrafın güncellendi.', 'ok', 1);
         $('sub').textContent = 'Değişikliğin sayfada görünmesi birkaç saniye sürebilir.';
-        report(true, `${name} fotoğrafı güncellendi.`);
         $('go').style.display = 'none';
         $('cancel').disabled = false;
         $('cancel').textContent = 'Kapat';
+        // Give the page a moment to show the new photo, then remember it.
+        // The extension closes this tab once it gets the result.
+        await sleep(2500);
+        const avatar = avatarUrl(recipe);
+        chrome.runtime.sendMessage({ type: 'automationResult', id, ok: true, message: `${name} fotoğrafı güncellendi.`, avatar });
         setTimeout(close, 3500);
       } catch (e) {
         finished = true;
@@ -236,4 +253,8 @@
   }
 
   globalThis.omnipicStart = showPanel;
+  globalThis.omnipicPeek = async (id) => {
+    const recipe = globalThis.OMNIPIC_RECIPES?.[id];
+    return waitFor(() => avatarUrl(recipe), 12_000, 400);
+  };
 })();

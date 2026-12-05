@@ -9,6 +9,8 @@
 //   { save: /re/, selectors: [css...], scope: 'dialog'|'document', optional }
 //        click matching buttons repeatedly (crop "Apply", then "Save", ...)
 //   { wait: ms }
+// avatar: css selectors for the signed-in user's current photo (<img> or SVG
+//   <image>); shown in the popup so you can see what each site has now.
 // done: how success is judged: 'dialog-closed' (default) or 'none'.
 globalThis.OMNIPIC_RECIPES = {
   linkedin: {
@@ -16,6 +18,7 @@ globalThis.OMNIPIC_RECIPES = {
     // a link that opens a native <dialog>; "Update" → "Upload photo" (opens the
     // picker via input.click(), caught by page-hook) → "Edit image" → "Save changes".
     hosts: ['www.linkedin.com'],
+    avatar: ['img.pv-top-card-profile-picture__image--show', 'img.pv-top-card-profile-picture__image', '.pv-top-card__photo img', 'img.global-nav__me-photo'],
     steps: [
       { click: ['a[aria-label="Profile photo"]', 'a[aria-label="Profil fotoğrafı"]', 'button.pv-top-card-profile-picture__container',
         '.pv-top-card__edit-photo-button', 'button[aria-label*="profile photo" i]', 'button[aria-label*="profil fotoğraf" i]'], untilFile: true },
@@ -32,6 +35,7 @@ globalThis.OMNIPIC_RECIPES = {
     // button opens a menu, "Profil resmi seç" opens the picker dialog with a
     // file input, then a crop dialog with "Kaydet".
     hosts: ['www.facebook.com', 'web.facebook.com', 'm.facebook.com'],
+    avatar: ['[aria-label="Profil resmi işlemleri"] image', '[aria-label="Profile picture actions"] image', '[aria-label="Profiliniz"] image', '[aria-label="Your profile"] image'],
     steps: [
       { click: ['[role="button"][aria-label="Profil resmi işlemleri"]', '[role="button"][aria-label="Profile picture actions"]',
         '[aria-label="Update profile picture"]', '[aria-label="Profil resmini güncelle"]'], untilFile: true },
@@ -47,6 +51,7 @@ globalThis.OMNIPIC_RECIPES = {
     // "Upload photo" calls input.click() on one of two hidden inputs (page-hook
     // tags the right one), and Instagram saves as soon as the file changes.
     hosts: ['www.instagram.com'],
+    avatar: ['img[alt*="profile picture" i]', 'img[alt*="profil fotoğraf" i]', 'img[alt*="profil resm" i]'],
     steps: [
       { click: [], text: /^(change photo|change profile photo|fotoğrafı değiştir|profil fotoğrafını değiştir)$/i },
       { click: [], text: /^(upload photo|fotoğraf yükle)$/i, optional: true },
@@ -58,6 +63,7 @@ globalThis.OMNIPIC_RECIPES = {
   x: {
     // Checked against the live site on 2026-12-03 (up to Apply).
     hosts: ['x.com', 'twitter.com'],
+    avatar: ['[data-testid="SideNav_AccountSwitcher_Button"] img', '[data-testid^="UserAvatar-Container"] img'],
     steps: [
       { click: ['a[href="/settings/profile"]', '[data-testid="editProfileButton"]'], untilFile: true, optional: true },
       // The edit-profile modal has two inputs: banner first, avatar second.
@@ -68,6 +74,7 @@ globalThis.OMNIPIC_RECIPES = {
   github: {
     // Checked against the live site on 2026-12-03 (up to "Set new profile picture").
     hosts: ['github.com'],
+    avatar: ['img.avatar-user', '.AppHeader-user img.avatar', 'summary img.avatar', 'img.avatar[alt^="@"]'],
     steps: [
       { file: '#avatar_upload, input[type="file"][name="avatar"]' },
       { save: /^(set new profile picture|update profile picture)$/i },
@@ -75,6 +82,7 @@ globalThis.OMNIPIC_RECIPES = {
   },
   reddit: {
     hosts: ['www.reddit.com', 'new.reddit.com'],
+    avatar: ['#expand-user-drawer-button img', 'img[alt="User Avatar"]', 'img[alt*="avatar" i]'],
     steps: [
       { click: ['[aria-label*="avatar" i][role="button"]', 'button[aria-label*="profile picture" i]'],
         text: /^(upload|upload image|change avatar|edit avatar|profile picture|avatar|yükle|avatarı değiştir)$/i, untilFile: true, optional: true },
@@ -85,6 +93,7 @@ globalThis.OMNIPIC_RECIPES = {
   },
   pinterest: {
     hosts: ['www.pinterest.com', 'tr.pinterest.com'],
+    avatar: ['[data-test-id="header-profile"] img', '[data-test-id="header-avatar"] img', 'img[alt*="profile" i]'],
     steps: [
       { click: [], text: /^(change|değiştir)$/i, untilFile: true, optional: true },
       { click: [], text: /^(choose photo|upload|fotoğraf seç|yükle)$/i, untilFile: true, optional: true },
@@ -96,6 +105,7 @@ globalThis.OMNIPIC_RECIPES = {
   },
   tiktok: {
     hosts: ['www.tiktok.com'],
+    avatar: ['[data-e2e="profile-icon"] img', '[data-e2e="user-avatar"] img', '[data-e2e="nav-profile"] img'],
     steps: [
       { click: ['[data-e2e="edit-profile-entrance"]'], text: /^(edit profile|profili düzenle)$/i, untilFile: true },
       { file: '[role="dialog"] input[type="file"], input[type="file"][accept*="image"]' },
@@ -104,6 +114,7 @@ globalThis.OMNIPIC_RECIPES = {
   },
   discord: {
     hosts: ['discord.com'],
+    avatar: ['section[aria-label="User area"] img', 'section[aria-label="Kullanıcı alanı"] img', '[class*="panels"] [class*="avatar"] img'],
     steps: [
       { click: ['button[aria-label="User Settings"]', 'button[aria-label="Kullanıcı Ayarları"]'] },
       { click: ['[data-tab-id="Profile Customization"]'], text: /^(profiles|profile|profiller|profil)$/i },
@@ -117,6 +128,7 @@ globalThis.OMNIPIC_RECIPES = {
   },
   whatsapp: {
     hosts: ['web.whatsapp.com'],
+    avatar: ['header img[draggable]', 'header [role="button"] img'],
     steps: [
       { click: ['header [role="button"] img', 'button[aria-label="Profile"]', 'button[aria-label="Profil"]'], untilFile: true },
       { click: ['[aria-label="profile photo"]', '[aria-label="profil fotoğrafı"]'], untilFile: true, optional: true },
