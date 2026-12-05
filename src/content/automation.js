@@ -1,9 +1,11 @@
 // Generic in-session upload engine. Injected (with recipes.js and the MAIN
-// world page-hook.js) into a platform's settings page. It shows a confirmation
-// panel and only runs the recipe after the user clicks "Yükle".
+// world page-hook.js) into a platform's settings page. It shows a status panel
+// and runs the recipe on its own after a short pause; "Vazgeç" stops it before
+// it starts.
 (() => {
   if (globalThis.omnipicStart) return;
 
+  const AUTO_START_MS = 1500;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const visible = (el) => el && el.getClientRects().length > 0;
   const label = (el) => (el.innerText || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
@@ -172,7 +174,7 @@
         <div class="main"><img id="thumb" alt=""><div><div class="q" id="q"></div><div class="sub" id="sub"></div></div></div>
         <div class="bar" id="bar"><i id="fill"></i></div>
         <div class="msg" id="msg" role="status" aria-live="polite"></div>
-        <div class="btns"><button class="b" id="cancel">Vazgeç</button><button class="b primary" id="go">Yükle</button></div>
+        <div class="btns"><button class="b" id="cancel">Vazgeç</button><button class="b primary" id="go" hidden>Yükle</button></div>
       </div>`;
     document.documentElement.appendChild(host);
     const $ = (x) => shadow.getElementById(x);
@@ -192,9 +194,12 @@
     photoFile().then(({ dataUrl }) => { $('thumb').src = dataUrl; }).catch((e) => setMsg(e.message, 'error'));
     $('cancel').addEventListener('click', () => (finished ? close() : cancel()));
     $('x').addEventListener('click', () => (finished ? close() : cancel()));
-    setTimeout(() => $('go').focus(), 50);
+    setTimeout(() => $('cancel').focus(), 50);
 
-    $('go').addEventListener('click', async () => {
+    let started = false;
+    const start = async () => {
+      if (started || finished) return;
+      started = true;
       $('go').disabled = true;
       $('cancel').disabled = true;
       $('go').textContent = 'Yükleniyor…';
@@ -222,7 +227,12 @@
         document.documentElement.removeAttribute('data-omnipic-armed');
         document.removeEventListener('click', blockPicker, true);
       }
-    });
+    };
+    $('go').addEventListener('click', start);
+
+    // Start on its own once the page has had a moment to settle.
+    setMsg('Birazdan otomatik başlayacak…', 'run');
+    setTimeout(start, AUTO_START_MS);
   }
 
   globalThis.omnipicStart = showPanel;

@@ -102,13 +102,13 @@ try {
   await shot(popup, 'popup-ready');
   console.log('ok popup: 5 chosen platforms listed, CTA targets 4');
 
-  // "Update everywhere": automation tabs open one after another.
+  // "Update everywhere": automation tabs open one after another and upload on their own.
   await popup.locator('footer .btn.primary').click();
   const done = [];
   for (let i = 0; i < 4; i++) {
     const tab = await ctx.waitForEvent('page', { timeout: 30000 });
     await tab.waitForLoadState();
-    const panel = tab.locator('#omnipic-panel #go');
+    const panel = tab.locator('#omnipic-panel');
     await panel.waitFor({ timeout: 20000 });
     if (i === 0) {
       await popup.waitForTimeout(300);
@@ -116,7 +116,7 @@ try {
       await tab.setViewportSize({ width: 900, height: 420 });
       await tab.screenshot({ path: path.join(shots, 'panel.png') });
     }
-    await panel.click();
+    // No click: the panel starts the upload on its own.
     try { await tab.waitForFunction(() => window.result, null, { timeout: 40000 }); } catch (e) { console.log('FAIL at', tab.url(), await tab.evaluate(() => document.getElementById('omnipic-panel')?.shadowRoot?.getElementById('msg')?.textContent)); throw e; }
     const result = await tab.evaluate(() => window.result);
     assert.equal(result.type, 'image/jpeg');

@@ -11,7 +11,7 @@ Fotoğrafı bir kere seçersin. Eklenti onu kare olarak kırpar (en fazla 1024×
 | Gravatar | Gravatar REST API v3 (`POST /v3/me/avatars`) | Gravatar geliştirici uygulaması (client ID) |
 | Mastodon | Resmi API (`PATCH /api/v1/accounts/update_credentials`) | Sunucu adresi + `write:accounts` token'ı |
 | Bluesky | AT Protocol (`uploadBlob` + profil kaydı) | Kullanıcı adı + uygulama şifresi |
-| LinkedIn, Facebook, Instagram, X, GitHub, Reddit, Pinterest, TikTok, Discord, WhatsApp Web | Açık oturumunda arayüz otomasyonu, **tek tık onaylı** | Gerekmez |
+| LinkedIn, Facebook, Instagram, X, GitHub, Reddit, Pinterest, TikTok, Discord, WhatsApp Web | Açık oturumunda arayüz otomasyonu, **sekmede otomatik** | Gerekmez |
 | Google (YouTube, Gmail), Telegram | Ayar sayfasını açar ve fotoğrafı indirir | Gerekmez |
 
 Şifre saklanmaz, sunucu yoktur. Token'lar ve fotoğraf sadece tarayıcının `chrome.storage.local` alanında durur.
@@ -66,21 +66,21 @@ Kurulum yok, sadece o sitede oturumun açık olmalı. Popup'ta **Senkronla** dey
 1. İlk kurulumda açılan sayfada kullandığın platformları seç. Kurulum isteyenlerin adımları aynı sayfada açılır, yazdıkça kaydedilir.
 2. Araç çubuğundaki Omnipic simgesine tıkla, fotoğrafını seç ya da sürükleyip bırak.
 3. Kırpma ekranında fotoğrafı sürükleyerek ortala, kaydırıcıyla yakınlaştır, **Kaydet** de. Fotoğraf çok küçükse uyarı çıkar.
-4. **Her yerde güncelle**’ye bas. API’li platformlar arka planda aynı anda güncellenir. Tek tık onaylı olanların sekmeleri sırayla açılır, her birinde **Yükle**’ye basarsın. Başarılı olan sekme kendiliğinden kapanır ve sıradaki açılır.
-5. Her platformun durumu listede görünür: Güncel, Eski fotoğraf, Sekmede onayını bekliyor, Güncellenemedi (nedeniyle birlikte).
+4. **Her yerde güncelle**’ye bas. API’li platformlar arka planda aynı anda güncellenir. Otomasyonlu olanların sekmeleri sırayla açılır ve fotoğraf her birinde otomatik yüklenir (sağ üstteki panelden **Vazgeç** ile durdurabilirsin). Başarılı olan sekme kendiliğinden kapanır ve sıradaki açılır.
+5. Her platformun durumu listede görünür: Güncel, Eski fotoğraf, Sekmede yükleniyor, Güncellenemedi (nedeniyle birlikte).
 
 | Fotoğraf seç | Kırp | Güncelleniyor | Hepsi güncel | Koyu tema |
 |---|---|---|---|---|
 | ![](docs/screenshots/popup-empty.png) | ![](docs/screenshots/popup-crop.png) | ![](docs/screenshots/popup-running.png) | ![](docs/screenshots/popup-done.png) | ![](docs/screenshots/popup-dark.png) |
 
-Kurulum sayfası ve sitede çıkan onay paneli:
+Kurulum sayfası ve sitede çıkan durum paneli:
 
 ![](docs/screenshots/setup.png)
 ![](docs/screenshots/panel.png)
 
 ## Riskler ve sınırlar
 - **Kırılganlık:** Otomasyon sitelerin HTML yapısına bağlıdır ve site arayüzü değişince bozulur. Bütün site adımları tek dosyada, `src/content/recipes.js` içinde durur. Tarifler sahte sayfalarla test edildi, gerçek sitelerde ilk kullanımda ayar gerekebilir.
-- **Kullanım şartları:** LinkedIn, Facebook, Instagram, X, TikTok ve diğerlerinin kullanım şartları otomasyonu kısıtlar. Bu yüzden eklenti her yüklemeden önce kullanıcıdan tek tık onay alır ve arka planda kendiliğinden hiçbir siteye dokunmaz. Mağaza incelemesinde bu kısım sorun çıkarabilir.
+- **Kullanım şartları:** LinkedIn, Facebook, Instagram, X, TikTok ve diğerlerinin kullanım şartları otomasyonu kısıtlar. Bu yüzden eklenti yalnızca sen **Her yerde güncelle**’ye bastığında sekmeleri açar ve arka planda kendiliğinden hiçbir siteye dokunmaz. Mağaza incelemesinde bu kısım sorun çıkarabilir.
 - **Google ve Telegram:** Google profil fotoğrafı penceresi başka bir alan adından gelen bir iframe içinde açılıyor, Telegram'ın da resmi kullanıcı API'si (MTProto) tarayıcıdan kullanmak için ağır. İkisi şimdilik "ayar sayfasını aç" modunda.
 - **Token'lar:** Slack, Mastodon token'ları, Bluesky uygulama şifresi ve OAuth token'ları tarayıcıda şifrelenmeden saklanır (Chrome eklentilerinde standart durum). Microsoft ve Gravatar token'ları kısa ömürlüdür, süre dolunca yeniden giriş istenir.
 - **Chrome Web Store:** Yayınlarken `tabs`, `scripting`, `downloads` ve LinkedIn host izninin gerekçesini mağaza formunda açıklaman gerekir. Gizlilik politikası sayfası da istenir.
@@ -100,7 +100,7 @@ src/background.js        servis çalışanı: senkron, durumlar, mesajlar
 src/lib/                 platform listesi, OAuth, depolama
 src/providers/           API sağlayıcıları + automation.js (sekme açıp betikleri enjekte eder)
 src/content/recipes.js   site başına otomasyon adımları
-src/content/automation.js onay paneli + tarif motoru
+src/content/automation.js durum paneli + tarif motoru
 src/content/page-hook.js sitenin dosya seçiciyi açmasını engeller (MAIN world)
 popup/  options/         arayüz (ortak tasarım değişkenleri: src/lib/theme.css, yardımcılar: src/lib/ui.js)
 test/                    birim ve uçtan uca testler

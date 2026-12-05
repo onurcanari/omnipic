@@ -250,7 +250,7 @@ function footerView() {
       h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(finished) },
         Object.assign(h('i'), { style: `width:${(finished / total) * 100}%` })),
       current ? h('div', { class: 'now' }, monogram(current, 20),
-        h('span', {}, currentStatus?.state === 'pending' ? `${current.name} sekmesinde “Yükle”ye bas` : `${current.name} açılıyor…`),
+        h('span', {}, currentStatus?.state === 'pending' ? `${current.name} sekmesinde yükleniyor…` : `${current.name} açılıyor…`),
         currentStatus?.tabId ? h('button', { class: 'btn', onclick: () => send({ type: 'focusTab', tabId: currentStatus.tabId }) }, 'Sekmeye git') : null) : null);
   }
 
@@ -258,11 +258,11 @@ function footerView() {
   const outdated = targets.filter((p) => !isUpToDate(p, statuses[p.id], state.photo));
   const autos = outdated.filter((p) => p.kind === 'automation').length;
   const btn = h('button', { class: `btn block ${outdated.length ? 'primary' : 'done'}`, disabled: !outdated.length,
-    onclick: () => { send({ type: 'syncAll' }); if (autos) toast('Sekmeler sırayla açılacak. Her birinde “Yükle”ye bas.'); } },
+    onclick: () => { send({ type: 'syncAll' }); if (autos) toast('Sekmeler sırayla açılacak, fotoğraf her birinde otomatik yüklenecek.'); } },
   outdated.length ? h('span', {}, `Her yerde güncelle · ${outdated.length}`) : h('span', {}, 'Hepsi güncel'),
   outdated.length ? h('i', { html: ICON.arrow, style: 'display:inline-flex' }) : h('i', { html: ICON.check, style: 'display:inline-flex' }));
   return h('div', {}, btn,
-    autos ? h('div', { class: 'note' }, `${autos} platform sırayla sekmede açılacak, her birinde tek tıkla onaylarsın.`) : null);
+    autos ? h('div', { class: 'note' }, `${autos} platform sırayla sekmede açılıp otomatik güncellenecek.`) : null);
 }
 
 // ---- Render -----------------------------------------------------------------

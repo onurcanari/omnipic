@@ -90,13 +90,13 @@ export const PLATFORMS = [
 
 export const KIND_LABEL = {
   api: 'Otomatik',
-  automation: 'Tek tık onaylı',
+  automation: 'Sekmede otomatik',
   manual: 'Elle',
 };
 
 export const KIND_HELP = {
   api: 'Resmi API ile arka planda güncellenir. Bir kerelik kurulum gerekir.',
-  automation: 'Sitede oturumun açıkken ayar sayfası açılır, sen onaylayınca fotoğraf otomatik yüklenir.',
+  automation: 'Sitede oturumun açıkken ayar sayfası açılır, fotoğraf otomatik yüklenir.',
   manual: 'Ayar sayfası açılır ve fotoğraf indirilir, yüklemeyi sen yaparsın.',
 };
 

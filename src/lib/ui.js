@@ -46,7 +46,7 @@ export function statusView(platform, status, settings, photo) {
   const s = status || {};
   switch (s.state) {
     case 'running': return { tone: 'busy', icon: ICON.sync, label: 'Güncelleniyor…' };
-    case 'pending': return { tone: 'busy', icon: ICON.clock, label: 'Sekmede onayını bekliyor' };
+    case 'pending': return { tone: 'busy', icon: ICON.clock, label: 'Sekmede yükleniyor' };
     case 'error': return { tone: 'error', icon: ICON.alert, label: 'Güncellenemedi', detail: s.message };
     case 'cancelled': return { tone: 'muted', icon: ICON.dot, label: s.message || 'İptal edildi' };
     case 'ok':
