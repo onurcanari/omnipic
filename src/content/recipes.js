@@ -127,7 +127,9 @@ globalThis.OMNIPIC_RECIPES = {
     // hCaptcha (the engine waits for the user to tick it).
     hosts: ['discord.com'],
     avatar: ['section[aria-label="User Status and Settings"] img', 'section[aria-label="Kullanıcı Durumu ve Ayarlar"] img',
-      'section[aria-label="User area"] img', 'section[aria-label="Kullanıcı alanı"] img'],
+      'section[aria-label="User area"] img', 'section[aria-label="Kullanıcı alanı"] img',
+      // Language-independent: the panel that holds the settings gear.
+      'section:has(button[aria-label="User Settings"]) img', 'section:has(button[aria-label="Kullanıcı Ayarları"]) img'],
     steps: [
       { click: ['button[aria-label="User Settings"]', 'button[aria-label="Kullanıcı Ayarları"]'], untilFile: true },
       { click: ['[data-tab-id="Profile Customization"]'], text: /(^|\n)(edit profiles?|profilleri düzenle|profiles|profiller)$/i, untilFile: true },
