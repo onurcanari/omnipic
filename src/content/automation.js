@@ -78,6 +78,20 @@
     return null;
   }
 
+  // Some sites (Discord) ask for a CAPTCHA when saving. We never solve it:
+  // bring the tab forward, ask the user to tick it, and wait.
+  const CAPTCHA = 'iframe[src*="hcaptcha.com"], iframe[src*="recaptcha"], iframe[src*="challenges.cloudflare.com"], iframe[title*="captcha" i]';
+  const captchaShown = () => [...document.querySelectorAll(CAPTCHA)].some(visible);
+  async function waitCaptcha(setMsg) {
+    if (!captchaShown()) return;
+    setMsg('Site robot doğrulaması istiyor. Kutucuğu sen işaretle, sonra otomatik devam edeceğim.', 'warn');
+    chrome.runtime.sendMessage({ type: 'focusMe' }).catch(() => {});
+    const gone = await waitFor(() => !captchaShown(), 180_000, 500);
+    if (!gone) throw new Error('Robot doğrulaması tamamlanmadı.');
+    setMsg('Doğrulama tamam, kaydediliyor…', 'run');
+    await sleep(2500);
+  }
+
   async function photoFile() {
     const { photo } = await chrome.storage.local.get('photo');
     if (!photo) throw new Error('Eklentide kayıtlı fotoğraf yok.');
@@ -148,18 +162,22 @@
           btn.click();
           clicked++;
           await sleep(1500);
+          await waitCaptcha(setMsg);
         }
         if (!clicked && !step.optional) throw new Error('"Kaydet" düğmesi bulunamadı.');
       }
     }
 
+    await waitCaptcha(setMsg);
     if ((recipe.done || 'dialog-closed') === 'dialog-closed') {
       const closed = await waitFor(() => !lastDialog(), recipe.doneTimeout || 8000);
       if (!closed) throw new Error('Pencere kapanmadı, kaydetme doğrulanamadı.');
     }
   }
 
-  function showPanel(id, name) {
+  // autoStart: false keeps the panel waiting until the extension calls
+  // omnipicGo() (tabs are pre-loaded together, then run one by one in front).
+  function showPanel(id, name, { autoStart = true } = {}) {
     const recipe = globalThis.OMNIPIC_RECIPES?.[id];
     const report = (ok, message) => chrome.runtime.sendMessage({ type: 'automationResult', id, ok, message });
     if (!recipe) { report(false, `Tarif bulunamadı: ${id}`); return; }
@@ -191,6 +209,7 @@
         .msg { margin:10px 16px 0; font-size:13px; color:var(--fg2); min-height:0; }
         .msg:empty { display:none; }
         .err { color:#b91c1c; } @media (prefers-color-scheme: dark) { .err { color:#f87171; } }
+.warn { color:#b45309; } @media (prefers-color-scheme: dark) { .warn { color:#fbbf24; } }
         .ok { color:#15803d; } @media (prefers-color-scheme: dark) { .ok { color:#4ade80; } }
         .btns { display:flex; gap:8px; padding:14px 16px 16px; justify-content:flex-end; }
         button.b { all:unset; box-sizing:border-box; height:36px; padding:0 16px; border-radius:8px; cursor:pointer; font-weight:500;
@@ -215,7 +234,7 @@
     let finished = false;
     const setMsg = (text, kind = 'run', fraction) => {
       $('msg').textContent = text;
-      $('msg').className = `msg ${kind === 'error' ? 'err' : kind === 'ok' ? 'ok' : ''}`;
+      $('msg').className = `msg ${kind === 'error' ? 'err' : kind === 'ok' ? 'ok' : kind === 'warn' ? 'warn' : ''}`;
       if (fraction != null) { $('bar').style.display = 'block'; $('fill').style.width = `${Math.max(8, fraction * 100)}%`; }
     };
     const close = () => { host.remove(); document.removeEventListener('keydown', onKey, true); };
@@ -269,9 +288,14 @@
     };
     $('go').addEventListener('click', start);
 
-    // Start on its own once the page has had a moment to settle.
-    setMsg('Birazdan otomatik başlayacak…', 'run');
-    setTimeout(start, AUTO_START_MS);
+    if (autoStart) {
+      // Start on its own once the page has had a moment to settle.
+      setMsg('Birazdan otomatik başlayacak…', 'run');
+      setTimeout(start, AUTO_START_MS);
+    } else {
+      setMsg('Sırada bekliyor, birazdan başlayacak…', 'run');
+      globalThis.omnipicGo = () => { setTimeout(start, AUTO_START_MS); return true; };
+    }
   }
 
   globalThis.omnipicStart = showPanel;

@@ -17,7 +17,7 @@ async function okStatus(message) {
   return { state: 'ok', message, photoAt: photo?.updatedAt || 0 };
 }
 
-async function syncOne(id, { active = true } = {}) {
+async function syncOne(id, { active = true, autoStart = true } = {}) {
   const platform = getPlatform(id);
   const provider = platform && providerFor(platform);
   if (!platform || !provider) throw new Error(`Bilinmeyen platform: ${id}`);
@@ -33,7 +33,7 @@ async function syncOne(id, { active = true } = {}) {
   await setStatus(id, { state: 'running', message: 'Güncelleniyor…' });
   try {
     const blob = await dataUrlToBlob(photo.dataUrl);
-    const result = await provider.sync({ blob, settings, photo, platform, active });
+    const result = await provider.sync({ blob, settings, photo, platform, active, autoStart });
     const status = result && result.pending
       ? { state: 'pending', message: result.message, tabId: result.tabId }
       : await okStatus(result || 'Güncellendi.');
@@ -47,10 +47,12 @@ async function syncOne(id, { active = true } = {}) {
 }
 
 // ---- "Update everywhere" run ------------------------------------------------
-// Every platform runs at the same time: API platforms in the background,
-// automation platforms each in their own background tab. The run is finished
-// once every platform has a final status; it is re-checked on each event
-// (result message, tab closed), so it survives the service worker sleeping.
+// API platforms run at the same time in the background. Automation platforms
+// all load at once in background tabs, then upload one by one with their tab
+// in front (sites throttle hidden tabs and stall halfway). Each tab closes
+// when it succeeds and the next one starts. The queue lives in storage and
+// advances on events (result message, tab closed), so it survives the service
+// worker sleeping.
 
 const FINAL = ['ok', 'error', 'cancelled', 'needs-setup'];
 
@@ -73,14 +75,47 @@ async function syncAll() {
   if (!photo) throw new Error('Önce bir fotoğraf seç.');
   const enabled = PLATFORMS.filter((p) => isEnabled(p, settings));
   const targets = enabled.filter((p) => (p.kind === 'api' && !missingSetup(p, settings).length) || p.kind === 'automation');
-  await saveRun({ active: true, ids: targets.map((p) => p.id), startedAt: Date.now() });
-  await Promise.all(targets.map((p) => syncOne(p.id, { active: false })));
+  const api = targets.filter((p) => p.kind === 'api');
+  const auto = targets.filter((p) => p.kind === 'automation');
+  await saveRun({ active: true, ids: targets.map((p) => p.id), startedAt: Date.now(), queue: [], current: null });
+  const apiDone = Promise.all(api.map((p) => syncOne(p.id)));
+  const opened = await Promise.all(auto.map((p) => syncOne(p.id, { active: false, autoStart: false })));
+  const run = await getRun();
+  if (run.active) {
+    await saveRun({ ...run, queue: auto.filter((p, i) => opened[i].state === 'pending').map((p) => p.id) });
+    await nextAutomation();
+  }
+  await apiDone;
   await checkRunDone();
+}
+
+async function nextAutomation() {
+  for (;;) {
+    const run = await getRun();
+    if (!run.active) return;
+    const id = run.queue?.[0];
+    if (!id) {
+      await saveRun({ ...run, current: null });
+      return checkRunDone();
+    }
+    await saveRun({ ...run, queue: run.queue.slice(1), current: id });
+    const { statuses = {} } = await chrome.storage.local.get('statuses');
+    const s = statuses[id];
+    if (s?.state !== 'pending' || !s.tabId) continue;
+    try {
+      await focusTab(s.tabId);
+      await automation.start(s.tabId);
+      await setStatus(id, { ...s, message: 'Sekmede otomatik yükleniyor.' });
+      return; // the result message (or the tab closing) moves on
+    } catch (e) {
+      await setStatus(id, { state: 'error', message: String(e.message || e) });
+    }
+  }
 }
 
 async function cancelRun() {
   const run = await getRun();
-  await saveRun({ ...run, active: false });
+  await saveRun({ ...run, active: false, queue: [], current: null });
   // Close tabs that are still working; onRemoved marks them cancelled.
   const { statuses = {} } = await chrome.storage.local.get('statuses');
   for (const s of Object.values(statuses)) {
@@ -96,13 +131,19 @@ async function onAutomationResult(id, ok, message, avatar) {
   if (ok && avatar) await setAvatar(id, { url: avatar, loggedIn: true });
   // The tab was opened only for the upload: close it once it worked.
   if (ok && tabId) await chrome.tabs.remove(tabId).catch(() => {});
+  const run = await getRun();
+  if (run.active && run.current === id) await nextAutomation();
   await checkRunDone();
 }
 
 chrome.tabs.onRemoved.addListener(async (tabId) => {
   const { statuses = {} } = await chrome.storage.local.get('statuses');
   for (const [id, s] of Object.entries(statuses)) {
-    if (s.state === 'pending' && s.tabId === tabId) await setStatus(id, { state: 'cancelled', message: 'Sekme kapatıldı.' });
+    if (s.state === 'pending' && s.tabId === tabId) {
+      await setStatus(id, { state: 'cancelled', message: 'Sekme kapatıldı.' });
+      const run = await getRun();
+      if (run.active && run.current === id) await nextAutomation();
+    }
   }
   await checkRunDone();
 });
@@ -179,6 +220,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       case 'peekAll': peekAll().catch((e) => console.error(e)); return null; // progress is reported via storage
       case 'openManual': return openManual(msg.id);
       case 'focusTab': return focusTab(msg.tabId);
+      case 'focusMe': return sender.tab ? focusTab(sender.tab.id) : null;
       case 'automationResult':
         // Only trust results from our own content script on that platform's site.
         if (sender.id !== chrome.runtime.id) return null;

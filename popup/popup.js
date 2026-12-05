@@ -263,25 +263,27 @@ function footerView() {
       return s && s.at >= run.startedAt && ['ok', 'error', 'cancelled', 'needs-setup'].includes(s.state);
     }).length;
     const total = run.ids?.length || 1;
-    const working = (run.ids || []).map(getPlatform).filter((p) => p && ['running', 'pending'].includes(statuses[p.id]?.state));
+    const current = run.current && getPlatform(run.current);
+    const waiting = (run.queue || []).map(getPlatform).filter(Boolean);
     return h('div', { class: 'run' },
       h('div', { class: 'line' }, h('b', {}, 'Güncelleniyor', h('span', { class: 'count' }, `${finished}/${total}`)),
         h('button', { class: 'btn ghost', onclick: () => send({ type: 'cancelRun' }) }, 'Durdur')),
       h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(finished) },
         Object.assign(h('i'), { style: `width:${(finished / total) * 100}%` })),
-      working.length ? h('div', { class: 'now' }, ...working.slice(0, 6).map((p) => monogram(p, 20)),
-        h('span', {}, `${working.map((p) => p.name).join(', ')} aynı anda güncelleniyor`)) : null);
+      current ? h('div', { class: 'now' }, monogram(current, 20),
+        h('span', {}, `${current.name} güncelleniyor${waiting.length ? ` · ${waiting.length} sırada` : ''}`),
+        statuses[current.id]?.tabId ? h('button', { class: 'btn', onclick: () => send({ type: 'focusTab', tabId: statuses[current.id].tabId }) }, 'Sekmeye git') : null) : null);
   }
 
   const targets = activeTargets();
   const outdated = targets.filter((p) => !isUpToDate(p, statuses[p.id], state.photo));
   const autos = outdated.filter((p) => p.kind === 'automation').length;
   const btn = h('button', { class: `btn block ${outdated.length ? 'primary' : 'done'}`, disabled: !outdated.length,
-    onclick: () => { send({ type: 'syncAll' }); if (autos) toast('Hepsi aynı anda güncelleniyor. Sekmeler arka planda açılıp iş bitince kapanacak.'); } },
+    onclick: () => { send({ type: 'syncAll' }); if (autos) toast('Sekmeler hepsi birden açılıp sırayla güncellenecek, biten kapanacak.'); } },
   outdated.length ? h('span', {}, `Her yerde güncelle · ${outdated.length}`) : h('span', {}, 'Hepsi güncel'),
   outdated.length ? h('i', { html: ICON.arrow, style: 'display:inline-flex' }) : h('i', { html: ICON.check, style: 'display:inline-flex' }));
   return h('div', {}, btn,
-    autos ? h('div', { class: 'note' }, `${autos} platform arka plan sekmelerinde aynı anda güncellenecek.`) : null);
+    autos ? h('div', { class: 'note' }, `${autos} platformun sekmesi birlikte açılıp sırayla güncellenecek.`) : null);
 }
 
 // ---- Render -----------------------------------------------------------------

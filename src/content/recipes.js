@@ -92,14 +92,20 @@ globalThis.OMNIPIC_RECIPES = {
     done: 'none',
   },
   pinterest: {
+    // Checked against the live site (English UI) on 2026-12-05: "Change"
+    // (aria-label "Change profile picture") opens "Change your picture" with a
+    // file input already in the dialog; the page's "Save" button commits.
     hosts: ['www.pinterest.com', 'tr.pinterest.com'],
-    avatar: ['[data-test-id="header-profile"] img', '[data-test-id="header-avatar"] img', 'img[alt*="profile" i]'],
+    avatar: ['img[alt="User profile picture"]', '[data-test-id="header-profile"] img', '[data-test-id="header-avatar"] img', 'img[alt*="profile" i]'],
     steps: [
-      { click: [], text: /^(change|değiştir)$/i, untilFile: true, optional: true },
+      { click: ['button[aria-label="Change profile picture"]', 'button[aria-label="Profil resmini değiştir"]', 'button[aria-label="Profil fotoğrafını değiştir"]'],
+        text: /^(change|değiştir)$/i, untilFile: true },
       { click: [], text: /^(choose photo|upload|fotoğraf seç|yükle)$/i, untilFile: true, optional: true },
-      { file: 'input[type="file"][accept*="image"]' },
-      { save: /^(done|bitti)$/i, optional: true },
-      { save: /^(save|kaydet)$/i, scope: 'document', optional: true },
+      { file: '[role="dialog"] input[type="file"], input[type="file"][accept*="image"]' },
+      { save: /^(done|bitti)$/i, optional: true, max: 1 },
+      { wait: 1500 },
+      { save: /^(save|kaydet)$/i, scope: 'document', max: 1 },
+      { wait: 2000 },
     ],
     done: 'none',
   },
@@ -116,8 +122,9 @@ globalThis.OMNIPIC_RECIPES = {
     // Checked against the live site (Turkish UI) on 2026-12-05: settings is a
     // modal whose header link "Profilleri Düzenle" opens the profile editor;
     // "Avatarını Değiştir" opens "Bir Görsel Seç" with a file input whose
-    // accept list has extensions only (no "image/"). Then crop "Uygula" and the
-    // "Değişiklikleri Kaydet" bar.
+    // accept list has extensions only (no "image/"). Then crop "Uygula" and a
+    // plain "Kaydet" button in the editor, after which Discord may show an
+    // hCaptcha (the engine waits for the user to tick it).
     hosts: ['discord.com'],
     avatar: ['section[aria-label="User Status and Settings"] img', 'section[aria-label="Kullanıcı Durumu ve Ayarlar"] img',
       'section[aria-label="User area"] img', 'section[aria-label="Kullanıcı alanı"] img'],
@@ -128,7 +135,8 @@ globalThis.OMNIPIC_RECIPES = {
         text: /^(change avatar|avatarı değiştir|avatarını değiştir)$/i, untilFile: true },
       { file: '[role="dialog"] input[type="file"], input[type="file"][accept*="image"], input[type="file"][accept*=".png"]', pick: 'last' },
       { save: /^(apply|uygula)$/i },
-      { save: /^(save changes|değişiklikleri kaydet)$/i, scope: 'document' },
+      { save: /^(save|save changes|kaydet|değişiklikleri kaydet)$/i, scope: 'document', max: 1 },
+      { wait: 2000 },
     ],
     done: 'none',
   },

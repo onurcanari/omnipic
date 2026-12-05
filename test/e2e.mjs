@@ -102,7 +102,7 @@ try {
   await shot(popup, 'popup-ready');
   console.log('ok popup: 5 chosen platforms listed, CTA targets 4');
 
-  // "Update everywhere": all automation tabs open at once in the background,
+  // "Update everywhere": all automation tabs load at once, then upload one by one in front;
   // upload on their own and close when done.
   const opened = [];
   const onPage = (p) => opened.push(p);
@@ -123,14 +123,14 @@ try {
     }
     // No click: the panel starts the upload on its own.
     const host = new URL(tab.url()).host;
-    const handle = await tab.waitForFunction(() => window.result, null, { timeout: 40000 });
+    const handle = await tab.waitForFunction(() => window.result, null, { timeout: 120000 });
     const result = await handle.jsonValue();
     assert.equal(result.type, 'image/jpeg');
     if (host === 'x.com') assert.equal(result.input, 'avatar');
     await tab.waitForEvent('close', { timeout: 20000 });
     return host;
   }));
-  console.log('ok run: 4 tabs uploaded in parallel and closed', done.join(', '));
+  console.log('ok run: 4 tabs loaded together, uploaded in turn and closed', done.join(', '));
   await until(popup, async () => {
     const { run, statuses } = await chrome.storage.local.get(['run', 'statuses']);
     return !run.active && ['linkedin', 'facebook', 'x', 'github'].every((id) => statuses[id]?.state === 'ok');

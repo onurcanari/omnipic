@@ -48,16 +48,22 @@ async function openAndInject(platform, active) {
   }
 }
 
-// active: false opens the tab in the background (used when every platform
-// runs at the same time).
-export async function sync({ platform, active = true }) {
+// active: false opens the tab in the background; autoStart: false loads the
+// page and waits for start() (Update everywhere loads every tab at once, then
+// runs them one by one in front, because sites stall in background tabs).
+export async function sync({ platform, active = true, autoStart = true }) {
   const tabId = await openAndInject(platform, active);
   await chrome.scripting.executeScript({
     target: { tabId },
-    func: (id, name) => globalThis.omnipicStart(id, name),
-    args: [platform.id, platform.name],
+    func: (id, name, auto) => globalThis.omnipicStart(id, name, { autoStart: auto }),
+    args: [platform.id, platform.name, autoStart],
   });
-  return { pending: true, tabId, message: 'Sekmede otomatik yükleniyor.' };
+  return { pending: true, tabId, message: autoStart ? 'Sekmede otomatik yükleniyor.' : 'Sırada bekliyor.' };
+}
+
+export async function start(tabId) {
+  const [res] = await chrome.scripting.executeScript({ target: { tabId }, func: () => (globalThis.omnipicGo ? globalThis.omnipicGo() : false) });
+  if (!res?.result) throw new Error('Sekmedeki panel bulunamadı.');
 }
 
 // Reads the profile photo the platform currently shows, in a background tab
