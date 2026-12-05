@@ -145,3 +145,15 @@ test('every session cookie check has host permission for its site', async () => 
     assert.ok(p.session.cookie, `cookie name for ${p.id}`);
   }
 });
+
+test('recipes never match on visible text or localized labels', async () => {
+  await import('../src/content/recipes.js');
+  for (const [id, r] of Object.entries(globalThis.OMNIPIC_RECIPES)) {
+    const all = [...(r.avatar || []), ...r.steps.flatMap((s) => [s.click, s.save, s.file, s.when, s.frame].flat().filter(Boolean))];
+    for (const v of all) {
+      assert.equal(typeof v, 'string', `${id}: selectors only, no RegExp`);
+      assert.ok(!/aria-label|title=|alt=|placeholder/i.test(v), `${id}: no localized attribute in ${v}`);
+    }
+    for (const s of r.steps) assert.ok(!('text' in s), `${id}: no text matching`);
+  }
+});

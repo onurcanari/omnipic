@@ -8,7 +8,9 @@
   const AUTO_START_MS = 1500;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const visible = (el) => el && el.getClientRects().length > 0;
-  const label = (el) => (el.innerText || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
+  // Recipes find elements only by structure (CSS selectors on attributes like
+  // data-testid, roles, types, image sources), never by visible text, so they
+  // work in every UI language.
   const CLICKABLE = 'button, [role="button"], [role="menuitem"], [role="tab"], [role="link"], a, label';
   // The document the recipe works in. A { frame } step switches it to a
   // same-origin iframe (Google's photo editor lives in one).
@@ -26,33 +28,37 @@
     }
   }
 
-  const lastDialog = () => [...doc.querySelectorAll(DIALOG)].filter(visible).pop() || null;
+  // querySelectorAll that also looks inside open shadow roots (Reddit builds
+  // its settings out of web components).
+  function qsa(root, selector) {
+    const out = [...root.querySelectorAll(selector)];
+    const walk = (node) => {
+      for (const el of node.querySelectorAll('*')) {
+        if (el.shadowRoot) { out.push(...el.shadowRoot.querySelectorAll(selector)); walk(el.shadowRoot); }
+      }
+    };
+    walk(root);
+    return out;
+  }
+
+  const lastDialog = () => qsa(doc, DIALOG).filter(visible).pop() || null;
   const enabled = (el) => !el.disabled && el.getAttribute('aria-disabled') !== 'true';
 
-  function bySelectors(selectors = [], root = doc) {
+  // First (or last, with pick: 'last') visible match of the first selector
+  // that matches anything.
+  function bySelectors(selectors = [], root = doc, pick = 'first') {
     for (const s of selectors) {
-      const el = [...root.querySelectorAll(s)].find(visible);
+      const all = qsa(root, s).filter(visible);
+      const el = pick === 'last' ? all.pop() : all[0];
       if (el) return el.closest(CLICKABLE) || el;
     }
     return null;
   }
 
-  function byText(re, root = doc) {
-    if (!re) return null;
-    return [...root.querySelectorAll(CLICKABLE)].find((el) => visible(el) && enabled(el) && re.test(label(el))) || null;
-  }
-
-  function findTarget(step, root) {
-    const dialog = lastDialog();
-    return bySelectors(step.click || step.selectors, root || doc)
-      || (dialog && byText(step.text || step.save, dialog))
-      || byText(step.text || step.save, root || doc);
-  }
-
   function findFileInput(selector, pick = 'first') {
-    const tagged = doc.querySelector('input[type="file"][data-omnipic-target]');
+    const tagged = qsa(doc, 'input[type="file"][data-omnipic-target]')[0];
     if (tagged) return tagged;
-    const all = [...doc.querySelectorAll(selector)].filter((el) => el.matches('input[type="file"]'));
+    const all = qsa(doc, selector).filter((el) => el.matches('input[type="file"]'));
     return pick === 'last' ? all.pop() || null : all[0] || null;
   }
 
@@ -69,7 +75,7 @@
   // recipe's avatar selectors (an <img>, or an SVG <image> as on Facebook).
   function avatarUrl(recipe) {
     for (const s of recipe?.avatar || []) {
-      for (const el of doc.querySelectorAll(s)) {
+      for (const el of qsa(doc, s)) {
         if (!visible(el)) continue;
         const src = el.currentSrc || el.src || el.href?.baseVal || el.getAttribute('xlink:href') || el.getAttribute('href');
         if (src && /^https:/.test(src)) return src;
@@ -125,7 +131,10 @@
           if (next && findFileInput(next.file, next.pick)) continue;
         }
         setMsg('Fotoğraf penceresi açılıyor…', 'run', i / steps.length);
-        const el = await waitFor(() => findTarget(step), step.optional ? 3000 : 10_000);
+        const el = await waitFor(() => {
+          const root = step.scope === 'dialog' ? lastDialog() : doc;
+          return root && bySelectors(step.click, root, step.pick);
+        }, step.optional ? 3000 : 10_000);
         if (!el) {
           if (step.optional) continue;
           throw new Error(`Adım ${i + 1}: tıklanacak öğe bulunamadı.`);
@@ -154,8 +163,10 @@
         let clicked = 0;
         for (let n = 0; n < (step.max || 4); n++) {
           const btn = await waitFor(() => {
-            const root = step.scope === 'doc' ? doc : lastDialog() || doc;
-            const el = findTarget({ selectors: step.selectors, save: step.save }, root);
+            const root = step.scope === 'document' ? doc : lastDialog() || doc;
+            // when: wait until the screen that has this button is showing.
+            if (step.when && !qsa(root, step.when).some(visible)) return null;
+            const el = bySelectors(step.save, root, step.pick);
             return el && enabled(el) ? el : null;
           }, clicked ? 3000 : step.optional ? 6000 : 15_000);
           if (!btn) break;
