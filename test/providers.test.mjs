@@ -130,3 +130,18 @@ test('dev reload watches every extension source file', async () => {
   const actual = ['manifest.json', ...['src', 'popup', 'options'].flatMap(walk)].filter((f) => /\.(js|css|html|json)$/.test(f)).sort();
   assert.deepEqual([...WATCHED_FILES].sort(), actual);
 });
+
+test('every session cookie check has host permission for its site', async () => {
+  const { PLATFORMS } = await import('../src/lib/platforms.js');
+  const fs = await import('node:fs');
+  const manifest = JSON.parse(fs.readFileSync(new URL('../manifest.json', import.meta.url), 'utf8'));
+  assert.ok(manifest.permissions.includes('cookies'));
+  const allowed = (url) => manifest.host_permissions.some((pat) => {
+    const re = new RegExp(`^${pat.replace(/[.]/g, '\.').replace(/\*/g, '[^/]*')}$`);
+    return re.test(url) || re.test(`${url}x`);
+  });
+  for (const p of PLATFORMS.filter((x) => x.session)) {
+    assert.ok(allowed(p.session.url), `host permission for ${p.id} session check`);
+    assert.ok(p.session.cookie, `cookie name for ${p.id}`);
+  }
+});

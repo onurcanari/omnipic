@@ -19,7 +19,7 @@ const h = (tag, attrs = {}, ...children) => {
   return el;
 };
 
-let state = { settings: null, photo: null, statuses: {}, avatars: {}, peek: { active: false }, run: { active: false } };
+let state = { settings: null, photo: null, statuses: {}, avatars: {}, sessions: {}, peek: { active: false }, run: { active: false } };
 let editing = null; // crop editor state while open
 
 function toast(text) {
@@ -216,13 +216,14 @@ function rowView(p) {
   const v = statusView(p, status, state.settings, state.photo);
   const av = state.avatars[p.id];
   const busy = ['running', 'pending'].includes(status?.state);
+  const signedOut = state.sessions[p.id] === false || av?.loggedIn === false;
   return h('li', { class: 'row' },
     faceView(p),
     h('div', { class: 'info' },
       h('div', { class: 'name' }, p.name, p.hint ? h('small', {}, p.hint) : null),
       h('div', { class: `st tone-${v.tone}${status?.state === 'pending' ? ' no-spin' : ''}` },
         h('i', { html: v.icon, style: 'display:inline-flex' }), h('span', {}, v.label)),
-      av?.loggedIn === false && !busy ? h('div', { class: 'st tone-warn' }, h('span', {}, 'Oturum kapalı, sitede giriş yap')) : null,
+      signedOut && !busy ? h('div', { class: 'st tone-warn' }, h('span', {}, 'Oturum kapalı, sitede giriş yap')) : null,
       v.detail ? h('div', { class: 'detail' }, v.detail) : null),
     h('div', { class: 'act' }, rowAction(p, status)));
 }
@@ -239,9 +240,9 @@ function platformsView() {
     .map((kind) => [kind, enabled.filter((p) => p.kind === kind)])
     .filter(([, list]) => list.length);
   const peekBtn = () => h('button', { class: 'peek', disabled: state.peek.active || state.run.active,
-    title: 'Her sitedeki mevcut profil fotoğrafını arka planda okur',
-    onclick: () => { send({ type: 'peekAll' }); toast('Siteler arka planda açılıp kapanacak.'); } },
-  state.peek.active ? 'Getiriliyor…' : 'Profilleri getir');
+    title: 'Oturumun açık olduğu siteleri bulur, listeye ekler ve her sitedeki mevcut profil fotoğrafını arka planda okur',
+    onclick: () => { send({ type: 'peekAll' }); toast('Oturum açık hesapların bulunuyor, siteler arka planda açılıp kapanacak.'); } },
+  state.peek.active ? 'Bakılıyor…' : 'Hesaplarımı bul');
   return h('div', {}, ...groups.map(([kind, list]) => h('div', { class: 'group' },
     h('h3', {}, KIND_LABEL[kind], h('span', { class: 'tools' },
       kind === 'automation' ? peekBtn() : null, h('span', { title: KIND_HELP[kind] }, 'ⓘ'))),
@@ -295,9 +296,9 @@ function render() {
 let loadSeq = 0;
 async function load() {
   const seq = ++loadSeq;
-  const [settings, data] = await Promise.all([getSettings(), chrome.storage.local.get(['photo', 'statuses', 'run', 'avatars', 'peek'])]);
+  const [settings, data] = await Promise.all([getSettings(), chrome.storage.local.get(['photo', 'statuses', 'run', 'avatars', 'peek', 'sessions'])]);
   if (seq !== loadSeq) return; // a newer load is in flight; don't render stale data
-  state = { settings, photo: data.photo || null, statuses: data.statuses || {}, avatars: data.avatars || {},
+  state = { settings, photo: data.photo || null, statuses: data.statuses || {}, avatars: data.avatars || {}, sessions: data.sessions?.found || {},
     peek: data.peek || { active: false }, run: data.run || { active: false } };
   render();
 }
@@ -317,3 +318,10 @@ document.addEventListener('drop', (e) => {
 
 chrome.storage.onChanged.addListener(() => { if (!editing) load(); });
 load();
+
+// Every time the popup opens: find the accounts you're signed in to (cookie
+// check only, no tabs) and add the new ones to the list.
+send({ type: 'detectSessions' }).then((res) => {
+  const added = (res?.value?.added || []).map((id) => getPlatform(id)?.name).filter(Boolean);
+  if (added.length) toast(`Oturumun açık olduğu için eklendi: ${added.join(', ')}`);
+}).catch(() => {});

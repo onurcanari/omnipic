@@ -25,6 +25,7 @@
   },
   "permissions": [
     "storage",
+    "cookies",
     "unlimitedStorage",
     "identity",
     "scripting",
@@ -50,6 +51,7 @@
     "https://*.pinterest.com/*",
     "https://www.tiktok.com/*",
     "https://discord.com/*",
-    "https://web.whatsapp.com/*"
+    "https://web.whatsapp.com/*",
+    "https://www.google.com/*"
   ]
 }

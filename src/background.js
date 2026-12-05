@@ -1,5 +1,5 @@
 import { PLATFORMS, getPlatform, missingSetup, isEnabled } from './lib/platforms.js';
-import { getSettings, getPhoto, setStatus, setAvatar } from './lib/storage.js';
+import { getSettings, saveSettings, getPhoto, setStatus, setAvatar } from './lib/storage.js';
 import { dataUrlToBlob } from './lib/image.js';
 import * as slack from './providers/slack.js';
 import * as microsoft from './providers/microsoft.js';
@@ -107,6 +107,30 @@ chrome.tabs.onRemoved.addListener(async (tabId) => {
   await checkRunDone();
 });
 
+// ---- Signed-in accounts -----------------------------------------------------
+// Reads each site's sign-in cookie (no tab, nothing is sent anywhere) and turns
+// on the platforms you're logged in to. A platform you turned off yourself
+// (enabled === false) stays off.
+
+async function detectSessions() {
+  const settings = await getSettings();
+  const found = {};
+  await Promise.all(PLATFORMS.filter((p) => p.session).map(async (p) => {
+    try {
+      const c = await chrome.cookies.get({ url: p.session.url, name: p.session.cookie });
+      found[p.id] = Boolean(c && c.value && (!p.session.value || c.value === p.session.value));
+    } catch (e) {
+      console.warn('session check failed', p.id, e);
+    }
+  }));
+  await chrome.storage.local.set({ sessions: { found, at: Date.now() } });
+  const enabled = { ...settings.enabled };
+  const added = Object.keys(found).filter((id) => found[id] && enabled[id] === undefined);
+  added.forEach((id) => { enabled[id] = true; });
+  if (added.length) await saveSettings({ enabled });
+  return { found, added };
+}
+
 // ---- Current profile photos -------------------------------------------------
 // Opens each enabled automation platform in a background tab, reads the photo
 // it shows for the signed-in user, and closes the tab.
@@ -115,8 +139,9 @@ let peeking = null;
 async function peekAll() {
   if (peeking) return peeking;
   peeking = (async () => {
+    const { found } = await detectSessions();
     const settings = await getSettings();
-    const list = PLATFORMS.filter((p) => p.kind === 'automation' && isEnabled(p, settings));
+    const list = PLATFORMS.filter((p) => p.kind === 'automation' && isEnabled(p, settings) && found[p.id] !== false);
     await chrome.storage.local.set({ peek: { active: true, ids: list.map((p) => p.id), startedAt: Date.now() } });
     await Promise.all(list.map(async (p) => {
       try {
@@ -150,6 +175,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       case 'sync': return syncOne(msg.id);
       case 'syncAll': syncAll().catch((e) => console.error(e)); return null; // progress is reported via storage
       case 'cancelRun': return cancelRun();
+      case 'detectSessions': return detectSessions();
       case 'peekAll': peekAll().catch((e) => console.error(e)); return null; // progress is reported via storage
       case 'openManual': return openManual(msg.id);
       case 'focusTab': return focusTab(msg.tabId);

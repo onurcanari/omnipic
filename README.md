@@ -67,7 +67,7 @@ Kurulum yok, sadece o sitede oturumun açık olmalı. Popup'ta **Senkronla** dey
 2. Araç çubuğundaki Omnipic simgesine tıkla, fotoğrafını seç ya da sürükleyip bırak.
 3. Kırpma ekranında fotoğrafı sürükleyerek ortala, kaydırıcıyla yakınlaştır, **Kaydet** de. Fotoğraf çok küçükse uyarı çıkar.
 4. **Her yerde güncelle**’ye bas. API’li platformlar arka planda aynı anda güncellenir. Otomasyonlu olanlar da aynı anda, her biri kendi arka plan sekmesinde güncellenir. Fotoğraf yüklenince sekme kendiliğinden kapanır. Durdurmak için popup’taki **Durdur**’a bas.
-   Otomasyonlu platformların listesindeki **Profilleri getir**, her sitede şu an görünen profil fotoğrafını arka planda okuyup listede gösterir (fotoğraf yüklemez).
+   Popup her açıldığında tarayıcıda oturumun açık olduğu siteler (giriş çerezine bakarak, sekme açmadan) bulunur ve listeye eklenir; kendin kapattığın platformlar kapalı kalır. Otomasyonlu platformların listesindeki **Hesaplarımı bul**, aynı kontrolü yapıp her sitede şu an görünen profil fotoğrafını da arka planda okuyup listede gösterir (fotoğraf yüklemez).
 5. Her platformun durumu listede görünür: Güncel, Eski fotoğraf, Sekmede yükleniyor, Güncellenemedi (nedeniyle birlikte).
 
 | Fotoğraf seç | Kırp | Güncelleniyor | Hepsi güncel | Koyu tema |

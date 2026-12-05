@@ -5,6 +5,9 @@
 //   manual     – no safe automation yet: open settings + download the photo
 //
 // setup: what the setup page shows for platforms that need credentials.
+// session: a cookie that exists only while you're signed in to the site, used
+//   to find the accounts you're logged in to without opening any tab.
+//   value: the cookie must also have this value (GitHub sets logged_in=no).
 export const PLATFORMS = [
   { id: 'slack', name: 'Slack', kind: 'api', color: '#4A154B', needs: ['slackToken'],
     setup: {
@@ -64,27 +67,28 @@ export const PLATFORMS = [
     } },
 
   { id: 'linkedin', name: 'LinkedIn', kind: 'automation', color: '#0A66C2', url: 'https://www.linkedin.com/in/me/',
-    hosts: ['www.linkedin.com'], loginPattern: /\/(login|checkpoint|authwall)/ },
+    session: { url: 'https://www.linkedin.com/', cookie: 'li_at' }, hosts: ['www.linkedin.com'], loginPattern: /\/(login|checkpoint|authwall)/ },
   { id: 'facebook', name: 'Facebook', kind: 'automation', color: '#0866FF', url: 'https://www.facebook.com/me',
-    hosts: ['www.facebook.com', 'web.facebook.com', 'm.facebook.com'], loginPattern: /\/login/ },
+    session: { url: 'https://www.facebook.com/', cookie: 'c_user' }, hosts: ['www.facebook.com', 'web.facebook.com', 'm.facebook.com'], loginPattern: /\/login/ },
   { id: 'instagram', name: 'Instagram', kind: 'automation', color: '#E1306C', url: 'https://www.instagram.com/accounts/edit/',
-    hosts: ['www.instagram.com'], loginPattern: /\/accounts\/login/ },
+    session: { url: 'https://www.instagram.com/', cookie: 'sessionid' }, hosts: ['www.instagram.com'], loginPattern: /\/accounts\/login/ },
   { id: 'x', name: 'X', hint: 'Twitter', kind: 'automation', color: '#000000', url: 'https://x.com/settings/profile',
-    hosts: ['x.com', 'twitter.com'], loginPattern: /\/(i\/flow\/login|login)/ },
+    session: { url: 'https://x.com/', cookie: 'auth_token' }, hosts: ['x.com', 'twitter.com'], loginPattern: /\/(i\/flow\/login|login)/ },
   { id: 'github', name: 'GitHub', kind: 'automation', color: '#24292F', url: 'https://github.com/settings/profile',
-    hosts: ['github.com'], loginPattern: /\/(login|session)/ },
+    session: { url: 'https://github.com/', cookie: 'logged_in', value: 'yes' }, hosts: ['github.com'], loginPattern: /\/(login|session)/ },
   { id: 'reddit', name: 'Reddit', kind: 'automation', color: '#FF4500', url: 'https://www.reddit.com/settings/profile',
-    hosts: ['www.reddit.com', 'new.reddit.com'], loginPattern: /\/login/ },
+    session: { url: 'https://www.reddit.com/', cookie: 'reddit_session' }, hosts: ['www.reddit.com', 'new.reddit.com'], loginPattern: /\/login/ },
   { id: 'pinterest', name: 'Pinterest', kind: 'automation', color: '#E60023', url: 'https://www.pinterest.com/settings/edit-profile',
-    hosts: ['www.pinterest.com', 'tr.pinterest.com'], loginPattern: /\/login/ },
+    session: { url: 'https://www.pinterest.com/', cookie: '_auth', value: '1' }, hosts: ['www.pinterest.com', 'tr.pinterest.com'], loginPattern: /\/login/ },
   { id: 'tiktok', name: 'TikTok', kind: 'automation', color: '#111111', url: 'https://www.tiktok.com/profile',
-    hosts: ['www.tiktok.com'], loginPattern: /\/login/ },
+    session: { url: 'https://www.tiktok.com/', cookie: 'sessionid' }, hosts: ['www.tiktok.com'], loginPattern: /\/login/ },
   { id: 'discord', name: 'Discord', kind: 'automation', color: '#5865F2', url: 'https://discord.com/channels/@me',
     hosts: ['discord.com'], loginPattern: /\/login/ },
   { id: 'whatsapp', name: 'WhatsApp', hint: 'Web', kind: 'automation', color: '#25D366', url: 'https://web.whatsapp.com/',
     hosts: ['web.whatsapp.com'] },
 
-  { id: 'google', name: 'Google', hint: 'YouTube, Gmail', kind: 'manual', color: '#4285F4', url: 'https://myaccount.google.com/personal-info' },
+  { id: 'google', name: 'Google', hint: 'YouTube, Gmail', kind: 'manual', color: '#4285F4', url: 'https://myaccount.google.com/personal-info',
+    session: { url: 'https://www.google.com/', cookie: 'SID' } },
   { id: 'telegram', name: 'Telegram', kind: 'manual', color: '#26A5E4', url: 'https://web.telegram.org/k/' },
 ];
 
