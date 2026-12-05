@@ -9,7 +9,12 @@
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const visible = (el) => el && el.getClientRects().length > 0;
   const label = (el) => (el.innerText || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
-  const CLICKABLE = 'button, [role="button"], [role="menuitem"], [role="tab"], a, label';
+  const CLICKABLE = 'button, [role="button"], [role="menuitem"], [role="tab"], [role="link"], a, label';
+  // The document the recipe works in. A { frame } step switches it to a
+  // same-origin iframe (Google's photo editor lives in one).
+  let doc = document;
+  const docs = new Set([document]);
+  const arm = (d) => { d.documentElement.setAttribute('data-omnipic-armed', ''); d.addEventListener('click', blockPicker, true); docs.add(d); };
   const DIALOG = '[role="dialog"], dialog[open], details-dialog, .artdeco-modal, [aria-modal="true"]';
 
   async function waitFor(fn, timeoutMs = 10_000, stepMs = 250) {
@@ -21,10 +26,10 @@
     }
   }
 
-  const lastDialog = () => [...document.querySelectorAll(DIALOG)].filter(visible).pop() || null;
+  const lastDialog = () => [...doc.querySelectorAll(DIALOG)].filter(visible).pop() || null;
   const enabled = (el) => !el.disabled && el.getAttribute('aria-disabled') !== 'true';
 
-  function bySelectors(selectors = [], root = document) {
+  function bySelectors(selectors = [], root = doc) {
     for (const s of selectors) {
       const el = [...root.querySelectorAll(s)].find(visible);
       if (el) return el.closest(CLICKABLE) || el;
@@ -32,22 +37,22 @@
     return null;
   }
 
-  function byText(re, root = document) {
+  function byText(re, root = doc) {
     if (!re) return null;
     return [...root.querySelectorAll(CLICKABLE)].find((el) => visible(el) && enabled(el) && re.test(label(el))) || null;
   }
 
   function findTarget(step, root) {
     const dialog = lastDialog();
-    return bySelectors(step.click || step.selectors, root || document)
+    return bySelectors(step.click || step.selectors, root || doc)
       || (dialog && byText(step.text || step.save, dialog))
-      || byText(step.text || step.save, root || document);
+      || byText(step.text || step.save, root || doc);
   }
 
   function findFileInput(selector, pick = 'first') {
-    const tagged = document.querySelector('input[type="file"][data-omnipic-target]');
+    const tagged = doc.querySelector('input[type="file"][data-omnipic-target]');
     if (tagged) return tagged;
-    const all = [...document.querySelectorAll(selector)].filter((el) => el.matches('input[type="file"]'));
+    const all = [...doc.querySelectorAll(selector)].filter((el) => el.matches('input[type="file"]'));
     return pick === 'last' ? all.pop() || null : all[0] || null;
   }
 
@@ -56,7 +61,7 @@
     const input = ev.target?.closest?.('input[type="file"]');
     if (!input) return;
     ev.preventDefault();
-    document.querySelectorAll('[data-omnipic-target]').forEach((el) => el.removeAttribute('data-omnipic-target'));
+    doc.querySelectorAll('[data-omnipic-target]').forEach((el) => el.removeAttribute('data-omnipic-target'));
     input.setAttribute('data-omnipic-target', '');
   }
 
@@ -64,7 +69,7 @@
   // recipe's avatar selectors (an <img>, or an SVG <image> as on Facebook).
   function avatarUrl(recipe) {
     for (const s of recipe?.avatar || []) {
-      for (const el of document.querySelectorAll(s)) {
+      for (const el of doc.querySelectorAll(s)) {
         if (!visible(el)) continue;
         const src = el.currentSrc || el.src || el.href?.baseVal || el.getAttribute('xlink:href') || el.getAttribute('href');
         if (src && /^https:/.test(src)) return src;
@@ -85,6 +90,20 @@
     for (let i = 0; i < steps.length; i++) {
       const step = steps[i];
       if (step.wait) { await sleep(step.wait); continue; }
+
+      if (step.frame) {
+        setMsg('Fotoğraf penceresi açılıyor…', 'run', i / steps.length);
+        const frameDoc = await waitFor(() => {
+          const f = [...doc.querySelectorAll(step.frame)].find(visible);
+          const d = f && f.contentDocument;
+          return d && d.readyState !== 'loading' && d.body && d.body.childElementCount ? d : null;
+        }, 15_000);
+        if (!frameDoc) throw new Error('Fotoğraf penceresi açılmadı.');
+        doc = frameDoc;
+        arm(doc);
+        await sleep(800);
+        continue;
+      }
 
       if (step.click) {
         if (step.untilFile) {
@@ -121,7 +140,7 @@
         let clicked = 0;
         for (let n = 0; n < (step.max || 4); n++) {
           const btn = await waitFor(() => {
-            const root = step.scope === 'document' ? document : lastDialog() || document;
+            const root = step.scope === 'doc' ? doc : lastDialog() || doc;
             const el = findTarget({ selectors: step.selectors, save: step.save }, root);
             return el && enabled(el) ? el : null;
           }, clicked ? 3000 : step.optional ? 6000 : 15_000);
@@ -216,8 +235,8 @@
       $('go').disabled = true;
       $('cancel').disabled = true;
       $('go').textContent = 'Yükleniyor…';
-      document.documentElement.setAttribute('data-omnipic-armed', '');
-      document.addEventListener('click', blockPicker, true);
+      doc = document;
+      arm(document);
       try {
         const { file } = await photoFile();
         await runRecipe(recipe, file, setMsg);
@@ -241,8 +260,11 @@
         $('cancel').disabled = false;
         $('cancel').textContent = 'Kapat';
       } finally {
-        document.documentElement.removeAttribute('data-omnipic-armed');
-        document.removeEventListener('click', blockPicker, true);
+        for (const d of docs) {
+          d.documentElement?.removeAttribute('data-omnipic-armed');
+          d.removeEventListener('click', blockPicker, true);
+        }
+        doc = document;
       }
     };
     $('go').addEventListener('click', start);

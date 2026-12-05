@@ -11,8 +11,8 @@ Fotoğrafı bir kere seçersin. Eklenti onu kare olarak kırpar (en fazla 1024×
 | Gravatar | Gravatar REST API v3 (`POST /v3/me/avatars`) | Gravatar geliştirici uygulaması (client ID) |
 | Mastodon | Resmi API (`PATCH /api/v1/accounts/update_credentials`) | Sunucu adresi + `write:accounts` token'ı |
 | Bluesky | AT Protocol (`uploadBlob` + profil kaydı) | Kullanıcı adı + uygulama şifresi |
-| LinkedIn, Facebook, Instagram, X, GitHub, Reddit, Pinterest, TikTok, Discord, WhatsApp Web | Açık oturumunda arayüz otomasyonu, **sekmede otomatik** | Gerekmez |
-| Google (YouTube, Gmail), Telegram | Ayar sayfasını açar ve fotoğrafı indirir | Gerekmez |
+| LinkedIn, Facebook, Instagram, X, GitHub, Reddit, Pinterest, TikTok, Discord, WhatsApp Web, Google (YouTube, Gmail) | Açık oturumunda arayüz otomasyonu, **sekmede otomatik** | Gerekmez |
+| Telegram | Ayar sayfasını açar ve fotoğrafı indirir | Gerekmez |
 
 Şifre saklanmaz, sunucu yoktur. Token'lar ve fotoğraf sadece tarayıcının `chrome.storage.local` alanında durur.
 
@@ -82,7 +82,7 @@ Kurulum sayfası ve sitede çıkan durum paneli:
 ## Riskler ve sınırlar
 - **Kırılganlık:** Otomasyon sitelerin HTML yapısına bağlıdır ve site arayüzü değişince bozulur. Bütün site adımları tek dosyada, `src/content/recipes.js` içinde durur. Tarifler sahte sayfalarla test edildi, gerçek sitelerde ilk kullanımda ayar gerekebilir.
 - **Kullanım şartları:** LinkedIn, Facebook, Instagram, X, TikTok ve diğerlerinin kullanım şartları otomasyonu kısıtlar. Bu yüzden eklenti yalnızca sen **Her yerde güncelle**’ye bastığında sekmeleri açar ve arka planda kendiliğinden hiçbir siteye dokunmaz. Mağaza incelemesinde bu kısım sorun çıkarabilir.
-- **Google ve Telegram:** Google profil fotoğrafı penceresi başka bir alan adından gelen bir iframe içinde açılıyor, Telegram'ın da resmi kullanıcı API'si (MTProto) tarayıcıdan kullanmak için ağır. İkisi şimdilik "ayar sayfasını aç" modunda.
+- **Telegram:** Resmi kullanıcı API'si (MTProto) tarayıcıdan kullanmak için ağır, şimdilik "ayar sayfasını aç" modunda. Google'ın fotoğraf penceresi aynı alan adındaki bir iframe; motor { frame } adımıyla oraya geçiyor.
 - **Token'lar:** Slack, Mastodon token'ları, Bluesky uygulama şifresi ve OAuth token'ları tarayıcıda şifrelenmeden saklanır (Chrome eklentilerinde standart durum). Microsoft ve Gravatar token'ları kısa ömürlüdür, süre dolunca yeniden giriş istenir.
 - **Chrome Web Store:** Yayınlarken `tabs`, `scripting`, `downloads` ve LinkedIn host izninin gerekçesini mağaza formunda açıklaman gerekir. Gizlilik politikası sayfası da istenir.
 

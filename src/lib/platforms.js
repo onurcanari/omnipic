@@ -87,8 +87,8 @@ export const PLATFORMS = [
   { id: 'whatsapp', name: 'WhatsApp', hint: 'Web', kind: 'automation', color: '#25D366', url: 'https://web.whatsapp.com/',
     hosts: ['web.whatsapp.com'] },
 
-  { id: 'google', name: 'Google', hint: 'YouTube, Gmail', kind: 'manual', color: '#4285F4', url: 'https://myaccount.google.com/personal-info',
-    session: { url: 'https://www.google.com/', cookie: 'SID' } },
+  { id: 'google', name: 'Google', hint: 'YouTube, Gmail', kind: 'automation', color: '#4285F4', url: 'https://myaccount.google.com/personal-info',
+    session: { url: 'https://www.google.com/', cookie: 'SID' }, hosts: ['myaccount.google.com'], loginPattern: /\/(ServiceLogin|signin)/ },
   { id: 'telegram', name: 'Telegram', kind: 'manual', color: '#26A5E4', url: 'https://web.telegram.org/k/' },
 ];
 

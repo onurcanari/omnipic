@@ -113,16 +113,42 @@ globalThis.OMNIPIC_RECIPES = {
     ],
   },
   discord: {
+    // Checked against the live site (Turkish UI) on 2026-12-05: settings is a
+    // modal whose header link "Profilleri Düzenle" opens the profile editor;
+    // "Avatarını Değiştir" opens "Bir Görsel Seç" with a file input whose
+    // accept list has extensions only (no "image/"). Then crop "Uygula" and the
+    // "Değişiklikleri Kaydet" bar.
     hosts: ['discord.com'],
-    avatar: ['section[aria-label="User area"] img', 'section[aria-label="Kullanıcı alanı"] img', '[class*="panels"] [class*="avatar"] img'],
+    avatar: ['section[aria-label="User Status and Settings"] img', 'section[aria-label="Kullanıcı Durumu ve Ayarlar"] img',
+      'section[aria-label="User area"] img', 'section[aria-label="Kullanıcı alanı"] img'],
     steps: [
-      { click: ['button[aria-label="User Settings"]', 'button[aria-label="Kullanıcı Ayarları"]'] },
-      { click: ['[data-tab-id="Profile Customization"]'], text: /^(profiles|profile|profiller|profil)$/i },
-      { click: [], text: /^(change avatar|avatarı değiştir)$/i, untilFile: true },
-      { click: [], text: /^(upload image|görsel yükle|resim yükle)$/i, untilFile: true, optional: true },
-      { file: 'input[type="file"][accept*="image"]' },
+      { click: ['button[aria-label="User Settings"]', 'button[aria-label="Kullanıcı Ayarları"]'], untilFile: true },
+      { click: ['[data-tab-id="Profile Customization"]'], text: /(^|\n)(edit profiles?|profilleri düzenle|profiles|profiller)$/i, untilFile: true },
+      { click: ['[role="button"][aria-label="Change Avatar"]', '[role="button"][aria-label="Avatarını Değiştir"]'],
+        text: /^(change avatar|avatarı değiştir|avatarını değiştir)$/i, untilFile: true },
+      { file: '[role="dialog"] input[type="file"], input[type="file"][accept*="image"], input[type="file"][accept*=".png"]', pick: 'last' },
       { save: /^(apply|uygula)$/i },
       { save: /^(save changes|değişiklikleri kaydet)$/i, scope: 'document' },
+    ],
+    done: 'none',
+  },
+  google: {
+    // Checked against the live site (English UI) on 2026-12-05: "Profile
+    // picture" opens a same-origin iframe (/profile-picture). "Upload from
+    // Device" calls input.click() on a detached file input, caught by
+    // page-hook (injected into that iframe through the manifest).
+    hosts: ['myaccount.google.com'],
+    avatar: ['img.gbii', 'a[aria-label^="Google Account"] img', 'a[aria-label^="Google Hesabı"] img'],
+    steps: [
+      { click: ['button[aria-label="Profile picture"]', 'button[aria-label="Profil resmi"]', 'button[aria-label="Profil fotoğrafı"]'],
+        text: /^(profile picture|profil resmi|profil fotoğrafı)$/i },
+      { frame: 'iframe[src*="/profile-picture"]' },
+      { click: ['button[aria-label="Upload from Device"]', 'button[aria-label="Upload from computer"]', 'button[aria-label="Cihazdan yükle"]',
+        'button[aria-label="Bilgisayardan yükle"]'], text: /(upload from (device|computer)|cihazdan yükle|bilgisayardan yükle)$/i },
+      { file: 'input[type="file"]' },
+      { save: /^(next|ileri|sonraki)$/i, scope: 'document', max: 1, optional: true },
+      { save: /^(save as profile picture|save|profil resmi olarak kaydet|profil fotoğrafı olarak kaydet|kaydet)$/i, scope: 'document', max: 1 },
+      { wait: 3000 },
     ],
     done: 'none',
   },
