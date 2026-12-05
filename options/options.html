@@ -1,71 +1,50 @@
 <!doctype html>
 <html lang="tr">
-<head><meta charset="utf-8"><title>Omnipic ayarları</title>
-<style>
-  :root{--bg:#f9fafb;--card:#fff;--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb}
-  @media (prefers-color-scheme: dark){:root{--bg:#0b1220;--card:#111827;--fg:#f3f4f6;--muted:#9ca3af;--line:#374151;--accent:#60a5fa}}
-  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif}
-  main{max-width:640px;margin:0 auto;padding:24px 16px}
-  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
-  h2{font-size:16px;margin:0 0 4px}
-  p,li{color:var(--muted)}
-  label{display:block;margin-top:10px;font-weight:600}
-  input{width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg);font:inherit}
-  code{background:var(--line);padding:1px 4px;border-radius:4px;word-break:break-all}
-  button{font:inherit;padding:8px 16px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer}
-  #saved{margin-left:8px;color:var(--muted)}
-</style></head>
-<body><main>
-  <h1>Omnipic ayarları</h1>
-  <p>Yönlendirme adresi (OAuth uygulamalarına bunu ekle): <code id="redirect"></code></p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omnipic · Kurulum</title>
+  <link rel="stylesheet" href="../src/lib/theme.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <img src="../icons/icon128.png" alt="" width="48" height="48">
+      <div>
+        <h1>Omnipic kurulumu</h1>
+        <p>Fotoğrafını bir kere seç, kullandığın her yerde güncellensin.</p>
+      </div>
+    </header>
 
-  <section>
-    <h2>Slack</h2>
-    <p>api.slack.com/apps adresinde bir uygulama oluştur, <b>User Token Scopes</b> altına <code>users.profile:write</code> ekle, uygulamayı çalışma alanına kur ve <code>xoxp-</code> ile başlayan User OAuth Token'ı buraya yapıştır.</p>
-    <label for="slackToken">User OAuth Token</label>
-    <input id="slackToken" type="password" placeholder="xoxp-…" autocomplete="off">
-  </section>
+    <div id="welcome" class="banner" hidden>
+      <div><b>Hoş geldin!</b> Başlamak için kullandığın platformları seç. İstediğin zaman değiştirebilirsin.</div>
+      <button class="btn" id="pickSuggested">Popüler olanları seç</button>
+    </div>
 
-  <section>
-    <h2>Microsoft 365 (Teams, Outlook)</h2>
-    <p>Entra ID'de (portal.azure.com, App registrations) bir uygulama kaydet. Platform olarak <b>Web</b> ekleyip yukarıdaki yönlendirme adresini gir, <b>Access tokens (implicit)</b> seçeneğini aç, <code>User.ReadWrite</code> iznini ekle. Sadece iş/okul hesaplarında çalışır.</p>
-    <label for="msClientId">Application (client) ID</label>
-    <input id="msClientId" placeholder="00000000-0000-0000-0000-000000000000">
-  </section>
+    <section aria-labelledby="s1">
+      <h2 id="s1"><span class="num">1</span>Platformlarını seç</h2>
+      <div id="groups"></div>
+    </section>
 
-  <section>
-    <h2>Gravatar</h2>
-    <p>gravatar.com/developers adresinde bir uygulama oluştur ve yönlendirme adresini ekle.</p>
-    <label for="gravatarClientId">Client ID</label>
-    <input id="gravatarClientId">
-    <label for="gravatarEmail">Gravatar e-posta adresi (isteğe bağlı)</label>
-    <input id="gravatarEmail" type="email" placeholder="Fotoğraf bu adrese atanır">
-  </section>
+    <section aria-labelledby="s2" id="connections">
+      <h2 id="s2"><span class="num">2</span>Bağlantıları kur</h2>
+      <p class="lead">Otomatik platformlar bir kerelik bağlantı ister. Bilgiler sadece bu tarayıcıda saklanır, yazdıkça kaydedilir.</p>
+      <div id="setups"></div>
+    </section>
 
-  <section>
-    <h2>Mastodon</h2>
-    <p>Kendi sunucunda <b>Tercihler &gt; Geliştirme &gt; Yeni uygulama</b> ile bir uygulama oluştur, sadece <code>write:accounts</code> iznini işaretle ve erişim token'ını kopyala.</p>
-    <label for="mastodonInstance">Sunucu adresi</label>
-    <input id="mastodonInstance" placeholder="mastodon.social">
-    <label for="mastodonToken">Erişim token'ı</label>
-    <input id="mastodonToken" type="password" autocomplete="off">
-  </section>
+    <section aria-labelledby="s3" id="done">
+      <h2 id="s3"><span class="num">3</span>Hazırsın</h2>
+      <p class="lead">Araç çubuğundaki Omnipic simgesine tıkla (görmüyorsan yapboz simgesinden sabitle), fotoğrafını seç ve <b>Her yerde güncelle</b>’ye bas.</p>
+      <button class="btn primary" id="openPopup">Omnipic’i aç</button>
+    </section>
 
-  <section>
-    <h2>Bluesky</h2>
-    <p>bsky.app'te <b>Ayarlar &gt; Gizlilik ve güvenlik &gt; Uygulama şifreleri</b> altından yeni bir uygulama şifresi oluştur. Ana şifreni girme.</p>
-    <label for="bskyHandle">Kullanıcı adı</label>
-    <input id="bskyHandle" placeholder="ad.bsky.social">
-    <label for="bskyAppPassword">Uygulama şifresi</label>
-    <input id="bskyAppPassword" type="password" placeholder="xxxx-xxxx-xxxx-xxxx" autocomplete="off">
-    <label for="bskyService">Sunucu (isteğe bağlı)</label>
-    <input id="bskyService" placeholder="https://bsky.social">
-  </section>
-
-  <section>
-    <h2>LinkedIn, Facebook, Instagram, X, GitHub, Reddit, Pinterest, TikTok, Discord, WhatsApp Web</h2>
-    <p>Kurulum gerekmez, sadece o sitede oturumun açık olmalı. Senkronla dediğinde ilgili ayar sayfası açılır, sağ üstte çıkan panelde <b>Yükle</b>'ye basınca fotoğraf otomatik yüklenir. Site arayüzü değişirse bu adım bozulabilir, o zaman panel söyler ve işlemi elle bitirirsin.</p>
-  </section>
-
-  <button id="save">Kaydet</button><span id="saved"></span>
-</main><script type="module" src="options.js"></script></body></html>
+    <footer class="privacy">
+      Omnipic şifrelerini saklamaz ve bir sunucuya veri göndermez. Fotoğrafın ve bağlantı bilgilerin yalnızca bu tarayıcının yerel depolamasında durur.
+      Otomasyonlu platformlarda eklenti, sen “Her yerde güncelle”ye basmadan hiçbir sayfaya dokunmaz.
+    </footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

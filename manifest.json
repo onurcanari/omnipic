@@ -2,15 +2,20 @@
   "manifest_version": 3,
   "name": "Omnipic",
   "short_name": "Omnipic",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Profil fotoğrafını tek yerden Slack, Microsoft 365, Gravatar, Mastodon, Bluesky, LinkedIn, Facebook, Instagram, X ve daha fazlasında güncelle.",
   "icons": {
     "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
   "action": {
     "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    },
     "default_title": "Omnipic"
   },
   "options_page": "options/options.html",
@@ -20,11 +25,13 @@
   },
   "permissions": [
     "storage",
+    "cookies",
     "unlimitedStorage",
     "identity",
     "scripting",
     "tabs",
-    "downloads"
+    "downloads",
+    "alarms"
   ],
   "host_permissions": [
     "https://slack.com/*",
@@ -44,9 +51,7 @@
     "https://*.pinterest.com/*",
     "https://www.tiktok.com/*",
     "https://discord.com/*",
-    "https://web.whatsapp.com/*"
-  ],
-  "optional_host_permissions": [
-    "https://*/*"
+    "https://web.whatsapp.com/*",
+    "https://www.google.com/*"
   ]
 }
