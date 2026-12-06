@@ -3,7 +3,7 @@
     "message": "Omnipic"
   },
   "extDescription": {
-    "message": "在一个地方更新你在 Slack、Microsoft 365、Gravatar、Bluesky、LinkedIn、Instagram、X、GitHub 等平台上的头像。"
+    "message": "选择一张头像并裁剪，一键更新到你的所有账户。无服务器，不追踪。"
   },
   "notImage": {
     "message": "该文件不是图片。"

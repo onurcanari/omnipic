@@ -164,10 +164,14 @@ test('manifest and every locale fit Chrome Web Store limits', async () => {
   assert.equal(manifest.default_locale, 'en');
   assert.match(manifest.version, /^\d+(\.\d+){0,3}$/);
   const { LANGUAGES } = await import('../src/lib/i18n.js');
+  const { PLATFORMS } = await import('../src/lib/platforms.js');
   for (const [code] of LANGUAGES) {
     const msgs = JSON.parse(fs.readFileSync(new URL(`../_locales/${code}/messages.json`, import.meta.url), 'utf8'));
     assert.ok(msgs.extName.message.length <= 75, `${code} name`);
     assert.ok(msgs.extDescription.message.length <= 132, `${code} description is ${msgs.extDescription.message.length} chars (max 132)`);
+    // Store policy ("excessive keywords"): the summary must not list platform names.
+    const brands = PLATFORMS.map((p) => p.name).filter((n) => msgs.extDescription.message.includes(n));
+    assert.ok(brands.length <= 1, `${code} description lists platforms: ${brands.join(', ')}`);
   }
 });
 

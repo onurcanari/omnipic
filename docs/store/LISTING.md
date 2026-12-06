@@ -4,7 +4,7 @@
 Omnipic
 
 ## Summary (≤132, same as manifest description)
-Update your profile photo on Slack, Microsoft 365, Gravatar, Bluesky, LinkedIn, Instagram, X, GitHub and more, from one place.
+Choose one profile photo, crop it, and update it across your accounts with a single click. No server, no tracking.
 
 ## Category
 Productivity
@@ -13,12 +13,14 @@ Productivity
 English (default). The manifest name and summary are localized through _locales, so the store shows them in each supported language.
 
 ## Description
+<!-- Store policy: no lists of brand names (rejected 0.4.0 for "excessive keywords"). -->
 Pick your profile photo once, crop it, and update it everywhere you use it with one click.
 
-Supported platforms
-• In the background through official APIs: Slack, Microsoft 365 (Teams, Outlook), Gravatar, Mastodon, Bluesky
-• Automatically in a tab, in your own signed-in session: LinkedIn, Facebook, Instagram, X, GitHub, Reddit, Pinterest, TikTok, Discord, WhatsApp Web, Google (YouTube, Gmail)
-• Manual: Telegram (opens the settings page and downloads the photo)
+How it updates your accounts
+• Services with an official API are updated in the background after a one-time setup.
+• Other sites are updated in a tab, in your own signed-in session: the extension opens the profile settings page, uploads the photo and closes the tab.
+• Where neither is possible, it opens the settings page and downloads the photo so you can upload it yourself.
+The setup page lists every supported service.
 
 How it works
 1. Choose your photo and crop it in the round preview.

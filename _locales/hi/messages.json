@@ -3,7 +3,7 @@
     "message": "Omnipic"
   },
   "extDescription": {
-    "message": "Slack, Microsoft 365, Gravatar, Bluesky, LinkedIn, Instagram, X, GitHub और अन्य पर अपनी प्रोफ़ाइल फ़ोटो एक ही जगह से अपडेट करें।"
+    "message": "एक प्रोफ़ाइल फ़ोटो चुनें, उसे क्रॉप करें और एक क्लिक में अपने सभी खातों पर अपडेट करें। कोई सर्वर नहीं, कोई ट्रैकिंग नहीं।"
   },
   "notImage": {
     "message": "यह फ़ाइल कोई इमेज नहीं है।"

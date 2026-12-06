@@ -3,7 +3,7 @@
     "message": "Omnipic"
   },
   "extDescription": {
-    "message": "Slack、Microsoft 365、Gravatar、Bluesky、LinkedIn、Instagram、X、GitHub などのプロフィール写真をまとめて更新。"
+    "message": "プロフィール写真を1枚選んで切り抜き、ワンクリックですべてのアカウントに反映。サーバーなし、追跡なし。"
   },
   "notImage": {
     "message": "このファイルは画像ではありません。"
