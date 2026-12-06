@@ -36,7 +36,7 @@ Not: Sitelerde otomatik yükleme, o sitelerin sayfa yapısına bağlıdır; bir 
 Kaynak kodu: https://github.com/onurcanari/omnipic
 
 ## Privacy policy URL
-https://github.com/onurcanari/omnipic/blob/ui-redesign/docs/PRIVACY.md
+https://github.com/onurcanari/omnipic/blob/main/docs/PRIVACY.md
 
 ## Single purpose
 Kullanıcının seçtiği tek bir profil fotoğrafını, seçtiği platformlardaki profillerine yüklemek.

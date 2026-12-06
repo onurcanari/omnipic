@@ -22,7 +22,7 @@ Zip indirmene gerek yok. Klasörü bir kere klonlarsın, sonra her düzeltme ken
 
 1. Klonla (Git gerekir; Windows'ta PowerShell'e yapıştır):
    ```
-   git clone -b ui-redesign https://github.com/onurcanari/omnipic.git $HOME\omnipic
+   git clone https://github.com/onurcanari/omnipic.git $HOME\omnipic
    ```
    PR birleştikten sonra `main` dalına geçmek için: `git -C $HOME\omnipic checkout main`.
 2. Chrome'da `chrome://extensions` sayfasını aç, **Geliştirici modu**nu aç, **Paketlenmemiş öğe yükle** deyip `omnipic` klasörünü seç. Bunu sadece bir kere yaparsın.
