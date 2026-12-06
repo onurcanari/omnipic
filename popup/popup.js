@@ -1,6 +1,10 @@
 import { PLATFORMS, KIND_LABEL, KIND_HELP, getPlatform, missingSetup, isEnabled } from '../src/lib/platforms.js';
 import { getSettings } from '../src/lib/storage.js';
 import { ICON, monogram, relTime, statusView, isUpToDate } from '../src/lib/ui.js';
+import { t, initI18n, applyI18n } from '../src/lib/i18n.js';
+
+await initI18n();
+applyI18n();
 
 const OUTPUT_MAX = 1024;   // Slack ≤1024, Gravatar square only, Graph <4 MB
 const MIN_GOOD = 400;      // below this the photo looks blurry on most sites
@@ -37,10 +41,10 @@ const openSetup = (hash = '') => chrome.tabs.create({ url: chrome.runtime.getURL
 function pickFile() { $('#file').click(); }
 
 async function startCrop(file) {
-  if (!file || !file.type.startsWith('image/')) return toast('That file is not an image.');
+  if (!file || !file.type.startsWith('image/')) return toast(t('notImage'));
   let bitmap;
   try { bitmap = await createImageBitmap(file); } catch {
-    return toast('Couldn’t open this image. If it’s HEIC, convert it to JPG first.');
+    return toast(t('cantOpenImage'));
   }
   const base = Math.max(STAGE / bitmap.width, STAGE / bitmap.height);
   editing = { bitmap, base, zoom: 1, ox: (STAGE - bitmap.width * base) / 2, oy: (STAGE - bitmap.height * base) / 2 };
@@ -98,15 +102,15 @@ async function saveCrop() {
   });
   editing = null;
   await chrome.storage.local.set({ photo: { dataUrl, updatedAt: Date.now(), size: out } });
-  toast('Photo saved.');
+  toast(t('photoSaved'));
 }
 
 function cropView() {
   const e = editing;
   const canvas = h('canvas', { 'aria-hidden': 'true' });
   const stage = h('div', { class: 'stage', tabindex: '0', role: 'application',
-    'aria-label': 'Crop area. Drag or use the arrow keys to move, plus and minus to zoom.' }, canvas, h('div', { class: 'mask' }));
-  const slider = h('input', { type: 'range', min: '1', max: '4', step: '0.01', value: String(e.zoom), 'aria-label': 'Zoom' });
+    'aria-label': t('cropArea') }, canvas, h('div', { class: 'mask' }));
+  const slider = h('input', { type: 'range', min: '1', max: '4', step: '0.01', value: String(e.zoom), 'aria-label': t('zoom') });
   const quality = h('p', { class: 'hint' });
   const redraw = () => {
     drawCrop(canvas);
@@ -114,8 +118,8 @@ function cropView() {
     const side = Math.round(sourceSide());
     quality.className = side < MIN_GOOD ? 'warn' : 'hint';
     quality.textContent = side < MIN_GOOD
-      ? `Low resolution (${side}px). A larger photo will look sharper.`
-      : `Output: ${Math.min(OUTPUT_MAX, side)}×${Math.min(OUTPUT_MAX, side)} px`;
+      ? t('lowRes', { px: side })
+      : t('output', { size: Math.min(OUTPUT_MAX, side) });
   };
 
   let drag = null;
@@ -141,13 +145,13 @@ function cropView() {
   slider.addEventListener('input', () => { setZoom(Number(slider.value)); redraw(); });
 
   const view = h('div', { class: 'crop' },
-    h('h2', {}, 'Adjust your photo'),
+    h('h2', {}, t('adjustPhoto')),
     stage,
     h('div', { class: 'zoom' }, h('span', { 'aria-hidden': 'true' }, '−'), slider, h('span', { 'aria-hidden': 'true' }, '+')),
     quality,
     h('div', { class: 'actions' },
-      h('button', { class: 'btn', onclick: () => { editing = null; render(); } }, 'Cancel'),
-      h('button', { class: 'btn primary', onclick: saveCrop }, 'Save')));
+      h('button', { class: 'btn', onclick: () => { editing = null; render(); } }, t('cancel')),
+      h('button', { class: 'btn primary', onclick: saveCrop }, t('save'))));
   requestAnimationFrame(() => { redraw(); stage.focus(); });
   return view;
 }
@@ -158,22 +162,22 @@ function photoView() {
   if (!photo) {
     return h('button', { class: 'drop', onclick: pickFile },
       h('div', { class: 'ic', html: ICON.camera }),
-      h('b', {}, 'Choose your profile photo'),
-      h('span', {}, 'Or drag and drop · JPG, PNG, WebP'));
+      h('b', {}, t('choosePhoto')),
+      h('span', {}, t('dragDrop')));
   }
   const targets = activeTargets();
   const fresh = targets.filter((p) => isUpToDate(p, state.statuses[p.id], photo)).length;
   return h('div', { class: 'current' },
-    h('button', { class: 'avatar', onclick: pickFile, 'aria-label': 'Change photo', title: 'Change photo' },
+    h('button', { class: 'avatar', onclick: pickFile, 'aria-label': t('changePhoto'), title: t('changePhoto') },
       h('img', { src: photo.dataUrl, alt: '' }), h('span', { class: 'ov', html: ICON.camera })),
     h('div', { class: 'meta' },
-      h('div', { class: 'title' }, 'Your profile photo'),
+      h('div', { class: 'title' }, t('yourPhoto')),
       h('div', { class: 'sub' }, targets.length
-        ? `${fresh}/${targets.length} platforms up to date`
-        : `Chosen ${relTime(photo.updatedAt)}`),
-      targets.length ? h('div', { class: 'progress-ring', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(targets.length), 'aria-valuenow': String(fresh), 'aria-label': 'Platforms up to date' },
+        ? t('platformsUpToDate', { fresh, total: targets.length })
+        : t('chosenAt', { time: relTime(photo.updatedAt) })),
+      targets.length ? h('div', { class: 'progress-ring', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(targets.length), 'aria-valuenow': String(fresh), 'aria-label': t('platformsUpToDateLabel') },
         Object.assign(h('i'), { style: `width:${(fresh / targets.length) * 100}%` })) : null),
-    h('button', { class: 'btn', onclick: pickFile }, 'Change'));
+    h('button', { class: 'btn', onclick: pickFile }, t('change')));
 }
 
 // ---- Platforms --------------------------------------------------------------
@@ -183,19 +187,18 @@ const enabledPlatforms = () => PLATFORMS.filter((p) => isEnabled(p, state.settin
 const activeTargets = () => enabledPlatforms().filter((p) => p.kind !== 'manual' && !missingSetup(p, state.settings).length);
 
 function rowAction(p, status) {
-  const label = (verb) => `${p.name}: ${verb}`;
   if (missingSetup(p, state.settings).length) {
-    return h('button', { class: 'btn', onclick: () => openSetup(`#p-${p.id}`) }, 'Set up');
+    return h('button', { class: 'btn', onclick: () => openSetup(`#p-${p.id}`) }, t('setUp'));
   }
   if (status?.state === 'pending' && status.tabId) {
-    return h('button', { class: 'btn', onclick: () => send({ type: 'focusTab', tabId: status.tabId }) }, 'Go to tab');
+    return h('button', { class: 'btn', onclick: () => send({ type: 'focusTab', tabId: status.tabId }) }, t('goToTab'));
   }
   if (p.kind === 'manual') {
-    return h('button', { class: 'btn ghost icon', html: ICON.external, title: 'Open the settings page and download the photo',
-      'aria-label': label('open settings page'), disabled: !state.photo, onclick: () => send({ type: 'openManual', id: p.id }) });
+    return h('button', { class: 'btn ghost icon', html: ICON.external, title: t('manualTitle'),
+      'aria-label': t('manualLabel', { name: p.name }), disabled: !state.photo, onclick: () => send({ type: 'openManual', id: p.id }) });
   }
   const running = status?.state === 'running';
-  return h('button', { class: 'btn ghost icon', html: ICON.sync, title: 'Update now', 'aria-label': label('update now'),
+  return h('button', { class: 'btn ghost icon', html: ICON.sync, title: t('updateNow'), 'aria-label': t('updateNowLabel', { name: p.name }),
     disabled: !state.photo || running || state.run.active, onclick: () => send({ type: 'sync', id: p.id }) });
 }
 
@@ -205,7 +208,7 @@ function faceView(p) {
   const av = state.avatars[p.id];
   if (!av?.url) return monogram(p, 32);
   const img = h('img', { src: av.url, alt: '', referrerpolicy: 'no-referrer',
-    title: `Photo on your ${p.name} profile · ${relTime(av.at)}` });
+    title: t('photoOnProfile', { name: p.name, time: relTime(av.at) }) });
   const face = h('span', { class: 'face' }, img, monogram(p, 14));
   img.addEventListener('error', () => face.replaceWith(monogram(p, 32)));
   return face;
@@ -220,10 +223,10 @@ function rowView(p) {
   return h('li', { class: 'row' },
     faceView(p),
     h('div', { class: 'info' },
-      h('div', { class: 'name' }, p.name, p.hint ? h('small', {}, p.hint) : null),
+      h('div', { class: 'name' }, p.name, p.hintKey || p.hint ? h('small', {}, p.hintKey ? t(p.hintKey) : p.hint) : null),
       h('div', { class: `st tone-${v.tone}${status?.state === 'pending' ? ' no-spin' : ''}` },
         h('i', { html: v.icon, style: 'display:inline-flex' }), h('span', {}, v.label)),
-      signedOut && !busy ? h('div', { class: 'st tone-warn' }, h('span', {}, 'Signed out, sign in on the site')) : null,
+      signedOut && !busy ? h('div', { class: 'st tone-warn' }, h('span', {}, t('signedOut'))) : null,
       v.detail ? h('div', { class: 'detail' }, v.detail) : null),
     h('div', { class: 'act' }, rowAction(p, status)));
 }
@@ -232,23 +235,23 @@ function platformsView() {
   const enabled = enabledPlatforms();
   if (!enabled.length) {
     return h('div', { class: 'empty' },
-      h('b', {}, 'Which platforms do you use?'),
-      h('p', {}, 'The platforms you pick show up here.'),
-      h('button', { class: 'btn primary', onclick: () => openSetup() }, 'Choose platforms'));
+      h('b', {}, t('whichPlatforms')),
+      h('p', {}, t('pickedShowHere')),
+      h('button', { class: 'btn primary', onclick: () => openSetup() }, t('choosePlatforms')));
   }
   const groups = ['api', 'automation', 'manual']
     .map((kind) => [kind, enabled.filter((p) => p.kind === kind)])
     .filter(([, list]) => list.length);
   const peekBtn = () => h('button', { class: 'peek', disabled: state.peek.active || state.run.active,
-    title: 'Finds the sites you’re signed in to, adds them to the list and reads your current photo on each in the background',
-    onclick: () => { send({ type: 'peekAll' }); toast('Finding your signed-in accounts. Sites will open and close in the background.'); } },
-  state.peek.active ? 'Looking…' : 'Find my accounts');
+    title: t('findAccountsTitle'),
+    onclick: () => { send({ type: 'peekAll' }); toast(t('findingAccounts')); } },
+  state.peek.active ? t('looking') : t('findAccounts'));
   return h('div', {}, ...groups.map(([kind, list]) => h('div', { class: 'group' },
-    h('h3', {}, KIND_LABEL[kind], h('span', { class: 'tools' },
-      kind === 'automation' ? peekBtn() : null, h('span', { title: KIND_HELP[kind] }, 'ⓘ'))),
+    h('h3', {}, t(KIND_LABEL[kind]), h('span', { class: 'tools' },
+      kind === 'automation' ? peekBtn() : null, h('span', { title: t(KIND_HELP[kind]) }, 'ⓘ'))),
     h('ul', {}, ...list.map(rowView)))),
-  h('div', { class: 'group' }, h('button', { class: 'btn ghost', style: 'margin-left:-8px;color:var(--fg-2)', onclick: () => openSetup() },
-    h('i', { html: ICON.plus, style: 'display:inline-flex' }), 'Add or remove platforms')));
+  h('div', { class: 'group' }, h('button', { class: 'btn ghost', style: 'margin-inline-start:-8px;color:var(--fg-2)', onclick: () => openSetup() },
+    h('i', { html: ICON.plus, style: 'display:inline-flex' }), t('addRemovePlatforms'))));
 }
 
 // ---- Footer -----------------------------------------------------------------
@@ -266,24 +269,24 @@ function footerView() {
     const current = run.current && getPlatform(run.current);
     const waiting = (run.queue || []).map(getPlatform).filter(Boolean);
     return h('div', { class: 'run' },
-      h('div', { class: 'line' }, h('b', {}, 'Updating', h('span', { class: 'count' }, `${finished}/${total}`)),
-        h('button', { class: 'btn ghost', onclick: () => send({ type: 'cancelRun' }) }, 'Stop')),
+      h('div', { class: 'line' }, h('b', {}, t('updating'), h('span', { class: 'count' }, `${finished}/${total}`)),
+        h('button', { class: 'btn ghost', onclick: () => send({ type: 'cancelRun' }) }, t('stop'))),
       h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(finished) },
         Object.assign(h('i'), { style: `width:${(finished / total) * 100}%` })),
       current ? h('div', { class: 'now' }, monogram(current, 20),
-        h('span', {}, `Updating ${current.name}${waiting.length ? ` · ${waiting.length} waiting` : ''}`),
-        statuses[current.id]?.tabId ? h('button', { class: 'btn', onclick: () => send({ type: 'focusTab', tabId: statuses[current.id].tabId }) }, 'Go to tab') : null) : null);
+        h('span', {}, `${t('updatingName', { name: current.name })}${waiting.length ? ` · ${t('waitingCount', { count: waiting.length })}` : ''}`),
+        statuses[current.id]?.tabId ? h('button', { class: 'btn', onclick: () => send({ type: 'focusTab', tabId: statuses[current.id].tabId }) }, t('goToTab')) : null) : null);
   }
 
   const targets = activeTargets();
   const outdated = targets.filter((p) => !isUpToDate(p, statuses[p.id], state.photo));
   const autos = outdated.filter((p) => p.kind === 'automation').length;
   const btn = h('button', { class: `btn block ${outdated.length ? 'primary' : 'done'}`, disabled: !outdated.length,
-    onclick: () => { send({ type: 'syncAll' }); if (autos) toast('All tabs open at once and update one by one. Each closes when done.'); } },
-  outdated.length ? h('span', {}, `Update everywhere · ${outdated.length}`) : h('span', {}, 'All up to date'),
-  outdated.length ? h('i', { html: ICON.arrow, style: 'display:inline-flex' }) : h('i', { html: ICON.check, style: 'display:inline-flex' }));
+    onclick: () => { send({ type: 'syncAll' }); if (autos) toast(t('tabsWillOpen')); } },
+  outdated.length ? h('span', {}, t('updateEverywhereCount', { count: outdated.length })) : h('span', {}, t('allUpToDate')),
+  outdated.length ? h('i', { class: 'flip-rtl', html: ICON.arrow, style: 'display:inline-flex' }) : h('i', { html: ICON.check, style: 'display:inline-flex' }));
   return h('div', {}, btn,
-    autos ? h('div', { class: 'note' }, `${autos} platform tabs will open together and update one by one.`) : null);
+    autos ? h('div', { class: 'note' }, t('autosNote', { count: autos })) : null);
 }
 
 // ---- Render -----------------------------------------------------------------
@@ -325,5 +328,5 @@ load();
 // check only, no tabs) and add the new ones to the list.
 send({ type: 'detectSessions' }).then((res) => {
   const added = (res?.value?.added || []).map((id) => getPlatform(id)?.name).filter(Boolean);
-  if (added.length) toast(`Added because you’re signed in: ${added.join(', ')}`);
+  if (added.length) toast(t('addedSignedIn', { names: added.join(', ') }));
 }).catch(() => {});

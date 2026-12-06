@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n.js';
 // Gravatar REST API v3 (https://api.gravatar.com/v3/openapi):
 // POST /me/avatars (multipart "image", square only) with select_avatar=true,
 // optionally selected for a specific email via its SHA-256 hash.
@@ -29,5 +30,5 @@ export async function sync({ blob, settings }) {
   });
   if (res.status === 401) await clearToken('gravatar');
   if (!res.ok) throw new Error(`Gravatar ${res.status}: ${await res.text()}`);
-  return 'Gravatar photo updated.';
+  return t('photoUpdated', { name: 'Gravatar' });
 }

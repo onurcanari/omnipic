@@ -1,5 +1,6 @@
 // Shared UI helpers for the popup and the setup page.
 import { missingSetup } from './platforms.js';
+import { t, language } from './i18n.js';
 
 const svg = (path, size = 16) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
@@ -28,12 +29,12 @@ export function monogram(platform, size = 32) {
   return el;
 }
 
-const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
 export function relTime(ts) {
   if (!ts) return '';
+  const rtf = new Intl.RelativeTimeFormat(language().replace('_', '-'), { numeric: 'auto' });
   const s = Math.round((ts - Date.now()) / 1000);
   const abs = Math.abs(s);
-  if (abs < 45) return 'just now';
+  if (abs < 45) return t('justNow');
   if (abs < 3600) return rtf.format(Math.round(s / 60), 'minute');
   if (abs < 86400) return rtf.format(Math.round(s / 3600), 'hour');
   return rtf.format(Math.round(s / 86400), 'day');
@@ -42,20 +43,20 @@ export function relTime(ts) {
 // Maps raw status + context to what the user should see.
 // tone: ok | busy | warn | error | muted
 export function statusView(platform, status, settings, photo) {
-  if (missingSetup(platform, settings).length) return { tone: 'warn', icon: ICON.alert, label: 'Setup needed' };
+  if (missingSetup(platform, settings).length) return { tone: 'warn', icon: ICON.alert, label: t('setupNeeded') };
   const s = status || {};
   switch (s.state) {
-    case 'running': return { tone: 'busy', icon: ICON.sync, label: 'Updating…' };
-    case 'pending': return { tone: 'busy', icon: ICON.clock, label: 'Uploading in tab' };
-    case 'error': return { tone: 'error', icon: ICON.alert, label: 'Update failed', detail: s.message };
-    case 'cancelled': return { tone: 'muted', icon: ICON.dot, label: s.message || 'Cancelled' };
+    case 'running': return { tone: 'busy', icon: ICON.sync, label: t('updatingEllipsis') };
+    case 'pending': return { tone: 'busy', icon: ICON.clock, label: t('uploadingInTab') };
+    case 'error': return { tone: 'error', icon: ICON.alert, label: t('updateFailed'), detail: s.message };
+    case 'cancelled': return { tone: 'muted', icon: ICON.dot, label: s.message || t('cancelled') };
     case 'ok':
     case 'manual':
-      if (photo && (s.photoAt || 0) < photo.updatedAt) return { tone: 'muted', icon: ICON.dot, label: 'Old photo' };
+      if (photo && (s.photoAt || 0) < photo.updatedAt) return { tone: 'muted', icon: ICON.dot, label: t('oldPhoto') };
       return s.state === 'manual'
-        ? { tone: 'muted', icon: ICON.external, label: `Settings page opened · ${relTime(s.at)}` }
-        : { tone: 'ok', icon: ICON.check, label: `Up to date · ${relTime(s.at)}` };
-    default: return { tone: 'muted', icon: ICON.dot, label: 'Not updated yet' };
+        ? { tone: 'muted', icon: ICON.external, label: t('settingsOpenedAt', { time: relTime(s.at) }) }
+        : { tone: 'ok', icon: ICON.check, label: t('upToDateAt', { time: relTime(s.at) }) };
+    default: return { tone: 'muted', icon: ICON.dot, label: t('notUpdatedYet') };
   }
 }
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Omnipic · Setup</title>
+  <title data-i18n="setupPageTitle">Omnipic · Setup</title>
   <link rel="stylesheet" href="../src/lib/theme.css">
   <link rel="stylesheet" href="options.css">
 </head>
@@ -12,37 +12,35 @@
     <header class="hero">
       <img src="../icons/icon128.png" alt="" width="48" height="48">
       <div>
-        <h1>Set up Omnipic</h1>
-        <p>Pick your photo once and keep it updated everywhere you use it.</p>
+        <h1 data-i18n="setupHeading"></h1>
+        <p data-i18n="tagline"></p>
       </div>
+      <label class="lang"><span data-i18n="language"></span><select id="language"></select></label>
     </header>
 
     <div id="welcome" class="banner" hidden>
-      <div><b>Welcome!</b> Choose the platforms you use to get started. You can change them any time.</div>
-      <button class="btn" id="pickSuggested">Pick popular ones</button>
+      <div data-i18n-html="welcome"></div>
+      <button class="btn" id="pickSuggested" data-i18n="pickPopular"></button>
     </div>
 
     <section aria-labelledby="s1">
-      <h2 id="s1"><span class="num">1</span>Choose your platforms</h2>
+      <h2 id="s1"><span class="num">1</span><span data-i18n="chooseYourPlatforms"></span></h2>
       <div id="groups"></div>
     </section>
 
     <section aria-labelledby="s2" id="connections">
-      <h2 id="s2"><span class="num">2</span>Connect accounts</h2>
-      <p class="lead">Automatic platforms need a one-time connection. Details stay in this browser only and save as you type.</p>
+      <h2 id="s2"><span class="num">2</span><span data-i18n="connectAccounts"></span></h2>
+      <p class="lead" data-i18n="connectLead"></p>
       <div id="setups"></div>
     </section>
 
     <section aria-labelledby="s3" id="done">
-      <h2 id="s3"><span class="num">3</span>You’re all set</h2>
-      <p class="lead">Click the Omnipic icon in the toolbar (pin it from the puzzle icon if you don’t see it), choose your photo and press <b>Update everywhere</b>.</p>
-      <button class="btn primary" id="openPopup">Open Omnipic</button>
+      <h2 id="s3"><span class="num">3</span><span data-i18n="allSet"></span></h2>
+      <p class="lead" data-i18n-html="allSetLead"></p>
+      <button class="btn primary" id="openPopup" data-i18n="openOmnipic"></button>
     </section>
 
-    <footer class="privacy">
-      Omnipic has no server and sends nothing to its developer. Your photo and connection details stay in this browser’s local storage.
-      On automated platforms the extension touches no page until you press “Update everywhere”.
-    </footer>
+    <footer class="privacy" data-i18n="privacyFooter"></footer>
   </main>
   <div id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="options.js"></script>

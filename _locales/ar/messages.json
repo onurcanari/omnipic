@@ -1,0 +1,440 @@
+{
+  "extName": {
+    "message": "Omnipic"
+  },
+  "extDescription": {
+    "message": "حدّث صورة ملفك الشخصي على Slack وMicrosoft 365 وGravatar وBluesky وLinkedIn وInstagram وX وGitHub وغيرها من مكان واحد."
+  },
+  "notImage": {
+    "message": "هذا الملف ليس صورة."
+  },
+  "cantOpenImage": {
+    "message": "تعذّر فتح هذه الصورة. إذا كانت بصيغة HEIC فحوّلها إلى JPG أولًا."
+  },
+  "photoSaved": {
+    "message": "تم حفظ الصورة."
+  },
+  "cropArea": {
+    "message": "منطقة القص. اسحب أو استخدم مفاتيح الأسهم للتحريك، وزائد وناقص للتكبير والتصغير."
+  },
+  "zoom": {
+    "message": "التكبير"
+  },
+  "lowRes": {
+    "message": "الدقة منخفضة ({px}px). ستبدو الصورة الأكبر أوضح."
+  },
+  "output": {
+    "message": "الناتج: {size}×{size} px"
+  },
+  "adjustPhoto": {
+    "message": "اضبط صورتك"
+  },
+  "cancel": {
+    "message": "إلغاء"
+  },
+  "save": {
+    "message": "حفظ"
+  },
+  "close": {
+    "message": "إغلاق"
+  },
+  "choosePhoto": {
+    "message": "اختر صورة ملفك الشخصي"
+  },
+  "dragDrop": {
+    "message": "أو اسحبها وأفلتها · JPG وPNG وWebP"
+  },
+  "changePhoto": {
+    "message": "تغيير الصورة"
+  },
+  "yourPhoto": {
+    "message": "صورة ملفك الشخصي"
+  },
+  "platformsUpToDate": {
+    "message": "{fresh}/{total} منصات محدّثة"
+  },
+  "chosenAt": {
+    "message": "اختيرت {time}"
+  },
+  "platformsUpToDateLabel": {
+    "message": "المنصات المحدّثة"
+  },
+  "change": {
+    "message": "تغيير"
+  },
+  "setUp": {
+    "message": "إعداد"
+  },
+  "goToTab": {
+    "message": "الانتقال إلى علامة التبويب"
+  },
+  "manualTitle": {
+    "message": "افتح صفحة الإعدادات ونزّل الصورة"
+  },
+  "manualLabel": {
+    "message": "{name}: فتح صفحة الإعدادات"
+  },
+  "updateNow": {
+    "message": "حدّث الآن"
+  },
+  "updateNowLabel": {
+    "message": "{name}: حدّث الآن"
+  },
+  "photoOnProfile": {
+    "message": "الصورة على ملفك في {name} · {time}"
+  },
+  "signedOut": {
+    "message": "تم تسجيل الخروج، سجّل الدخول على الموقع"
+  },
+  "whichPlatforms": {
+    "message": "ما المنصات التي تستخدمها؟"
+  },
+  "pickedShowHere": {
+    "message": "ستظهر هنا المنصات التي تختارها."
+  },
+  "choosePlatforms": {
+    "message": "اختر المنصات"
+  },
+  "findAccountsTitle": {
+    "message": "يعثر على المواقع التي سجّلت الدخول إليها، ويضيفها إلى القائمة، ويقرأ في الخلفية صورتك الحالية على كل منها"
+  },
+  "findingAccounts": {
+    "message": "جارٍ البحث عن حساباتك المسجّل دخولها. ستُفتح المواقع وتُغلق في الخلفية."
+  },
+  "looking": {
+    "message": "جارٍ البحث…"
+  },
+  "findAccounts": {
+    "message": "ابحث عن حساباتي"
+  },
+  "addRemovePlatforms": {
+    "message": "إضافة منصات أو إزالتها"
+  },
+  "updating": {
+    "message": "جارٍ التحديث"
+  },
+  "stop": {
+    "message": "إيقاف"
+  },
+  "updatingName": {
+    "message": "جارٍ تحديث {name}"
+  },
+  "waitingCount": {
+    "message": "{count} في الانتظار"
+  },
+  "tabsWillOpen": {
+    "message": "تُفتح كل علامات التبويب معًا وتُحدَّث واحدة تلو الأخرى، وتُغلق كل منها عند الانتهاء."
+  },
+  "updateEverywhere": {
+    "message": "حدّث في كل مكان"
+  },
+  "updateEverywhereCount": {
+    "message": "حدّث في كل مكان · {count}"
+  },
+  "allUpToDate": {
+    "message": "كل شيء محدّث"
+  },
+  "autosNote": {
+    "message": "ستُفتح {count} علامات تبويب معًا وتُحدَّث واحدة تلو الأخرى."
+  },
+  "addedSignedIn": {
+    "message": "أُضيفت لأنك مسجّل الدخول: {names}"
+  },
+  "settingsAndPlatforms": {
+    "message": "الإعدادات والمنصات"
+  },
+  "profilePhoto": {
+    "message": "صورة الملف الشخصي"
+  },
+  "platforms": {
+    "message": "المنصات"
+  },
+  "justNow": {
+    "message": "الآن"
+  },
+  "setupNeeded": {
+    "message": "يلزم الإعداد"
+  },
+  "updatingEllipsis": {
+    "message": "جارٍ التحديث…"
+  },
+  "uploadingInTab": {
+    "message": "جارٍ الرفع في علامة التبويب"
+  },
+  "updateFailed": {
+    "message": "تعذّر التحديث"
+  },
+  "cancelled": {
+    "message": "أُلغي"
+  },
+  "oldPhoto": {
+    "message": "صورة قديمة"
+  },
+  "settingsOpenedAt": {
+    "message": "فُتحت صفحة الإعدادات · {time}"
+  },
+  "upToDateAt": {
+    "message": "محدّث · {time}"
+  },
+  "notUpdatedYet": {
+    "message": "لم يُحدَّث بعد"
+  },
+  "kindApi": {
+    "message": "تلقائي"
+  },
+  "kindAutomation": {
+    "message": "تلقائي في علامة تبويب"
+  },
+  "kindManual": {
+    "message": "يدوي"
+  },
+  "helpApi": {
+    "message": "يُحدَّث في الخلفية عبر الواجهة البرمجية الرسمية. يلزم إعداد لمرة واحدة."
+  },
+  "helpAutomation": {
+    "message": "عندما تكون مسجّل الدخول، تُفتح صفحة الإعدادات وتُرفع الصورة تلقائيًا."
+  },
+  "helpManual": {
+    "message": "يفتح صفحة الإعدادات وينزّل الصورة، وترفعها أنت بنفسك."
+  },
+  "slackStep1": {
+    "message": "في api.slack.com/apps اختر <b>Create New App → From scratch</b>."
+  },
+  "slackStep2": {
+    "message": "ضمن <b>OAuth &amp; Permissions → User Token Scopes</b> أضف <code>users.profile:write</code>."
+  },
+  "slackStep3": {
+    "message": "انقر <b>Install to Workspace</b> وانسخ <b>User OAuth Token</b> الذي يبدأ بـ <code>xoxp-</code>."
+  },
+  "msNote": {
+    "message": "يعمل مع حسابات العمل أو المدرسة فقط."
+  },
+  "msStep1": {
+    "message": "في بوابة Azure اختر <b>App registrations → New registration</b>."
+  },
+  "msStep2": {
+    "message": "ضمن <b>Authentication → Add a platform → Web</b> أدخل عنوان إعادة التوجيه أدناه وحدّد <b>Access tokens (implicit)</b>."
+  },
+  "msStep3": {
+    "message": "ضمن <b>API permissions</b> أضف Microsoft Graph <code>User.ReadWrite</code>، ثم انسخ <b>Application (client) ID</b>."
+  },
+  "gravatarHint": {
+    "message": "WordPress ومواقع كثيرة"
+  },
+  "gravatarStep1": {
+    "message": "أنشئ تطبيقًا جديدًا في gravatar.com/developers."
+  },
+  "gravatarStep2": {
+    "message": "أضف عنوان إعادة التوجيه أدناه وانسخ <b>Client ID</b>."
+  },
+  "email": {
+    "message": "البريد الإلكتروني"
+  },
+  "gravatarEmailPlaceholder": {
+    "message": "تُربط الصورة بهذا العنوان"
+  },
+  "mastodonStep1": {
+    "message": "على خادمك انتقل إلى <b>Preferences → Development → New application</b>."
+  },
+  "mastodonStep2": {
+    "message": "حدّد صلاحية <code>write:accounts</code> فقط، واحفظ، ثم انسخ <b>رمز الوصول</b>."
+  },
+  "server": {
+    "message": "الخادم"
+  },
+  "accessToken": {
+    "message": "رمز الوصول"
+  },
+  "blueskyStep1": {
+    "message": "في bsky.app أنشئ كلمة مرور جديدة من <b>Settings → Privacy and security → App passwords</b>. لا تستخدم كلمة مرورك الرئيسية."
+  },
+  "handle": {
+    "message": "اسم المستخدم"
+  },
+  "appPassword": {
+    "message": "كلمة مرور التطبيق"
+  },
+  "setupPageTitle": {
+    "message": "Omnipic · الإعداد"
+  },
+  "setupHeading": {
+    "message": "إعداد Omnipic"
+  },
+  "tagline": {
+    "message": "اختر صورتك مرة واحدة وأبقها محدّثة في كل مكان تستخدمه."
+  },
+  "welcome": {
+    "message": "<b>أهلًا بك!</b> اختر المنصات التي تستخدمها للبدء. يمكنك تغييرها في أي وقت."
+  },
+  "pickPopular": {
+    "message": "اختر الأكثر شيوعًا"
+  },
+  "chooseYourPlatforms": {
+    "message": "اختر منصاتك"
+  },
+  "connectAccounts": {
+    "message": "اربط حساباتك"
+  },
+  "connectLead": {
+    "message": "تحتاج المنصات التلقائية إلى ربط لمرة واحدة. تبقى البيانات في هذا المتصفح فقط وتُحفظ أثناء الكتابة."
+  },
+  "allSet": {
+    "message": "كل شيء جاهز"
+  },
+  "allSetLead": {
+    "message": "انقر أيقونة Omnipic في شريط الأدوات (ثبّتها من أيقونة قطعة الأحجية إن لم تظهر)، واختر صورتك واضغط <b>حدّث في كل مكان</b>."
+  },
+  "openOmnipic": {
+    "message": "افتح Omnipic"
+  },
+  "privacyFooter": {
+    "message": "لا يملك Omnipic خادمًا ولا يرسل أي شيء إلى المطوّر. تبقى صورتك وبيانات الربط في التخزين المحلي لهذا المتصفح. على المنصات المؤتمتة لا تلمس الإضافة أي صفحة حتى تضغط «حدّث في كل مكان»."
+  },
+  "language": {
+    "message": "اللغة"
+  },
+  "languageAuto": {
+    "message": "تلقائي"
+  },
+  "missing": {
+    "message": "ناقص"
+  },
+  "ready": {
+    "message": "جاهز"
+  },
+  "saved": {
+    "message": "تم الحفظ"
+  },
+  "redirectUrl": {
+    "message": "عنوان إعادة التوجيه"
+  },
+  "copyRedirect": {
+    "message": "نسخ عنوان إعادة التوجيه"
+  },
+  "copy": {
+    "message": "نسخ"
+  },
+  "copied": {
+    "message": "تم النسخ"
+  },
+  "optional": {
+    "message": "اختياري"
+  },
+  "openSettingsPage": {
+    "message": "افتح صفحة الإعدادات"
+  },
+  "noSetupNeeded": {
+    "message": "لا تحتاج أي من المنصات التي اخترتها إلى إعداد. يمكنك تخطي هذه الخطوة."
+  },
+  "popularSelected": {
+    "message": "تم اختيار المنصات الشائعة"
+  },
+  "clickToolbarIcon": {
+    "message": "انقر أيقونة Omnipic في شريط الأدوات"
+  },
+  "unknownPlatform": {
+    "message": "منصة غير معروفة: {id}"
+  },
+  "choosePhotoFirst": {
+    "message": "اختر صورة أولًا."
+  },
+  "updated": {
+    "message": "تم التحديث."
+  },
+  "uploadingAuto": {
+    "message": "جارٍ الرفع تلقائيًا في علامة تبويب."
+  },
+  "waitingInLine": {
+    "message": "في الانتظار."
+  },
+  "tabClosed": {
+    "message": "أُغلقت علامة التبويب."
+  },
+  "noSettingsPage": {
+    "message": "لا توجد صفحة إعدادات محددة لهذه المنصة."
+  },
+  "settingsOpenedDownloaded": {
+    "message": "فُتحت صفحة الإعدادات ونُزّلت الصورة."
+  },
+  "pageTimeout": {
+    "message": "لم تُحمَّل الصفحة في الوقت المحدد."
+  },
+  "notSignedIn": {
+    "message": "يبدو أنك لم تسجّل الدخول إلى {name}. سجّل الدخول وحاول مرة أخرى."
+  },
+  "panelNotFound": {
+    "message": "لم يُعثر على اللوحة في علامة التبويب."
+  },
+  "photoUpdated": {
+    "message": "تم تحديث صورة {name}."
+  },
+  "panelTitle": {
+    "message": "حدّث صورتك على {name}"
+  },
+  "panelSub": {
+    "message": "ستُرفع صورتك إلى هذا الحساب."
+  },
+  "upload": {
+    "message": "رفع"
+  },
+  "uploading": {
+    "message": "جارٍ الرفع…"
+  },
+  "panelDone": {
+    "message": "تم تحديث صورتك."
+  },
+  "panelDoneSub": {
+    "message": "قد يستغرق ظهور التغيير على الصفحة بضع ثوانٍ."
+  },
+  "panelFailed": {
+    "message": "{error} ربما تغيّر تصميم الصفحة. يمكنك اختيار الصورة وحفظها يدويًا."
+  },
+  "panelAutoFailed": {
+    "message": "لم يكتمل الرفع التلقائي: {error}"
+  },
+  "panelStarting": {
+    "message": "سيبدأ تلقائيًا بعد لحظات…"
+  },
+  "panelWaiting": {
+    "message": "في الانتظار، سيبدأ قريبًا…"
+  },
+  "panelRobot": {
+    "message": "يطلب الموقع التحقق من أنك لست روبوتًا. حدّد المربع بنفسك وسأتابع تلقائيًا."
+  },
+  "panelRobotFailed": {
+    "message": "لم يكتمل التحقق من أنك لست روبوتًا."
+  },
+  "panelCheckDone": {
+    "message": "اكتمل التحقق، جارٍ الحفظ…"
+  },
+  "panelNoPhoto": {
+    "message": "لا توجد صورة محفوظة في الإضافة."
+  },
+  "panelOpeningDialog": {
+    "message": "جارٍ فتح نافذة الصورة…"
+  },
+  "panelDialogNotOpened": {
+    "message": "لم تُفتح نافذة الصورة."
+  },
+  "panelStepNotFound": {
+    "message": "الخطوة {n}: لم يُعثر على العنصر المطلوب النقر عليه."
+  },
+  "panelChoosing": {
+    "message": "جارٍ اختيار الصورة…"
+  },
+  "panelFileNotFound": {
+    "message": "لم يُعثر على حقل الملف."
+  },
+  "panelSaving": {
+    "message": "جارٍ الحفظ…"
+  },
+  "panelSaveNotFound": {
+    "message": "لم يُعثر على زر الحفظ."
+  },
+  "panelDialogNotClosed": {
+    "message": "لم تُغلق النافذة، لذا تعذّر تأكيد الحفظ."
+  },
+  "panelNoRecipe": {
+    "message": "لا توجد خطوات لـ: {id}"
+  }
+}

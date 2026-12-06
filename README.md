@@ -14,6 +14,8 @@ Pick your photo once. The extension crops it to a square (up to 1024×1024 JPEG)
 | LinkedIn, Facebook, Instagram, X, GitHub, Reddit, Pinterest, TikTok, Discord, WhatsApp Web, Google (YouTube, Gmail) | UI automation in your own signed-in session, **automatic in a tab** | None |
 | Telegram | Opens the settings page and downloads the photo | None |
 
+Available in 11 languages: English, Español, 简体中文, हिन्दी, العربية (right-to-left), Português (Brasil), Русский, 日本語, Deutsch, Français and Türkçe. It follows the browser's language by default; pick another under **Language** on the setup page.
+
 No passwords are stored and there is no server. Tokens and the photo live only in the browser's `chrome.storage.local`.
 
 ## Install: set it up once, fixes arrive on their own
@@ -90,12 +92,13 @@ npm run logo        # regenerates the procedural logo and icons (node scripts/lo
 ```
 manifest.json
 src/background.js         service worker: sync, statuses, messages
-src/lib/                  platform list, OAuth, storage, shared UI helpers
+src/lib/                  platform list, OAuth, storage, shared UI helpers, i18n
 src/providers/            API providers + automation.js (opens tabs, injects scripts)
 src/content/recipes.js    per-site automation steps
 src/content/automation.js status panel + recipe engine
 src/content/page-hook.js  stops the site from opening the file picker (MAIN world)
 popup/  options/          UI (design tokens: src/lib/theme.css)
+_locales/<lang>/          translations (Chrome's messages.json format, {name} placeholders; English is the fallback)
 docs/                     logo, privacy policy, store listing and images
 test/                     unit and end-to-end tests
 ```

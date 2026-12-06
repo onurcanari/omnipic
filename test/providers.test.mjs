@@ -127,7 +127,7 @@ test('dev reload watches every extension source file', async () => {
   const root = fileURLToPath(new URL('..', import.meta.url));
   const walk = (d) => fs.readdirSync(path.join(root, d), { withFileTypes: true })
     .flatMap((e) => (e.isDirectory() ? walk(path.posix.join(d, e.name)) : [path.posix.join(d, e.name)]));
-  const actual = ['manifest.json', ...['src', 'popup', 'options'].flatMap(walk)].filter((f) => /\.(js|css|html|json)$/.test(f)).sort();
+  const actual = ['manifest.json', ...['src', 'popup', 'options', '_locales'].flatMap(walk)].filter((f) => /\.(js|css|html|json)$/.test(f)).sort();
   assert.deepEqual([...WATCHED_FILES].sort(), actual);
 });
 
@@ -158,10 +158,58 @@ test('recipes never match on visible text or localized labels', async () => {
   }
 });
 
-test('manifest fits Chrome Web Store limits', async () => {
+test('manifest and every locale fit Chrome Web Store limits', async () => {
   const fs = await import('node:fs');
   const manifest = JSON.parse(fs.readFileSync(new URL('../manifest.json', import.meta.url), 'utf8'));
-  assert.ok(manifest.name.length <= 75, `name is ${manifest.name.length} chars`);
-  assert.ok(manifest.description.length <= 132, `description is ${manifest.description.length} chars (max 132)`);
+  assert.equal(manifest.default_locale, 'en');
   assert.match(manifest.version, /^\d+(\.\d+){0,3}$/);
+  const { LANGUAGES } = await import('../src/lib/i18n.js');
+  for (const [code] of LANGUAGES) {
+    const msgs = JSON.parse(fs.readFileSync(new URL(`../_locales/${code}/messages.json`, import.meta.url), 'utf8'));
+    assert.ok(msgs.extName.message.length <= 75, `${code} name`);
+    assert.ok(msgs.extDescription.message.length <= 132, `${code} description is ${msgs.extDescription.message.length} chars (max 132)`);
+  }
+});
+
+test('every language has every message with the same placeholders', async () => {
+  const fs = await import('node:fs');
+  const { LANGUAGES } = await import('../src/lib/i18n.js');
+  const read = (code) => JSON.parse(fs.readFileSync(new URL(`../_locales/${code}/messages.json`, import.meta.url), 'utf8'));
+  const en = read('en');
+  const vars = (s) => (s.match(/\{\w+\}/g) || []).sort().join();
+  assert.deepEqual(fs.readdirSync(new URL('../_locales/', import.meta.url)).sort(), LANGUAGES.map(([c]) => c).sort());
+  for (const [code] of LANGUAGES) {
+    const msgs = read(code);
+    assert.deepEqual(Object.keys(msgs).sort(), Object.keys(en).sort(), `${code} keys`);
+    for (const k of Object.keys(en)) {
+      assert.equal(vars(msgs[k].message), vars(en[k].message), `${code}.${k} placeholders`);
+      assert.ok(!msgs[k].message.includes('$'), `${code}.${k} has $ (Chrome placeholder syntax)`);
+    }
+  }
+});
+
+test('every message key used in code exists in English', async () => {
+  const fs = await import('node:fs');
+  const en = JSON.parse(fs.readFileSync(new URL('../_locales/en/messages.json', import.meta.url), 'utf8'));
+  const files = ['popup/popup.js', 'popup/popup.html', 'options/options.js', 'options/options.html', 'src/lib/ui.js', 'src/background.js',
+    'src/providers/automation.js', 'src/providers/slack.js', 'src/content/automation.js'];
+  const used = new Set();
+  for (const f of files) {
+    const src = fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+    for (const m of src.matchAll(/T?t\('(\w+)'/g)) used.add(m[1]);
+    for (const m of src.matchAll(/T\('(\w+)'/g)) used.add(m[1]);
+    for (const m of src.matchAll(/data-i18n(?:-html|-label)?="(\w+)"/g)) used.add(m[1]);
+  }
+  const { PLATFORMS, KIND_LABEL, KIND_HELP } = await import('../src/lib/platforms.js');
+  for (const p of PLATFORMS) {
+    if (p.hintKey) used.add(p.hintKey);
+    if (p.setup) {
+      p.setup.steps.forEach((s) => used.add(s));
+      if (p.setup.note) used.add(p.setup.note);
+      p.setup.fields.forEach((f) => { if (f.labelKey) used.add(f.labelKey); if (f.placeholderKey) used.add(f.placeholderKey); });
+    }
+  }
+  Object.values(KIND_LABEL).concat(Object.values(KIND_HELP)).forEach((k) => used.add(k));
+  const missing = [...used].filter((k) => !(k in en));
+  assert.deepEqual(missing, []);
 });

@@ -34,14 +34,14 @@ details.setup summary { display: flex; align-items: center; gap: 12px; padding: 
 details.setup summary::-webkit-details-marker { display: none; }
 details.setup summary:focus-visible { box-shadow: var(--focus); }
 details.setup summary .t { flex: 1; font-weight: 600; }
-details.setup summary .t small { font-weight: 400; color: var(--fg-3); margin-left: 6px; }
+details.setup summary .t small { font-weight: 400; color: var(--fg-3); margin-inline-start: 6px; }
 details.setup summary .chev { color: var(--fg-3); transition: transform .15s; display: inline-flex; }
 details.setup[open] summary .chev { transform: rotate(180deg); }
 .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 999px; }
 .pill.ok { background: var(--ok-soft); color: var(--ok); }
 .pill.warn { background: var(--warn-soft); color: var(--warn); }
 .body { padding: 0 14px 16px 58px; }
-.body ol { margin: 0 0 14px; padding-left: 18px; color: var(--fg-2); }
+.body ol { margin: 0 0 14px; padding-inline-start: 18px; color: var(--fg-2); }
 .body ol li { margin-bottom: 4px; }
 .body .note { font-size: 13px; color: var(--warn); margin: -6px 0 12px; }
 .field { margin-bottom: 10px; }
@@ -62,4 +62,8 @@ details.setup[open] summary .chev { transform: rotate(180deg); }
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 8px); opacity: 0; pointer-events: none;
   background: var(--fg); color: var(--bg); font-size: 13px; padding: 8px 14px; border-radius: 8px; transition: opacity .2s, transform .2s; }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
-@media (max-width: 560px) { .body { padding-left: 14px; } .banner { flex-direction: column; align-items: stretch; } }
+@media (max-width: 560px) { .body { padding-inline-start: 14px; } .banner { flex-direction: column; align-items: stretch; } }
+.hero > div { flex: 1; }
+.lang { display: inline-flex; align-items: center; gap: 8px; color: var(--fg-2); font-size: 13px; align-self: flex-start; }
+.lang select { height: 32px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: inherit; }
+.lang select:focus-visible { outline: none; box-shadow: var(--focus); }

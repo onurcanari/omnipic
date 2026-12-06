@@ -1,0 +1,440 @@
+{
+  "extName": {
+    "message": "Omnipic"
+  },
+  "extDescription": {
+    "message": "Aktualisiere dein Profilbild auf Slack, Microsoft 365, Gravatar, Bluesky, LinkedIn, Instagram, X, GitHub und mehr – an einem Ort."
+  },
+  "notImage": {
+    "message": "Diese Datei ist kein Bild."
+  },
+  "cantOpenImage": {
+    "message": "Dieses Bild konnte nicht geöffnet werden. Wandle HEIC-Dateien zuerst in JPG um."
+  },
+  "photoSaved": {
+    "message": "Foto gespeichert."
+  },
+  "cropArea": {
+    "message": "Zuschneidebereich. Ziehen oder mit den Pfeiltasten verschieben, mit Plus und Minus zoomen."
+  },
+  "zoom": {
+    "message": "Zoom"
+  },
+  "lowRes": {
+    "message": "Niedrige Auflösung ({px}px). Ein größeres Foto wirkt schärfer."
+  },
+  "output": {
+    "message": "Ausgabe: {size}×{size} px"
+  },
+  "adjustPhoto": {
+    "message": "Foto anpassen"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "save": {
+    "message": "Speichern"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "choosePhoto": {
+    "message": "Profilbild auswählen"
+  },
+  "dragDrop": {
+    "message": "Oder per Drag & Drop · JPG, PNG, WebP"
+  },
+  "changePhoto": {
+    "message": "Foto ändern"
+  },
+  "yourPhoto": {
+    "message": "Dein Profilbild"
+  },
+  "platformsUpToDate": {
+    "message": "{fresh}/{total} Plattformen aktuell"
+  },
+  "chosenAt": {
+    "message": "Ausgewählt {time}"
+  },
+  "platformsUpToDateLabel": {
+    "message": "Aktuelle Plattformen"
+  },
+  "change": {
+    "message": "Ändern"
+  },
+  "setUp": {
+    "message": "Einrichten"
+  },
+  "goToTab": {
+    "message": "Zum Tab"
+  },
+  "manualTitle": {
+    "message": "Einstellungsseite öffnen und Foto herunterladen"
+  },
+  "manualLabel": {
+    "message": "{name}: Einstellungsseite öffnen"
+  },
+  "updateNow": {
+    "message": "Jetzt aktualisieren"
+  },
+  "updateNowLabel": {
+    "message": "{name}: jetzt aktualisieren"
+  },
+  "photoOnProfile": {
+    "message": "Foto in deinem {name}-Profil · {time}"
+  },
+  "signedOut": {
+    "message": "Abgemeldet, melde dich auf der Website an"
+  },
+  "whichPlatforms": {
+    "message": "Welche Plattformen nutzt du?"
+  },
+  "pickedShowHere": {
+    "message": "Die ausgewählten Plattformen erscheinen hier."
+  },
+  "choosePlatforms": {
+    "message": "Plattformen auswählen"
+  },
+  "findAccountsTitle": {
+    "message": "Findet die Websites, bei denen du angemeldet bist, fügt sie der Liste hinzu und liest im Hintergrund dein aktuelles Foto auf jeder"
+  },
+  "findingAccounts": {
+    "message": "Deine angemeldeten Konten werden gesucht. Websites öffnen und schließen sich im Hintergrund."
+  },
+  "looking": {
+    "message": "Suche…"
+  },
+  "findAccounts": {
+    "message": "Meine Konten finden"
+  },
+  "addRemovePlatforms": {
+    "message": "Plattformen hinzufügen oder entfernen"
+  },
+  "updating": {
+    "message": "Wird aktualisiert"
+  },
+  "stop": {
+    "message": "Stoppen"
+  },
+  "updatingName": {
+    "message": "{name} wird aktualisiert"
+  },
+  "waitingCount": {
+    "message": "{count} warten"
+  },
+  "tabsWillOpen": {
+    "message": "Alle Tabs öffnen sich gleichzeitig und werden nacheinander aktualisiert. Jeder schließt sich, wenn er fertig ist."
+  },
+  "updateEverywhere": {
+    "message": "Überall aktualisieren"
+  },
+  "updateEverywhereCount": {
+    "message": "Überall aktualisieren · {count}"
+  },
+  "allUpToDate": {
+    "message": "Alles aktuell"
+  },
+  "autosNote": {
+    "message": "{count} Tabs öffnen sich gemeinsam und werden nacheinander aktualisiert."
+  },
+  "addedSignedIn": {
+    "message": "Hinzugefügt, weil du angemeldet bist: {names}"
+  },
+  "settingsAndPlatforms": {
+    "message": "Einstellungen und Plattformen"
+  },
+  "profilePhoto": {
+    "message": "Profilbild"
+  },
+  "platforms": {
+    "message": "Plattformen"
+  },
+  "justNow": {
+    "message": "gerade eben"
+  },
+  "setupNeeded": {
+    "message": "Einrichtung nötig"
+  },
+  "updatingEllipsis": {
+    "message": "Wird aktualisiert…"
+  },
+  "uploadingInTab": {
+    "message": "Wird im Tab hochgeladen"
+  },
+  "updateFailed": {
+    "message": "Aktualisierung fehlgeschlagen"
+  },
+  "cancelled": {
+    "message": "Abgebrochen"
+  },
+  "oldPhoto": {
+    "message": "Altes Foto"
+  },
+  "settingsOpenedAt": {
+    "message": "Einstellungsseite geöffnet · {time}"
+  },
+  "upToDateAt": {
+    "message": "Aktuell · {time}"
+  },
+  "notUpdatedYet": {
+    "message": "Noch nicht aktualisiert"
+  },
+  "kindApi": {
+    "message": "Automatisch"
+  },
+  "kindAutomation": {
+    "message": "Automatisch im Tab"
+  },
+  "kindManual": {
+    "message": "Manuell"
+  },
+  "helpApi": {
+    "message": "Wird im Hintergrund über die offizielle API aktualisiert. Einmalige Einrichtung nötig."
+  },
+  "helpAutomation": {
+    "message": "Wenn du angemeldet bist, öffnet sich die Einstellungsseite und das Foto wird automatisch hochgeladen."
+  },
+  "helpManual": {
+    "message": "Öffnet die Einstellungsseite und lädt das Foto herunter. Hochladen musst du selbst."
+  },
+  "slackStep1": {
+    "message": "Wähle auf api.slack.com/apps <b>Create New App → From scratch</b>."
+  },
+  "slackStep2": {
+    "message": "Füge unter <b>OAuth &amp; Permissions → User Token Scopes</b> <code>users.profile:write</code> hinzu."
+  },
+  "slackStep3": {
+    "message": "Klicke auf <b>Install to Workspace</b> und kopiere das <b>User OAuth Token</b>, das mit <code>xoxp-</code> beginnt."
+  },
+  "msNote": {
+    "message": "Funktioniert nur mit Geschäfts- oder Schulkonten."
+  },
+  "msStep1": {
+    "message": "Wähle im Azure-Portal <b>App registrations → New registration</b>."
+  },
+  "msStep2": {
+    "message": "Gib unter <b>Authentication → Add a platform → Web</b> die Weiterleitungs-URL unten ein und aktiviere <b>Access tokens (implicit)</b>."
+  },
+  "msStep3": {
+    "message": "Füge unter <b>API permissions</b> Microsoft Graph <code>User.ReadWrite</code> hinzu und kopiere die <b>Application (client) ID</b>."
+  },
+  "gravatarHint": {
+    "message": "WordPress und viele Websites"
+  },
+  "gravatarStep1": {
+    "message": "Erstelle eine neue Anwendung auf gravatar.com/developers."
+  },
+  "gravatarStep2": {
+    "message": "Füge die Weiterleitungs-URL unten hinzu und kopiere die <b>Client ID</b>."
+  },
+  "email": {
+    "message": "E-Mail"
+  },
+  "gravatarEmailPlaceholder": {
+    "message": "Das Foto wird dieser Adresse zugeordnet"
+  },
+  "mastodonStep1": {
+    "message": "Gehe auf deinem Server zu <b>Einstellungen → Entwicklung → Neue Anwendung</b>."
+  },
+  "mastodonStep2": {
+    "message": "Aktiviere nur <code>write:accounts</code>, speichere und kopiere <b>deinen Zugangs-Token</b>."
+  },
+  "server": {
+    "message": "Server"
+  },
+  "accessToken": {
+    "message": "Zugangs-Token"
+  },
+  "blueskyStep1": {
+    "message": "Erstelle auf bsky.app unter <b>Einstellungen → Datenschutz und Sicherheit → App-Passwörter</b> ein neues Passwort. Verwende nicht dein Hauptpasswort."
+  },
+  "handle": {
+    "message": "Handle"
+  },
+  "appPassword": {
+    "message": "App-Passwort"
+  },
+  "setupPageTitle": {
+    "message": "Omnipic · Einrichtung"
+  },
+  "setupHeading": {
+    "message": "Omnipic einrichten"
+  },
+  "tagline": {
+    "message": "Wähle dein Foto einmal aus und halte es überall aktuell, wo du es nutzt."
+  },
+  "welcome": {
+    "message": "<b>Willkommen!</b> Wähle zum Start die Plattformen, die du nutzt. Du kannst sie jederzeit ändern."
+  },
+  "pickPopular": {
+    "message": "Beliebte auswählen"
+  },
+  "chooseYourPlatforms": {
+    "message": "Plattformen auswählen"
+  },
+  "connectAccounts": {
+    "message": "Konten verbinden"
+  },
+  "connectLead": {
+    "message": "Automatische Plattformen brauchen eine einmalige Verbindung. Die Daten bleiben nur in diesem Browser und werden beim Tippen gespeichert."
+  },
+  "allSet": {
+    "message": "Alles bereit"
+  },
+  "allSetLead": {
+    "message": "Klicke in der Symbolleiste auf das Omnipic-Symbol (über das Puzzle-Symbol anheften, falls du es nicht siehst), wähle dein Foto und klicke auf <b>Überall aktualisieren</b>."
+  },
+  "openOmnipic": {
+    "message": "Omnipic öffnen"
+  },
+  "privacyFooter": {
+    "message": "Omnipic hat keinen Server und sendet nichts an den Entwickler. Dein Foto und deine Verbindungsdaten bleiben im lokalen Speicher dieses Browsers. Auf automatisierten Plattformen berührt die Erweiterung keine Seite, bevor du auf „Überall aktualisieren“ klickst."
+  },
+  "language": {
+    "message": "Sprache"
+  },
+  "languageAuto": {
+    "message": "Automatisch"
+  },
+  "missing": {
+    "message": "Fehlt"
+  },
+  "ready": {
+    "message": "Bereit"
+  },
+  "saved": {
+    "message": "Gespeichert"
+  },
+  "redirectUrl": {
+    "message": "Weiterleitungs-URL"
+  },
+  "copyRedirect": {
+    "message": "Weiterleitungs-URL kopieren"
+  },
+  "copy": {
+    "message": "Kopieren"
+  },
+  "copied": {
+    "message": "Kopiert"
+  },
+  "optional": {
+    "message": "optional"
+  },
+  "openSettingsPage": {
+    "message": "Einstellungsseite öffnen"
+  },
+  "noSetupNeeded": {
+    "message": "Keine der gewählten Plattformen braucht eine Einrichtung. Du kannst diesen Schritt überspringen."
+  },
+  "popularSelected": {
+    "message": "Beliebte Plattformen ausgewählt"
+  },
+  "clickToolbarIcon": {
+    "message": "Klicke in der Symbolleiste auf das Omnipic-Symbol"
+  },
+  "unknownPlatform": {
+    "message": "Unbekannte Plattform: {id}"
+  },
+  "choosePhotoFirst": {
+    "message": "Wähle zuerst ein Foto aus."
+  },
+  "updated": {
+    "message": "Aktualisiert."
+  },
+  "uploadingAuto": {
+    "message": "Wird automatisch im Tab hochgeladen."
+  },
+  "waitingInLine": {
+    "message": "Wartet."
+  },
+  "tabClosed": {
+    "message": "Tab geschlossen."
+  },
+  "noSettingsPage": {
+    "message": "Für diese Plattform ist keine Einstellungsseite festgelegt."
+  },
+  "settingsOpenedDownloaded": {
+    "message": "Einstellungsseite geöffnet, Foto heruntergeladen."
+  },
+  "pageTimeout": {
+    "message": "Die Seite wurde nicht rechtzeitig geladen."
+  },
+  "notSignedIn": {
+    "message": "Du scheinst bei {name} nicht angemeldet zu sein. Melde dich an und versuche es erneut."
+  },
+  "panelNotFound": {
+    "message": "Das Panel im Tab wurde nicht gefunden."
+  },
+  "photoUpdated": {
+    "message": "{name}-Foto aktualisiert."
+  },
+  "panelTitle": {
+    "message": "Dein {name}-Foto aktualisieren"
+  },
+  "panelSub": {
+    "message": "Dein Foto wird in dieses Konto hochgeladen."
+  },
+  "upload": {
+    "message": "Hochladen"
+  },
+  "uploading": {
+    "message": "Wird hochgeladen…"
+  },
+  "panelDone": {
+    "message": "Dein Foto ist aktualisiert."
+  },
+  "panelDoneSub": {
+    "message": "Es kann ein paar Sekunden dauern, bis es auf der Seite erscheint."
+  },
+  "panelFailed": {
+    "message": "{error} Das Seitendesign hat sich vielleicht geändert. Du kannst das Foto selbst auswählen und speichern."
+  },
+  "panelAutoFailed": {
+    "message": "Automatischer Upload nicht abgeschlossen: {error}"
+  },
+  "panelStarting": {
+    "message": "Startet gleich automatisch…"
+  },
+  "panelWaiting": {
+    "message": "Wartet, startet bald…"
+  },
+  "panelRobot": {
+    "message": "Die Website verlangt eine Roboterprüfung. Setze das Häkchen selbst, danach mache ich automatisch weiter."
+  },
+  "panelRobotFailed": {
+    "message": "Die Roboterprüfung wurde nicht abgeschlossen."
+  },
+  "panelCheckDone": {
+    "message": "Prüfung erledigt, wird gespeichert…"
+  },
+  "panelNoPhoto": {
+    "message": "In der Erweiterung ist kein Foto gespeichert."
+  },
+  "panelOpeningDialog": {
+    "message": "Fotodialog wird geöffnet…"
+  },
+  "panelDialogNotOpened": {
+    "message": "Der Fotodialog hat sich nicht geöffnet."
+  },
+  "panelStepNotFound": {
+    "message": "Schritt {n}: Element zum Klicken nicht gefunden."
+  },
+  "panelChoosing": {
+    "message": "Foto wird ausgewählt…"
+  },
+  "panelFileNotFound": {
+    "message": "Dateifeld nicht gefunden."
+  },
+  "panelSaving": {
+    "message": "Wird gespeichert…"
+  },
+  "panelSaveNotFound": {
+    "message": "Speichern-Schaltfläche nicht gefunden."
+  },
+  "panelDialogNotClosed": {
+    "message": "Der Dialog hat sich nicht geschlossen, das Speichern konnte nicht bestätigt werden."
+  },
+  "panelNoRecipe": {
+    "message": "Kein Rezept für: {id}"
+  }
+}

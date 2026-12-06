@@ -11,6 +11,7 @@ const DEFAULT_SETTINGS = {
   gravatarClientId: '',
   gravatarEmail: '',
   enabled: {},
+  language: 'auto',
 };
 
 export async function getSettings() {

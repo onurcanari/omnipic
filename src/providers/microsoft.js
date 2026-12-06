@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n.js';
 // Microsoft Graph: PUT /me/photo/$value (scope User.ReadWrite).
 // Works for work/school (Entra ID) accounts; Teams and Outlook pick it up.
 import { implicitToken, redirectUri } from '../lib/auth.js';
@@ -21,5 +22,5 @@ export async function sync({ blob, settings }) {
   });
   if (res.status === 401) await clearToken('microsoft');
   if (!res.ok) throw new Error(`Microsoft Graph ${res.status}: ${await res.text()}`);
-  return 'Microsoft 365 photo updated.';
+  return t('photoUpdated', { name: 'Microsoft 365' });
 }

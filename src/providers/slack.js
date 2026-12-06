@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n.js';
 // https://api.slack.com/methods/users.setPhoto — needs a user token (xoxp-)
 // with the users.profile:write scope.
 export async function sync({ blob, settings }) {
@@ -10,5 +11,5 @@ export async function sync({ blob, settings }) {
   });
   const json = await res.json();
   if (!json.ok) throw new Error(`Slack: ${json.error}`);
-  return 'Slack photo updated.';
+  return t('photoUpdated', { name: 'Slack' });
 }

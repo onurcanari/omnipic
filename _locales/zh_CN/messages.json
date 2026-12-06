@@ -1,0 +1,440 @@
+{
+  "extName": {
+    "message": "Omnipic"
+  },
+  "extDescription": {
+    "message": "在一个地方更新你在 Slack、Microsoft 365、Gravatar、Bluesky、LinkedIn、Instagram、X、GitHub 等平台上的头像。"
+  },
+  "notImage": {
+    "message": "该文件不是图片。"
+  },
+  "cantOpenImage": {
+    "message": "无法打开此图片。如果是 HEIC 格式，请先转换为 JPG。"
+  },
+  "photoSaved": {
+    "message": "照片已保存。"
+  },
+  "cropArea": {
+    "message": "裁剪区域。拖动或使用方向键移动，用加号和减号缩放。"
+  },
+  "zoom": {
+    "message": "缩放"
+  },
+  "lowRes": {
+    "message": "分辨率较低（{px}px）。更大的照片会更清晰。"
+  },
+  "output": {
+    "message": "输出：{size}×{size} px"
+  },
+  "adjustPhoto": {
+    "message": "调整照片"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "choosePhoto": {
+    "message": "选择头像"
+  },
+  "dragDrop": {
+    "message": "或拖放到此处 · JPG、PNG、WebP"
+  },
+  "changePhoto": {
+    "message": "更换照片"
+  },
+  "yourPhoto": {
+    "message": "你的头像"
+  },
+  "platformsUpToDate": {
+    "message": "{fresh}/{total} 个平台已更新"
+  },
+  "chosenAt": {
+    "message": "选择于{time}"
+  },
+  "platformsUpToDateLabel": {
+    "message": "已更新的平台"
+  },
+  "change": {
+    "message": "更换"
+  },
+  "setUp": {
+    "message": "设置"
+  },
+  "goToTab": {
+    "message": "转到标签页"
+  },
+  "manualTitle": {
+    "message": "打开设置页面并下载照片"
+  },
+  "manualLabel": {
+    "message": "{name}：打开设置页面"
+  },
+  "updateNow": {
+    "message": "立即更新"
+  },
+  "updateNowLabel": {
+    "message": "{name}：立即更新"
+  },
+  "photoOnProfile": {
+    "message": "你的 {name} 个人资料照片 · {time}"
+  },
+  "signedOut": {
+    "message": "已退出登录，请在网站上登录"
+  },
+  "whichPlatforms": {
+    "message": "你使用哪些平台？"
+  },
+  "pickedShowHere": {
+    "message": "你选择的平台会显示在这里。"
+  },
+  "choosePlatforms": {
+    "message": "选择平台"
+  },
+  "findAccountsTitle": {
+    "message": "查找你已登录的网站，将其加入列表，并在后台读取你在每个网站上的当前头像"
+  },
+  "findingAccounts": {
+    "message": "正在查找你已登录的账号。网站会在后台打开并关闭。"
+  },
+  "looking": {
+    "message": "正在查找…"
+  },
+  "findAccounts": {
+    "message": "查找我的账号"
+  },
+  "addRemovePlatforms": {
+    "message": "添加或移除平台"
+  },
+  "updating": {
+    "message": "正在更新"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "updatingName": {
+    "message": "正在更新 {name}"
+  },
+  "waitingCount": {
+    "message": "{count} 个等待中"
+  },
+  "tabsWillOpen": {
+    "message": "所有标签页会同时打开并逐个更新，完成后自动关闭。"
+  },
+  "updateEverywhere": {
+    "message": "全部更新"
+  },
+  "updateEverywhereCount": {
+    "message": "全部更新 · {count}"
+  },
+  "allUpToDate": {
+    "message": "全部已是最新"
+  },
+  "autosNote": {
+    "message": "将同时打开 {count} 个标签页并逐个更新。"
+  },
+  "addedSignedIn": {
+    "message": "因你已登录而添加：{names}"
+  },
+  "settingsAndPlatforms": {
+    "message": "设置和平台"
+  },
+  "profilePhoto": {
+    "message": "头像"
+  },
+  "platforms": {
+    "message": "平台"
+  },
+  "justNow": {
+    "message": "刚刚"
+  },
+  "setupNeeded": {
+    "message": "需要设置"
+  },
+  "updatingEllipsis": {
+    "message": "正在更新…"
+  },
+  "uploadingInTab": {
+    "message": "正在标签页中上传"
+  },
+  "updateFailed": {
+    "message": "更新失败"
+  },
+  "cancelled": {
+    "message": "已取消"
+  },
+  "oldPhoto": {
+    "message": "旧照片"
+  },
+  "settingsOpenedAt": {
+    "message": "已打开设置页面 · {time}"
+  },
+  "upToDateAt": {
+    "message": "已是最新 · {time}"
+  },
+  "notUpdatedYet": {
+    "message": "尚未更新"
+  },
+  "kindApi": {
+    "message": "自动"
+  },
+  "kindAutomation": {
+    "message": "在标签页中自动"
+  },
+  "kindManual": {
+    "message": "手动"
+  },
+  "helpApi": {
+    "message": "通过官方 API 在后台更新。需要一次性设置。"
+  },
+  "helpAutomation": {
+    "message": "在你已登录时打开设置页面，并自动上传照片。"
+  },
+  "helpManual": {
+    "message": "打开设置页面并下载照片，由你自己上传。"
+  },
+  "slackStep1": {
+    "message": "在 api.slack.com/apps 选择 <b>Create New App → From scratch</b>。"
+  },
+  "slackStep2": {
+    "message": "在 <b>OAuth &amp; Permissions → User Token Scopes</b> 下添加 <code>users.profile:write</code>。"
+  },
+  "slackStep3": {
+    "message": "点击 <b>Install to Workspace</b>，复制以 <code>xoxp-</code> 开头的 <b>User OAuth Token</b>。"
+  },
+  "msNote": {
+    "message": "仅适用于工作或学校账号。"
+  },
+  "msStep1": {
+    "message": "在 Azure 门户中选择 <b>App registrations → New registration</b>。"
+  },
+  "msStep2": {
+    "message": "在 <b>Authentication → Add a platform → Web</b> 中输入下面的重定向地址，并勾选 <b>Access tokens (implicit)</b>。"
+  },
+  "msStep3": {
+    "message": "在 <b>API permissions</b> 下添加 Microsoft Graph <code>User.ReadWrite</code>，然后复制 <b>Application (client) ID</b>。"
+  },
+  "gravatarHint": {
+    "message": "WordPress 和许多网站"
+  },
+  "gravatarStep1": {
+    "message": "在 gravatar.com/developers 创建一个新应用。"
+  },
+  "gravatarStep2": {
+    "message": "添加下面的重定向地址，并复制 <b>Client ID</b>。"
+  },
+  "email": {
+    "message": "电子邮件"
+  },
+  "gravatarEmailPlaceholder": {
+    "message": "照片将关联到此地址"
+  },
+  "mastodonStep1": {
+    "message": "在你的服务器上前往 <b>偏好设置 → 开发 → 新建应用</b>。"
+  },
+  "mastodonStep2": {
+    "message": "只勾选 <code>write:accounts</code> 权限，保存后复制 <b>你的访问令牌</b>。"
+  },
+  "server": {
+    "message": "服务器"
+  },
+  "accessToken": {
+    "message": "访问令牌"
+  },
+  "blueskyStep1": {
+    "message": "在 bsky.app 的 <b>设置 → 隐私与安全 → 应用密码</b> 中创建一个新密码。不要使用你的主密码。"
+  },
+  "handle": {
+    "message": "用户名"
+  },
+  "appPassword": {
+    "message": "应用密码"
+  },
+  "setupPageTitle": {
+    "message": "Omnipic · 设置"
+  },
+  "setupHeading": {
+    "message": "设置 Omnipic"
+  },
+  "tagline": {
+    "message": "只需选择一次照片，即可在你使用的所有地方保持更新。"
+  },
+  "welcome": {
+    "message": "<b>欢迎！</b>请先选择你使用的平台，之后可随时更改。"
+  },
+  "pickPopular": {
+    "message": "选择热门平台"
+  },
+  "chooseYourPlatforms": {
+    "message": "选择你的平台"
+  },
+  "connectAccounts": {
+    "message": "连接账号"
+  },
+  "connectLead": {
+    "message": "自动平台需要一次性连接。信息仅保存在此浏览器中，输入时自动保存。"
+  },
+  "allSet": {
+    "message": "一切就绪"
+  },
+  "allSetLead": {
+    "message": "点击工具栏中的 Omnipic 图标（如果看不到，请通过拼图图标固定它），选择照片并点击 <b>全部更新</b>。"
+  },
+  "openOmnipic": {
+    "message": "打开 Omnipic"
+  },
+  "privacyFooter": {
+    "message": "Omnipic 没有服务器，不会向开发者发送任何数据。你的照片和连接信息仅保存在此浏览器的本地存储中。在自动化平台上，只有在你点击“全部更新”后，扩展程序才会操作页面。"
+  },
+  "language": {
+    "message": "语言"
+  },
+  "languageAuto": {
+    "message": "自动"
+  },
+  "missing": {
+    "message": "缺少"
+  },
+  "ready": {
+    "message": "就绪"
+  },
+  "saved": {
+    "message": "已保存"
+  },
+  "redirectUrl": {
+    "message": "重定向地址"
+  },
+  "copyRedirect": {
+    "message": "复制重定向地址"
+  },
+  "copy": {
+    "message": "复制"
+  },
+  "copied": {
+    "message": "已复制"
+  },
+  "optional": {
+    "message": "可选"
+  },
+  "openSettingsPage": {
+    "message": "打开设置页面"
+  },
+  "noSetupNeeded": {
+    "message": "你选择的平台都不需要设置，可以跳过此步骤。"
+  },
+  "popularSelected": {
+    "message": "已选择热门平台"
+  },
+  "clickToolbarIcon": {
+    "message": "点击工具栏中的 Omnipic 图标"
+  },
+  "unknownPlatform": {
+    "message": "未知平台：{id}"
+  },
+  "choosePhotoFirst": {
+    "message": "请先选择一张照片。"
+  },
+  "updated": {
+    "message": "已更新。"
+  },
+  "uploadingAuto": {
+    "message": "正在标签页中自动上传。"
+  },
+  "waitingInLine": {
+    "message": "等待中。"
+  },
+  "tabClosed": {
+    "message": "标签页已关闭。"
+  },
+  "noSettingsPage": {
+    "message": "此平台未定义设置页面。"
+  },
+  "settingsOpenedDownloaded": {
+    "message": "已打开设置页面并下载照片。"
+  },
+  "pageTimeout": {
+    "message": "页面未能及时加载。"
+  },
+  "notSignedIn": {
+    "message": "你似乎没有登录 {name}。请登录后重试。"
+  },
+  "panelNotFound": {
+    "message": "在标签页中找不到面板。"
+  },
+  "photoUpdated": {
+    "message": "{name} 头像已更新。"
+  },
+  "panelTitle": {
+    "message": "更新你的 {name} 头像"
+  },
+  "panelSub": {
+    "message": "你的照片将上传到此账号。"
+  },
+  "upload": {
+    "message": "上传"
+  },
+  "uploading": {
+    "message": "正在上传…"
+  },
+  "panelDone": {
+    "message": "你的头像已更新。"
+  },
+  "panelDoneSub": {
+    "message": "页面可能需要几秒钟才会显示更改。"
+  },
+  "panelFailed": {
+    "message": "{error} 页面设计可能已更改。你可以手动选择照片并保存。"
+  },
+  "panelAutoFailed": {
+    "message": "自动上传未完成：{error}"
+  },
+  "panelStarting": {
+    "message": "即将自动开始…"
+  },
+  "panelWaiting": {
+    "message": "等待中，即将开始…"
+  },
+  "panelRobot": {
+    "message": "网站要求进行人机验证。请你自己勾选，之后我会自动继续。"
+  },
+  "panelRobotFailed": {
+    "message": "人机验证未完成。"
+  },
+  "panelCheckDone": {
+    "message": "验证完成，正在保存…"
+  },
+  "panelNoPhoto": {
+    "message": "扩展程序中没有保存的照片。"
+  },
+  "panelOpeningDialog": {
+    "message": "正在打开照片窗口…"
+  },
+  "panelDialogNotOpened": {
+    "message": "照片窗口没有打开。"
+  },
+  "panelStepNotFound": {
+    "message": "第 {n} 步：找不到要点击的元素。"
+  },
+  "panelChoosing": {
+    "message": "正在选择照片…"
+  },
+  "panelFileNotFound": {
+    "message": "找不到文件输入框。"
+  },
+  "panelSaving": {
+    "message": "正在保存…"
+  },
+  "panelSaveNotFound": {
+    "message": "找不到保存按钮。"
+  },
+  "panelDialogNotClosed": {
+    "message": "窗口没有关闭，无法确认是否已保存。"
+  },
+  "panelNoRecipe": {
+    "message": "没有对应的步骤：{id}"
+  }
+}

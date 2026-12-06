@@ -1,0 +1,440 @@
+{
+  "extName": {
+    "message": "Omnipic"
+  },
+  "extDescription": {
+    "message": "Slack、Microsoft 365、Gravatar、Bluesky、LinkedIn、Instagram、X、GitHub などのプロフィール写真をまとめて更新。"
+  },
+  "notImage": {
+    "message": "このファイルは画像ではありません。"
+  },
+  "cantOpenImage": {
+    "message": "この画像を開けませんでした。HEIC の場合は先に JPG に変換してください。"
+  },
+  "photoSaved": {
+    "message": "写真を保存しました。"
+  },
+  "cropArea": {
+    "message": "切り抜き範囲。ドラッグまたは矢印キーで移動、プラスとマイナスで拡大・縮小します。"
+  },
+  "zoom": {
+    "message": "ズーム"
+  },
+  "lowRes": {
+    "message": "解像度が低めです（{px}px）。大きい写真のほうが鮮明に見えます。"
+  },
+  "output": {
+    "message": "出力：{size}×{size} px"
+  },
+  "adjustPhoto": {
+    "message": "写真を調整"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "choosePhoto": {
+    "message": "プロフィール写真を選ぶ"
+  },
+  "dragDrop": {
+    "message": "またはドラッグ＆ドロップ · JPG、PNG、WebP"
+  },
+  "changePhoto": {
+    "message": "写真を変更"
+  },
+  "yourPhoto": {
+    "message": "あなたのプロフィール写真"
+  },
+  "platformsUpToDate": {
+    "message": "{fresh}/{total} 件のサービスが最新"
+  },
+  "chosenAt": {
+    "message": "{time}に選択"
+  },
+  "platformsUpToDateLabel": {
+    "message": "最新のサービス"
+  },
+  "change": {
+    "message": "変更"
+  },
+  "setUp": {
+    "message": "設定"
+  },
+  "goToTab": {
+    "message": "タブへ移動"
+  },
+  "manualTitle": {
+    "message": "設定ページを開いて写真をダウンロード"
+  },
+  "manualLabel": {
+    "message": "{name}：設定ページを開く"
+  },
+  "updateNow": {
+    "message": "今すぐ更新"
+  },
+  "updateNowLabel": {
+    "message": "{name}：今すぐ更新"
+  },
+  "photoOnProfile": {
+    "message": "{name} のプロフィール写真 · {time}"
+  },
+  "signedOut": {
+    "message": "ログアウト中です。サイトでログインしてください"
+  },
+  "whichPlatforms": {
+    "message": "どのサービスを使っていますか？"
+  },
+  "pickedShowHere": {
+    "message": "選んだサービスがここに表示されます。"
+  },
+  "choosePlatforms": {
+    "message": "サービスを選ぶ"
+  },
+  "findAccountsTitle": {
+    "message": "ログイン中のサイトを見つけて一覧に追加し、各サイトの現在の写真をバックグラウンドで読み取ります"
+  },
+  "findingAccounts": {
+    "message": "ログイン中のアカウントを探しています。サイトがバックグラウンドで開いて閉じます。"
+  },
+  "looking": {
+    "message": "確認中…"
+  },
+  "findAccounts": {
+    "message": "アカウントを探す"
+  },
+  "addRemovePlatforms": {
+    "message": "サービスを追加・削除"
+  },
+  "updating": {
+    "message": "更新中"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "updatingName": {
+    "message": "{name} を更新中"
+  },
+  "waitingCount": {
+    "message": "{count} 件待機中"
+  },
+  "tabsWillOpen": {
+    "message": "すべてのタブが同時に開き、1 つずつ更新されます。終わったタブは閉じます。"
+  },
+  "updateEverywhere": {
+    "message": "すべて更新"
+  },
+  "updateEverywhereCount": {
+    "message": "すべて更新 · {count}"
+  },
+  "allUpToDate": {
+    "message": "すべて最新です"
+  },
+  "autosNote": {
+    "message": "{count} 個のタブが同時に開き、1 つずつ更新されます。"
+  },
+  "addedSignedIn": {
+    "message": "ログイン中のため追加しました：{names}"
+  },
+  "settingsAndPlatforms": {
+    "message": "設定とサービス"
+  },
+  "profilePhoto": {
+    "message": "プロフィール写真"
+  },
+  "platforms": {
+    "message": "サービス"
+  },
+  "justNow": {
+    "message": "たった今"
+  },
+  "setupNeeded": {
+    "message": "設定が必要"
+  },
+  "updatingEllipsis": {
+    "message": "更新中…"
+  },
+  "uploadingInTab": {
+    "message": "タブでアップロード中"
+  },
+  "updateFailed": {
+    "message": "更新できませんでした"
+  },
+  "cancelled": {
+    "message": "キャンセルしました"
+  },
+  "oldPhoto": {
+    "message": "古い写真"
+  },
+  "settingsOpenedAt": {
+    "message": "設定ページを開きました · {time}"
+  },
+  "upToDateAt": {
+    "message": "最新 · {time}"
+  },
+  "notUpdatedYet": {
+    "message": "未更新"
+  },
+  "kindApi": {
+    "message": "自動"
+  },
+  "kindAutomation": {
+    "message": "タブで自動"
+  },
+  "kindManual": {
+    "message": "手動"
+  },
+  "helpApi": {
+    "message": "公式 API でバックグラウンド更新します。初回のみ設定が必要です。"
+  },
+  "helpAutomation": {
+    "message": "ログイン中なら設定ページが開き、写真が自動でアップロードされます。"
+  },
+  "helpManual": {
+    "message": "設定ページを開いて写真をダウンロードします。アップロードはご自身で行います。"
+  },
+  "slackStep1": {
+    "message": "api.slack.com/apps で <b>Create New App → From scratch</b> を選びます。"
+  },
+  "slackStep2": {
+    "message": "<b>OAuth &amp; Permissions → User Token Scopes</b> に <code>users.profile:write</code> を追加します。"
+  },
+  "slackStep3": {
+    "message": "<b>Install to Workspace</b> をクリックし、<code>xoxp-</code> で始まる <b>User OAuth Token</b> をコピーします。"
+  },
+  "msNote": {
+    "message": "職場または学校のアカウントでのみ使えます。"
+  },
+  "msStep1": {
+    "message": "Azure ポータルで <b>App registrations → New registration</b> を選びます。"
+  },
+  "msStep2": {
+    "message": "<b>Authentication → Add a platform → Web</b> で下のリダイレクト URL を入力し、<b>Access tokens (implicit)</b> にチェックを入れます。"
+  },
+  "msStep3": {
+    "message": "<b>API permissions</b> に Microsoft Graph <code>User.ReadWrite</code> を追加し、<b>Application (client) ID</b> をコピーします。"
+  },
+  "gravatarHint": {
+    "message": "WordPress と多くのサイト"
+  },
+  "gravatarStep1": {
+    "message": "gravatar.com/developers で新しいアプリを作成します。"
+  },
+  "gravatarStep2": {
+    "message": "下のリダイレクト URL を追加し、<b>Client ID</b> をコピーします。"
+  },
+  "email": {
+    "message": "メールアドレス"
+  },
+  "gravatarEmailPlaceholder": {
+    "message": "写真はこのアドレスに割り当てられます"
+  },
+  "mastodonStep1": {
+    "message": "サーバーで <b>ユーザー設定 → 開発 → 新規アプリ</b> を開きます。"
+  },
+  "mastodonStep2": {
+    "message": "<code>write:accounts</code> だけにチェックを入れて保存し、<b>アクセストークン</b> をコピーします。"
+  },
+  "server": {
+    "message": "サーバー"
+  },
+  "accessToken": {
+    "message": "アクセストークン"
+  },
+  "blueskyStep1": {
+    "message": "bsky.app の <b>設定 → プライバシーとセキュリティ → アプリパスワード</b> で新しいパスワードを作成します。メインのパスワードは使わないでください。"
+  },
+  "handle": {
+    "message": "ハンドル"
+  },
+  "appPassword": {
+    "message": "アプリパスワード"
+  },
+  "setupPageTitle": {
+    "message": "Omnipic · 設定"
+  },
+  "setupHeading": {
+    "message": "Omnipic の設定"
+  },
+  "tagline": {
+    "message": "写真を一度選ぶだけで、使っているすべての場所で最新に保てます。"
+  },
+  "welcome": {
+    "message": "<b>ようこそ！</b>まずは使っているサービスを選んでください。いつでも変更できます。"
+  },
+  "pickPopular": {
+    "message": "人気のサービスを選ぶ"
+  },
+  "chooseYourPlatforms": {
+    "message": "サービスを選ぶ"
+  },
+  "connectAccounts": {
+    "message": "アカウントを接続"
+  },
+  "connectLead": {
+    "message": "自動のサービスには初回のみ接続が必要です。情報はこのブラウザにだけ保存され、入力と同時に保存されます。"
+  },
+  "allSet": {
+    "message": "準備完了"
+  },
+  "allSetLead": {
+    "message": "ツールバーの Omnipic アイコンをクリックし（見当たらない場合はパズルアイコンから固定）、写真を選んで <b>すべて更新</b> を押してください。"
+  },
+  "openOmnipic": {
+    "message": "Omnipic を開く"
+  },
+  "privacyFooter": {
+    "message": "Omnipic にはサーバーがなく、開発者には何も送信しません。写真と接続情報はこのブラウザのローカルストレージにだけ保存されます。自動化されたサービスでは、「すべて更新」を押すまで拡張機能はページに触れません。"
+  },
+  "language": {
+    "message": "言語"
+  },
+  "languageAuto": {
+    "message": "自動"
+  },
+  "missing": {
+    "message": "未入力"
+  },
+  "ready": {
+    "message": "準備完了"
+  },
+  "saved": {
+    "message": "保存しました"
+  },
+  "redirectUrl": {
+    "message": "リダイレクト URL"
+  },
+  "copyRedirect": {
+    "message": "リダイレクト URL をコピー"
+  },
+  "copy": {
+    "message": "コピー"
+  },
+  "copied": {
+    "message": "コピーしました"
+  },
+  "optional": {
+    "message": "任意"
+  },
+  "openSettingsPage": {
+    "message": "設定ページを開く"
+  },
+  "noSetupNeeded": {
+    "message": "選んだサービスはどれも設定不要です。この手順は飛ばして構いません。"
+  },
+  "popularSelected": {
+    "message": "人気のサービスを選びました"
+  },
+  "clickToolbarIcon": {
+    "message": "ツールバーの Omnipic アイコンをクリックしてください"
+  },
+  "unknownPlatform": {
+    "message": "不明なサービス：{id}"
+  },
+  "choosePhotoFirst": {
+    "message": "先に写真を選んでください。"
+  },
+  "updated": {
+    "message": "更新しました。"
+  },
+  "uploadingAuto": {
+    "message": "タブで自動アップロード中です。"
+  },
+  "waitingInLine": {
+    "message": "待機中です。"
+  },
+  "tabClosed": {
+    "message": "タブが閉じられました。"
+  },
+  "noSettingsPage": {
+    "message": "このサービスの設定ページは定義されていません。"
+  },
+  "settingsOpenedDownloaded": {
+    "message": "設定ページを開き、写真をダウンロードしました。"
+  },
+  "pageTimeout": {
+    "message": "ページが時間内に読み込まれませんでした。"
+  },
+  "notSignedIn": {
+    "message": "{name} にログインしていないようです。ログインしてからもう一度お試しください。"
+  },
+  "panelNotFound": {
+    "message": "タブ内のパネルが見つかりませんでした。"
+  },
+  "photoUpdated": {
+    "message": "{name} の写真を更新しました。"
+  },
+  "panelTitle": {
+    "message": "{name} の写真を更新"
+  },
+  "panelSub": {
+    "message": "このアカウントに写真をアップロードします。"
+  },
+  "upload": {
+    "message": "アップロード"
+  },
+  "uploading": {
+    "message": "アップロード中…"
+  },
+  "panelDone": {
+    "message": "写真を更新しました。"
+  },
+  "panelDoneSub": {
+    "message": "ページに反映されるまで数秒かかる場合があります。"
+  },
+  "panelFailed": {
+    "message": "{error} ページのデザインが変わった可能性があります。写真を選んで手動で保存できます。"
+  },
+  "panelAutoFailed": {
+    "message": "自動アップロードが完了しませんでした：{error}"
+  },
+  "panelStarting": {
+    "message": "まもなく自動で開始します…"
+  },
+  "panelWaiting": {
+    "message": "待機中です。まもなく開始します…"
+  },
+  "panelRobot": {
+    "message": "サイトがロボット確認を求めています。チェックボックスをご自身でオンにすると、自動で続行します。"
+  },
+  "panelRobotFailed": {
+    "message": "ロボット確認が完了しませんでした。"
+  },
+  "panelCheckDone": {
+    "message": "確認が完了しました。保存中…"
+  },
+  "panelNoPhoto": {
+    "message": "拡張機能に保存された写真がありません。"
+  },
+  "panelOpeningDialog": {
+    "message": "写真ダイアログを開いています…"
+  },
+  "panelDialogNotOpened": {
+    "message": "写真ダイアログが開きませんでした。"
+  },
+  "panelStepNotFound": {
+    "message": "手順 {n}：クリックする要素が見つかりません。"
+  },
+  "panelChoosing": {
+    "message": "写真を選択中…"
+  },
+  "panelFileNotFound": {
+    "message": "ファイル入力欄が見つかりません。"
+  },
+  "panelSaving": {
+    "message": "保存中…"
+  },
+  "panelSaveNotFound": {
+    "message": "保存ボタンが見つかりません。"
+  },
+  "panelDialogNotClosed": {
+    "message": "ダイアログが閉じなかったため、保存を確認できませんでした。"
+  },
+  "panelNoRecipe": {
+    "message": "手順が見つかりません：{id}"
+  }
+}

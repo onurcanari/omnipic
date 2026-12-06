@@ -1,0 +1,440 @@
+{
+  "extName": {
+    "message": "Omnipic"
+  },
+  "extDescription": {
+    "message": "Atualize sua foto de perfil no Slack, Microsoft 365, Gravatar, Bluesky, LinkedIn, Instagram, X, GitHub e mais, em um só lugar."
+  },
+  "notImage": {
+    "message": "Esse arquivo não é uma imagem."
+  },
+  "cantOpenImage": {
+    "message": "Não foi possível abrir esta imagem. Se for HEIC, converta para JPG primeiro."
+  },
+  "photoSaved": {
+    "message": "Foto salva."
+  },
+  "cropArea": {
+    "message": "Área de corte. Arraste ou use as setas para mover, mais e menos para dar zoom."
+  },
+  "zoom": {
+    "message": "Zoom"
+  },
+  "lowRes": {
+    "message": "Resolução baixa ({px}px). Uma foto maior ficará mais nítida."
+  },
+  "output": {
+    "message": "Saída: {size}×{size} px"
+  },
+  "adjustPhoto": {
+    "message": "Ajuste sua foto"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "save": {
+    "message": "Salvar"
+  },
+  "close": {
+    "message": "Fechar"
+  },
+  "choosePhoto": {
+    "message": "Escolha sua foto de perfil"
+  },
+  "dragDrop": {
+    "message": "Ou arraste e solte · JPG, PNG, WebP"
+  },
+  "changePhoto": {
+    "message": "Trocar foto"
+  },
+  "yourPhoto": {
+    "message": "Sua foto de perfil"
+  },
+  "platformsUpToDate": {
+    "message": "{fresh}/{total} plataformas atualizadas"
+  },
+  "chosenAt": {
+    "message": "Escolhida {time}"
+  },
+  "platformsUpToDateLabel": {
+    "message": "Plataformas atualizadas"
+  },
+  "change": {
+    "message": "Trocar"
+  },
+  "setUp": {
+    "message": "Configurar"
+  },
+  "goToTab": {
+    "message": "Ir para a aba"
+  },
+  "manualTitle": {
+    "message": "Abrir a página de configurações e baixar a foto"
+  },
+  "manualLabel": {
+    "message": "{name}: abrir a página de configurações"
+  },
+  "updateNow": {
+    "message": "Atualizar agora"
+  },
+  "updateNowLabel": {
+    "message": "{name}: atualizar agora"
+  },
+  "photoOnProfile": {
+    "message": "Foto do seu perfil no {name} · {time}"
+  },
+  "signedOut": {
+    "message": "Desconectado, faça login no site"
+  },
+  "whichPlatforms": {
+    "message": "Quais plataformas você usa?"
+  },
+  "pickedShowHere": {
+    "message": "As plataformas que você escolher aparecem aqui."
+  },
+  "choosePlatforms": {
+    "message": "Escolher plataformas"
+  },
+  "findAccountsTitle": {
+    "message": "Encontra os sites em que você está conectado, adiciona-os à lista e lê em segundo plano sua foto atual em cada um"
+  },
+  "findingAccounts": {
+    "message": "Procurando suas contas conectadas. Os sites vão abrir e fechar em segundo plano."
+  },
+  "looking": {
+    "message": "Procurando…"
+  },
+  "findAccounts": {
+    "message": "Encontrar minhas contas"
+  },
+  "addRemovePlatforms": {
+    "message": "Adicionar ou remover plataformas"
+  },
+  "updating": {
+    "message": "Atualizando"
+  },
+  "stop": {
+    "message": "Parar"
+  },
+  "updatingName": {
+    "message": "Atualizando {name}"
+  },
+  "waitingCount": {
+    "message": "{count} na fila"
+  },
+  "tabsWillOpen": {
+    "message": "Todas as abas abrem de uma vez e são atualizadas uma a uma. Cada uma fecha ao terminar."
+  },
+  "updateEverywhere": {
+    "message": "Atualizar em todos"
+  },
+  "updateEverywhereCount": {
+    "message": "Atualizar em todos · {count}"
+  },
+  "allUpToDate": {
+    "message": "Tudo atualizado"
+  },
+  "autosNote": {
+    "message": "{count} abas vão abrir juntas e ser atualizadas uma a uma."
+  },
+  "addedSignedIn": {
+    "message": "Adicionadas porque você está conectado: {names}"
+  },
+  "settingsAndPlatforms": {
+    "message": "Configurações e plataformas"
+  },
+  "profilePhoto": {
+    "message": "Foto de perfil"
+  },
+  "platforms": {
+    "message": "Plataformas"
+  },
+  "justNow": {
+    "message": "agora mesmo"
+  },
+  "setupNeeded": {
+    "message": "Configuração necessária"
+  },
+  "updatingEllipsis": {
+    "message": "Atualizando…"
+  },
+  "uploadingInTab": {
+    "message": "Enviando na aba"
+  },
+  "updateFailed": {
+    "message": "Falha na atualização"
+  },
+  "cancelled": {
+    "message": "Cancelado"
+  },
+  "oldPhoto": {
+    "message": "Foto antiga"
+  },
+  "settingsOpenedAt": {
+    "message": "Página de configurações aberta · {time}"
+  },
+  "upToDateAt": {
+    "message": "Atualizado · {time}"
+  },
+  "notUpdatedYet": {
+    "message": "Ainda não atualizado"
+  },
+  "kindApi": {
+    "message": "Automático"
+  },
+  "kindAutomation": {
+    "message": "Automático em uma aba"
+  },
+  "kindManual": {
+    "message": "Manual"
+  },
+  "helpApi": {
+    "message": "Atualizado em segundo plano pela API oficial. Requer uma configuração única."
+  },
+  "helpAutomation": {
+    "message": "Com você conectado, a página de configurações abre e a foto é enviada automaticamente."
+  },
+  "helpManual": {
+    "message": "Abre a página de configurações e baixa a foto. Você mesmo faz o envio."
+  },
+  "slackStep1": {
+    "message": "Em api.slack.com/apps escolha <b>Create New App → From scratch</b>."
+  },
+  "slackStep2": {
+    "message": "Em <b>OAuth &amp; Permissions → User Token Scopes</b> adicione <code>users.profile:write</code>."
+  },
+  "slackStep3": {
+    "message": "Clique em <b>Install to Workspace</b> e copie o <b>User OAuth Token</b> que começa com <code>xoxp-</code>."
+  },
+  "msNote": {
+    "message": "Funciona apenas com contas corporativas ou de estudante."
+  },
+  "msStep1": {
+    "message": "No portal do Azure escolha <b>App registrations → New registration</b>."
+  },
+  "msStep2": {
+    "message": "Em <b>Authentication → Add a platform → Web</b>, informe a URL de redirecionamento abaixo e marque <b>Access tokens (implicit)</b>."
+  },
+  "msStep3": {
+    "message": "Em <b>API permissions</b> adicione Microsoft Graph <code>User.ReadWrite</code> e copie o <b>Application (client) ID</b>."
+  },
+  "gravatarHint": {
+    "message": "WordPress e muitos sites"
+  },
+  "gravatarStep1": {
+    "message": "Crie um novo aplicativo em gravatar.com/developers."
+  },
+  "gravatarStep2": {
+    "message": "Adicione a URL de redirecionamento abaixo e copie o <b>Client ID</b>."
+  },
+  "email": {
+    "message": "E-mail"
+  },
+  "gravatarEmailPlaceholder": {
+    "message": "A foto é atribuída a este endereço"
+  },
+  "mastodonStep1": {
+    "message": "No seu servidor vá em <b>Preferências → Desenvolvimento → Novo aplicativo</b>."
+  },
+  "mastodonStep2": {
+    "message": "Marque apenas o escopo <code>write:accounts</code>, salve e copie <b>seu token de acesso</b>."
+  },
+  "server": {
+    "message": "Servidor"
+  },
+  "accessToken": {
+    "message": "Token de acesso"
+  },
+  "blueskyStep1": {
+    "message": "No bsky.app crie uma nova senha em <b>Configurações → Privacidade e segurança → Senhas de aplicativo</b>. Não use sua senha principal."
+  },
+  "handle": {
+    "message": "Usuário"
+  },
+  "appPassword": {
+    "message": "Senha de aplicativo"
+  },
+  "setupPageTitle": {
+    "message": "Omnipic · Configuração"
+  },
+  "setupHeading": {
+    "message": "Configure o Omnipic"
+  },
+  "tagline": {
+    "message": "Escolha sua foto uma vez e mantenha-a atualizada em todos os lugares que você usa."
+  },
+  "welcome": {
+    "message": "<b>Boas-vindas!</b> Escolha as plataformas que você usa para começar. Você pode mudar quando quiser."
+  },
+  "pickPopular": {
+    "message": "Escolher as populares"
+  },
+  "chooseYourPlatforms": {
+    "message": "Escolha suas plataformas"
+  },
+  "connectAccounts": {
+    "message": "Conecte suas contas"
+  },
+  "connectLead": {
+    "message": "Plataformas automáticas precisam de uma conexão única. Os dados ficam só neste navegador e são salvos enquanto você digita."
+  },
+  "allSet": {
+    "message": "Tudo pronto"
+  },
+  "allSetLead": {
+    "message": "Clique no ícone do Omnipic na barra de ferramentas (fixe-o pelo ícone de quebra-cabeça se não o vir), escolha sua foto e clique em <b>Atualizar em todos</b>."
+  },
+  "openOmnipic": {
+    "message": "Abrir o Omnipic"
+  },
+  "privacyFooter": {
+    "message": "O Omnipic não tem servidor e não envia nada ao desenvolvedor. Sua foto e seus dados de conexão ficam no armazenamento local deste navegador. Nas plataformas automatizadas, a extensão não toca em nenhuma página até você clicar em “Atualizar em todos”."
+  },
+  "language": {
+    "message": "Idioma"
+  },
+  "languageAuto": {
+    "message": "Automático"
+  },
+  "missing": {
+    "message": "Faltando"
+  },
+  "ready": {
+    "message": "Pronto"
+  },
+  "saved": {
+    "message": "Salvo"
+  },
+  "redirectUrl": {
+    "message": "URL de redirecionamento"
+  },
+  "copyRedirect": {
+    "message": "Copiar a URL de redirecionamento"
+  },
+  "copy": {
+    "message": "Copiar"
+  },
+  "copied": {
+    "message": "Copiado"
+  },
+  "optional": {
+    "message": "opcional"
+  },
+  "openSettingsPage": {
+    "message": "Abrir a página de configurações"
+  },
+  "noSetupNeeded": {
+    "message": "Nenhuma das plataformas escolhidas precisa de configuração. Você pode pular esta etapa."
+  },
+  "popularSelected": {
+    "message": "Plataformas populares selecionadas"
+  },
+  "clickToolbarIcon": {
+    "message": "Clique no ícone do Omnipic na barra de ferramentas"
+  },
+  "unknownPlatform": {
+    "message": "Plataforma desconhecida: {id}"
+  },
+  "choosePhotoFirst": {
+    "message": "Escolha uma foto primeiro."
+  },
+  "updated": {
+    "message": "Atualizado."
+  },
+  "uploadingAuto": {
+    "message": "Enviando automaticamente em uma aba."
+  },
+  "waitingInLine": {
+    "message": "Na fila."
+  },
+  "tabClosed": {
+    "message": "Aba fechada."
+  },
+  "noSettingsPage": {
+    "message": "Nenhuma página de configurações definida para esta plataforma."
+  },
+  "settingsOpenedDownloaded": {
+    "message": "Página de configurações aberta, foto baixada."
+  },
+  "pageTimeout": {
+    "message": "A página não carregou a tempo."
+  },
+  "notSignedIn": {
+    "message": "Parece que você não está conectado ao {name}. Faça login e tente de novo."
+  },
+  "panelNotFound": {
+    "message": "O painel não foi encontrado na aba."
+  },
+  "photoUpdated": {
+    "message": "Foto do {name} atualizada."
+  },
+  "panelTitle": {
+    "message": "Atualize sua foto do {name}"
+  },
+  "panelSub": {
+    "message": "Sua foto será enviada para esta conta."
+  },
+  "upload": {
+    "message": "Enviar"
+  },
+  "uploading": {
+    "message": "Enviando…"
+  },
+  "panelDone": {
+    "message": "Sua foto foi atualizada."
+  },
+  "panelDoneSub": {
+    "message": "Pode levar alguns segundos para aparecer na página."
+  },
+  "panelFailed": {
+    "message": "{error} O design da página pode ter mudado. Você pode escolher a foto e salvar manualmente."
+  },
+  "panelAutoFailed": {
+    "message": "O envio automático não terminou: {error}"
+  },
+  "panelStarting": {
+    "message": "Começando automaticamente em instantes…"
+  },
+  "panelWaiting": {
+    "message": "Na fila, começa em breve…"
+  },
+  "panelRobot": {
+    "message": "O site pede uma verificação de robô. Marque a caixa você mesmo e eu continuo automaticamente."
+  },
+  "panelRobotFailed": {
+    "message": "A verificação de robô não foi concluída."
+  },
+  "panelCheckDone": {
+    "message": "Verificação concluída, salvando…"
+  },
+  "panelNoPhoto": {
+    "message": "Nenhuma foto salva na extensão."
+  },
+  "panelOpeningDialog": {
+    "message": "Abrindo a janela da foto…"
+  },
+  "panelDialogNotOpened": {
+    "message": "A janela da foto não abriu."
+  },
+  "panelStepNotFound": {
+    "message": "Etapa {n}: elemento para clicar não encontrado."
+  },
+  "panelChoosing": {
+    "message": "Escolhendo a foto…"
+  },
+  "panelFileNotFound": {
+    "message": "Campo de arquivo não encontrado."
+  },
+  "panelSaving": {
+    "message": "Salvando…"
+  },
+  "panelSaveNotFound": {
+    "message": "Botão Salvar não encontrado."
+  },
+  "panelDialogNotClosed": {
+    "message": "A janela não fechou, então não foi possível confirmar o salvamento."
+  },
+  "panelNoRecipe": {
+    "message": "Nenhuma receita para: {id}"
+  }
+}

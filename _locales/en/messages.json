@@ -1,0 +1,440 @@
+{
+  "extName": {
+    "message": "Omnipic"
+  },
+  "extDescription": {
+    "message": "Update your profile photo on Slack, Microsoft 365, Gravatar, Bluesky, LinkedIn, Instagram, X, GitHub and more, from one place."
+  },
+  "notImage": {
+    "message": "That file is not an image."
+  },
+  "cantOpenImage": {
+    "message": "Couldn’t open this image. If it’s HEIC, convert it to JPG first."
+  },
+  "photoSaved": {
+    "message": "Photo saved."
+  },
+  "cropArea": {
+    "message": "Crop area. Drag or use the arrow keys to move, plus and minus to zoom."
+  },
+  "zoom": {
+    "message": "Zoom"
+  },
+  "lowRes": {
+    "message": "Low resolution ({px}px). A larger photo will look sharper."
+  },
+  "output": {
+    "message": "Output: {size}×{size} px"
+  },
+  "adjustPhoto": {
+    "message": "Adjust your photo"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "choosePhoto": {
+    "message": "Choose your profile photo"
+  },
+  "dragDrop": {
+    "message": "Or drag and drop · JPG, PNG, WebP"
+  },
+  "changePhoto": {
+    "message": "Change photo"
+  },
+  "yourPhoto": {
+    "message": "Your profile photo"
+  },
+  "platformsUpToDate": {
+    "message": "{fresh}/{total} platforms up to date"
+  },
+  "chosenAt": {
+    "message": "Chosen {time}"
+  },
+  "platformsUpToDateLabel": {
+    "message": "Platforms up to date"
+  },
+  "change": {
+    "message": "Change"
+  },
+  "setUp": {
+    "message": "Set up"
+  },
+  "goToTab": {
+    "message": "Go to tab"
+  },
+  "manualTitle": {
+    "message": "Open the settings page and download the photo"
+  },
+  "manualLabel": {
+    "message": "{name}: open settings page"
+  },
+  "updateNow": {
+    "message": "Update now"
+  },
+  "updateNowLabel": {
+    "message": "{name}: update now"
+  },
+  "photoOnProfile": {
+    "message": "Photo on your {name} profile · {time}"
+  },
+  "signedOut": {
+    "message": "Signed out, sign in on the site"
+  },
+  "whichPlatforms": {
+    "message": "Which platforms do you use?"
+  },
+  "pickedShowHere": {
+    "message": "The platforms you pick show up here."
+  },
+  "choosePlatforms": {
+    "message": "Choose platforms"
+  },
+  "findAccountsTitle": {
+    "message": "Finds the sites you’re signed in to, adds them to the list and reads your current photo on each in the background"
+  },
+  "findingAccounts": {
+    "message": "Finding your signed-in accounts. Sites will open and close in the background."
+  },
+  "looking": {
+    "message": "Looking…"
+  },
+  "findAccounts": {
+    "message": "Find my accounts"
+  },
+  "addRemovePlatforms": {
+    "message": "Add or remove platforms"
+  },
+  "updating": {
+    "message": "Updating"
+  },
+  "stop": {
+    "message": "Stop"
+  },
+  "updatingName": {
+    "message": "Updating {name}"
+  },
+  "waitingCount": {
+    "message": "{count} waiting"
+  },
+  "tabsWillOpen": {
+    "message": "All tabs open at once and update one by one. Each closes when done."
+  },
+  "updateEverywhere": {
+    "message": "Update everywhere"
+  },
+  "updateEverywhereCount": {
+    "message": "Update everywhere · {count}"
+  },
+  "allUpToDate": {
+    "message": "All up to date"
+  },
+  "autosNote": {
+    "message": "{count} platform tabs will open together and update one by one."
+  },
+  "addedSignedIn": {
+    "message": "Added because you’re signed in: {names}"
+  },
+  "settingsAndPlatforms": {
+    "message": "Settings and platforms"
+  },
+  "profilePhoto": {
+    "message": "Profile photo"
+  },
+  "platforms": {
+    "message": "Platforms"
+  },
+  "justNow": {
+    "message": "just now"
+  },
+  "setupNeeded": {
+    "message": "Setup needed"
+  },
+  "updatingEllipsis": {
+    "message": "Updating…"
+  },
+  "uploadingInTab": {
+    "message": "Uploading in tab"
+  },
+  "updateFailed": {
+    "message": "Update failed"
+  },
+  "cancelled": {
+    "message": "Cancelled"
+  },
+  "oldPhoto": {
+    "message": "Old photo"
+  },
+  "settingsOpenedAt": {
+    "message": "Settings page opened · {time}"
+  },
+  "upToDateAt": {
+    "message": "Up to date · {time}"
+  },
+  "notUpdatedYet": {
+    "message": "Not updated yet"
+  },
+  "kindApi": {
+    "message": "Automatic"
+  },
+  "kindAutomation": {
+    "message": "Automatic in a tab"
+  },
+  "kindManual": {
+    "message": "Manual"
+  },
+  "helpApi": {
+    "message": "Updated in the background through the official API. Needs a one-time setup."
+  },
+  "helpAutomation": {
+    "message": "While you’re signed in, the settings page opens and the photo is uploaded automatically."
+  },
+  "helpManual": {
+    "message": "Opens the settings page and downloads the photo. You upload it yourself."
+  },
+  "slackStep1": {
+    "message": "At api.slack.com/apps choose <b>Create New App → From scratch</b>."
+  },
+  "slackStep2": {
+    "message": "Under <b>OAuth &amp; Permissions → User Token Scopes</b> add <code>users.profile:write</code>."
+  },
+  "slackStep3": {
+    "message": "Click <b>Install to Workspace</b> and copy the <b>User OAuth Token</b> that starts with <code>xoxp-</code>."
+  },
+  "msNote": {
+    "message": "Works with work or school accounts only."
+  },
+  "msStep1": {
+    "message": "In the Azure portal choose <b>App registrations → New registration</b>."
+  },
+  "msStep2": {
+    "message": "Under <b>Authentication → Add a platform → Web</b>, enter the redirect URL below and tick <b>Access tokens (implicit)</b>."
+  },
+  "msStep3": {
+    "message": "Under <b>API permissions</b> add Microsoft Graph <code>User.ReadWrite</code>, then copy the <b>Application (client) ID</b>."
+  },
+  "gravatarHint": {
+    "message": "WordPress and many sites"
+  },
+  "gravatarStep1": {
+    "message": "Create a new application at gravatar.com/developers."
+  },
+  "gravatarStep2": {
+    "message": "Add the redirect URL below and copy the <b>Client ID</b>."
+  },
+  "email": {
+    "message": "Email"
+  },
+  "gravatarEmailPlaceholder": {
+    "message": "The photo is assigned to this address"
+  },
+  "mastodonStep1": {
+    "message": "On your server go to <b>Preferences → Development → New application</b>."
+  },
+  "mastodonStep2": {
+    "message": "Tick only the <code>write:accounts</code> scope, save, and copy <b>Your access token</b>."
+  },
+  "server": {
+    "message": "Server"
+  },
+  "accessToken": {
+    "message": "Access token"
+  },
+  "blueskyStep1": {
+    "message": "On bsky.app create a new password under <b>Settings → Privacy and security → App passwords</b>. Don’t use your main password."
+  },
+  "handle": {
+    "message": "Handle"
+  },
+  "appPassword": {
+    "message": "App password"
+  },
+  "setupPageTitle": {
+    "message": "Omnipic · Setup"
+  },
+  "setupHeading": {
+    "message": "Set up Omnipic"
+  },
+  "tagline": {
+    "message": "Pick your photo once and keep it updated everywhere you use it."
+  },
+  "welcome": {
+    "message": "<b>Welcome!</b> Choose the platforms you use to get started. You can change them any time."
+  },
+  "pickPopular": {
+    "message": "Pick popular ones"
+  },
+  "chooseYourPlatforms": {
+    "message": "Choose your platforms"
+  },
+  "connectAccounts": {
+    "message": "Connect accounts"
+  },
+  "connectLead": {
+    "message": "Automatic platforms need a one-time connection. Details stay in this browser only and save as you type."
+  },
+  "allSet": {
+    "message": "You’re all set"
+  },
+  "allSetLead": {
+    "message": "Click the Omnipic icon in the toolbar (pin it from the puzzle icon if you don’t see it), choose your photo and press <b>Update everywhere</b>."
+  },
+  "openOmnipic": {
+    "message": "Open Omnipic"
+  },
+  "privacyFooter": {
+    "message": "Omnipic has no server and sends nothing to its developer. Your photo and connection details stay in this browser’s local storage. On automated platforms the extension touches no page until you press “Update everywhere”."
+  },
+  "language": {
+    "message": "Language"
+  },
+  "languageAuto": {
+    "message": "Automatic"
+  },
+  "missing": {
+    "message": "Missing"
+  },
+  "ready": {
+    "message": "Ready"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "redirectUrl": {
+    "message": "Redirect URL"
+  },
+  "copyRedirect": {
+    "message": "Copy redirect URL"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "optional": {
+    "message": "optional"
+  },
+  "openSettingsPage": {
+    "message": "Open settings page"
+  },
+  "noSetupNeeded": {
+    "message": "None of the platforms you picked need setup. You can skip this step."
+  },
+  "popularSelected": {
+    "message": "Popular platforms selected"
+  },
+  "clickToolbarIcon": {
+    "message": "Click the Omnipic icon in the toolbar"
+  },
+  "unknownPlatform": {
+    "message": "Unknown platform: {id}"
+  },
+  "choosePhotoFirst": {
+    "message": "Choose a photo first."
+  },
+  "updated": {
+    "message": "Updated."
+  },
+  "uploadingAuto": {
+    "message": "Uploading automatically in a tab."
+  },
+  "waitingInLine": {
+    "message": "Waiting in line."
+  },
+  "tabClosed": {
+    "message": "Tab closed."
+  },
+  "noSettingsPage": {
+    "message": "No settings page is defined for this platform."
+  },
+  "settingsOpenedDownloaded": {
+    "message": "Settings page opened, photo downloaded."
+  },
+  "pageTimeout": {
+    "message": "The page didn’t load in time."
+  },
+  "notSignedIn": {
+    "message": "You don’t seem to be signed in to {name}. Sign in and try again."
+  },
+  "panelNotFound": {
+    "message": "The panel in the tab wasn’t found."
+  },
+  "photoUpdated": {
+    "message": "{name} photo updated."
+  },
+  "panelTitle": {
+    "message": "Update your {name} photo"
+  },
+  "panelSub": {
+    "message": "Your photo will be uploaded to this account."
+  },
+  "upload": {
+    "message": "Upload"
+  },
+  "uploading": {
+    "message": "Uploading…"
+  },
+  "panelDone": {
+    "message": "Your photo is updated."
+  },
+  "panelDoneSub": {
+    "message": "It may take a few seconds to show on the page."
+  },
+  "panelFailed": {
+    "message": "{error} The page design may have changed. You can choose the photo and save it by hand."
+  },
+  "panelAutoFailed": {
+    "message": "Automatic upload didn’t finish: {error}"
+  },
+  "panelStarting": {
+    "message": "Starting automatically in a moment…"
+  },
+  "panelWaiting": {
+    "message": "Waiting in line, starting soon…"
+  },
+  "panelRobot": {
+    "message": "The site wants a robot check. Tick the box yourself and I’ll carry on automatically."
+  },
+  "panelRobotFailed": {
+    "message": "The robot check wasn’t completed."
+  },
+  "panelCheckDone": {
+    "message": "Check done, saving…"
+  },
+  "panelNoPhoto": {
+    "message": "No photo saved in the extension."
+  },
+  "panelOpeningDialog": {
+    "message": "Opening the photo dialog…"
+  },
+  "panelDialogNotOpened": {
+    "message": "The photo dialog didn’t open."
+  },
+  "panelStepNotFound": {
+    "message": "Step {n}: element to click not found."
+  },
+  "panelChoosing": {
+    "message": "Choosing the photo…"
+  },
+  "panelFileNotFound": {
+    "message": "File input not found."
+  },
+  "panelSaving": {
+    "message": "Saving…"
+  },
+  "panelSaveNotFound": {
+    "message": "Save button not found."
+  },
+  "panelDialogNotClosed": {
+    "message": "The dialog didn’t close, so the save couldn’t be confirmed."
+  },
+  "panelNoRecipe": {
+    "message": "No recipe for: {id}"
+  }
+}

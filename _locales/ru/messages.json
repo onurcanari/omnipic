@@ -1,0 +1,440 @@
+{
+  "extName": {
+    "message": "Omnipic"
+  },
+  "extDescription": {
+    "message": "Обновляйте фото профиля в Slack, Microsoft 365, Gravatar, Bluesky, LinkedIn, Instagram, X, GitHub и других сервисах из одного места."
+  },
+  "notImage": {
+    "message": "Этот файл не является изображением."
+  },
+  "cantOpenImage": {
+    "message": "Не удалось открыть изображение. Если это HEIC, сначала конвертируйте его в JPG."
+  },
+  "photoSaved": {
+    "message": "Фото сохранено."
+  },
+  "cropArea": {
+    "message": "Область обрезки. Перетаскивайте или используйте стрелки, плюс и минус — для масштаба."
+  },
+  "zoom": {
+    "message": "Масштаб"
+  },
+  "lowRes": {
+    "message": "Низкое разрешение ({px}px). Фото побольше будет выглядеть чётче."
+  },
+  "output": {
+    "message": "Результат: {size}×{size} px"
+  },
+  "adjustPhoto": {
+    "message": "Настройте фото"
+  },
+  "cancel": {
+    "message": "Отмена"
+  },
+  "save": {
+    "message": "Сохранить"
+  },
+  "close": {
+    "message": "Закрыть"
+  },
+  "choosePhoto": {
+    "message": "Выберите фото профиля"
+  },
+  "dragDrop": {
+    "message": "Или перетащите сюда · JPG, PNG, WebP"
+  },
+  "changePhoto": {
+    "message": "Сменить фото"
+  },
+  "yourPhoto": {
+    "message": "Ваше фото профиля"
+  },
+  "platformsUpToDate": {
+    "message": "Обновлено: {fresh} из {total}"
+  },
+  "chosenAt": {
+    "message": "Выбрано {time}"
+  },
+  "platformsUpToDateLabel": {
+    "message": "Обновлённые платформы"
+  },
+  "change": {
+    "message": "Сменить"
+  },
+  "setUp": {
+    "message": "Настроить"
+  },
+  "goToTab": {
+    "message": "К вкладке"
+  },
+  "manualTitle": {
+    "message": "Открыть страницу настроек и скачать фото"
+  },
+  "manualLabel": {
+    "message": "{name}: открыть страницу настроек"
+  },
+  "updateNow": {
+    "message": "Обновить сейчас"
+  },
+  "updateNowLabel": {
+    "message": "{name}: обновить сейчас"
+  },
+  "photoOnProfile": {
+    "message": "Фото в профиле {name} · {time}"
+  },
+  "signedOut": {
+    "message": "Вы вышли, войдите на сайте"
+  },
+  "whichPlatforms": {
+    "message": "Какими платформами вы пользуетесь?"
+  },
+  "pickedShowHere": {
+    "message": "Выбранные платформы появятся здесь."
+  },
+  "choosePlatforms": {
+    "message": "Выбрать платформы"
+  },
+  "findAccountsTitle": {
+    "message": "Находит сайты, на которых вы вошли, добавляет их в список и в фоне считывает ваше текущее фото на каждом"
+  },
+  "findingAccounts": {
+    "message": "Ищем аккаунты, в которые вы вошли. Сайты будут открываться и закрываться в фоне."
+  },
+  "looking": {
+    "message": "Поиск…"
+  },
+  "findAccounts": {
+    "message": "Найти мои аккаунты"
+  },
+  "addRemovePlatforms": {
+    "message": "Добавить или убрать платформы"
+  },
+  "updating": {
+    "message": "Обновление"
+  },
+  "stop": {
+    "message": "Остановить"
+  },
+  "updatingName": {
+    "message": "Обновляем {name}"
+  },
+  "waitingCount": {
+    "message": "в очереди: {count}"
+  },
+  "tabsWillOpen": {
+    "message": "Все вкладки откроются сразу и обновятся по очереди. Каждая закроется по завершении."
+  },
+  "updateEverywhere": {
+    "message": "Обновить везде"
+  },
+  "updateEverywhereCount": {
+    "message": "Обновить везде · {count}"
+  },
+  "allUpToDate": {
+    "message": "Всё обновлено"
+  },
+  "autosNote": {
+    "message": "Вкладок откроется вместе: {count}, они обновятся по очереди."
+  },
+  "addedSignedIn": {
+    "message": "Добавлено, потому что вы вошли: {names}"
+  },
+  "settingsAndPlatforms": {
+    "message": "Настройки и платформы"
+  },
+  "profilePhoto": {
+    "message": "Фото профиля"
+  },
+  "platforms": {
+    "message": "Платформы"
+  },
+  "justNow": {
+    "message": "только что"
+  },
+  "setupNeeded": {
+    "message": "Нужна настройка"
+  },
+  "updatingEllipsis": {
+    "message": "Обновление…"
+  },
+  "uploadingInTab": {
+    "message": "Загрузка во вкладке"
+  },
+  "updateFailed": {
+    "message": "Не удалось обновить"
+  },
+  "cancelled": {
+    "message": "Отменено"
+  },
+  "oldPhoto": {
+    "message": "Старое фото"
+  },
+  "settingsOpenedAt": {
+    "message": "Страница настроек открыта · {time}"
+  },
+  "upToDateAt": {
+    "message": "Обновлено · {time}"
+  },
+  "notUpdatedYet": {
+    "message": "Ещё не обновлено"
+  },
+  "kindApi": {
+    "message": "Автоматически"
+  },
+  "kindAutomation": {
+    "message": "Автоматически во вкладке"
+  },
+  "kindManual": {
+    "message": "Вручную"
+  },
+  "helpApi": {
+    "message": "Обновляется в фоне через официальный API. Нужна разовая настройка."
+  },
+  "helpAutomation": {
+    "message": "Если вы вошли, открывается страница настроек и фото загружается автоматически."
+  },
+  "helpManual": {
+    "message": "Открывает страницу настроек и скачивает фото. Загружаете вы сами."
+  },
+  "slackStep1": {
+    "message": "На api.slack.com/apps выберите <b>Create New App → From scratch</b>."
+  },
+  "slackStep2": {
+    "message": "В разделе <b>OAuth &amp; Permissions → User Token Scopes</b> добавьте <code>users.profile:write</code>."
+  },
+  "slackStep3": {
+    "message": "Нажмите <b>Install to Workspace</b> и скопируйте <b>User OAuth Token</b>, начинающийся с <code>xoxp-</code>."
+  },
+  "msNote": {
+    "message": "Работает только с рабочими или учебными аккаунтами."
+  },
+  "msStep1": {
+    "message": "На портале Azure выберите <b>App registrations → New registration</b>."
+  },
+  "msStep2": {
+    "message": "В разделе <b>Authentication → Add a platform → Web</b> введите адрес перенаправления ниже и отметьте <b>Access tokens (implicit)</b>."
+  },
+  "msStep3": {
+    "message": "В разделе <b>API permissions</b> добавьте Microsoft Graph <code>User.ReadWrite</code>, затем скопируйте <b>Application (client) ID</b>."
+  },
+  "gravatarHint": {
+    "message": "WordPress и многие сайты"
+  },
+  "gravatarStep1": {
+    "message": "Создайте новое приложение на gravatar.com/developers."
+  },
+  "gravatarStep2": {
+    "message": "Добавьте адрес перенаправления ниже и скопируйте <b>Client ID</b>."
+  },
+  "email": {
+    "message": "Эл. почта"
+  },
+  "gravatarEmailPlaceholder": {
+    "message": "Фото будет привязано к этому адресу"
+  },
+  "mastodonStep1": {
+    "message": "На своём сервере откройте <b>Настройки → Разработка → Новое приложение</b>."
+  },
+  "mastodonStep2": {
+    "message": "Отметьте только <code>write:accounts</code>, сохраните и скопируйте <b>токен доступа</b>."
+  },
+  "server": {
+    "message": "Сервер"
+  },
+  "accessToken": {
+    "message": "Токен доступа"
+  },
+  "blueskyStep1": {
+    "message": "На bsky.app создайте новый пароль в разделе <b>Настройки → Конфиденциальность и безопасность → Пароли приложений</b>. Не используйте основной пароль."
+  },
+  "handle": {
+    "message": "Имя пользователя"
+  },
+  "appPassword": {
+    "message": "Пароль приложения"
+  },
+  "setupPageTitle": {
+    "message": "Omnipic · Настройка"
+  },
+  "setupHeading": {
+    "message": "Настройка Omnipic"
+  },
+  "tagline": {
+    "message": "Выберите фото один раз — и оно будет актуальным везде, где вы им пользуетесь."
+  },
+  "welcome": {
+    "message": "<b>Добро пожаловать!</b> Для начала выберите платформы, которыми пользуетесь. Их можно изменить в любой момент."
+  },
+  "pickPopular": {
+    "message": "Выбрать популярные"
+  },
+  "chooseYourPlatforms": {
+    "message": "Выберите платформы"
+  },
+  "connectAccounts": {
+    "message": "Подключите аккаунты"
+  },
+  "connectLead": {
+    "message": "Автоматическим платформам нужно разовое подключение. Данные хранятся только в этом браузере и сохраняются по мере ввода."
+  },
+  "allSet": {
+    "message": "Всё готово"
+  },
+  "allSetLead": {
+    "message": "Нажмите на значок Omnipic на панели инструментов (закрепите его через значок пазла, если не видите), выберите фото и нажмите <b>Обновить везде</b>."
+  },
+  "openOmnipic": {
+    "message": "Открыть Omnipic"
+  },
+  "privacyFooter": {
+    "message": "У Omnipic нет сервера, и он ничего не отправляет разработчику. Ваше фото и данные подключений остаются в локальном хранилище этого браузера. На автоматизированных платформах расширение не трогает страницы, пока вы не нажмёте «Обновить везде»."
+  },
+  "language": {
+    "message": "Язык"
+  },
+  "languageAuto": {
+    "message": "Автоматически"
+  },
+  "missing": {
+    "message": "Не заполнено"
+  },
+  "ready": {
+    "message": "Готово"
+  },
+  "saved": {
+    "message": "Сохранено"
+  },
+  "redirectUrl": {
+    "message": "Адрес перенаправления"
+  },
+  "copyRedirect": {
+    "message": "Скопировать адрес перенаправления"
+  },
+  "copy": {
+    "message": "Копировать"
+  },
+  "copied": {
+    "message": "Скопировано"
+  },
+  "optional": {
+    "message": "необязательно"
+  },
+  "openSettingsPage": {
+    "message": "Открыть страницу настроек"
+  },
+  "noSetupNeeded": {
+    "message": "Ни одна из выбранных платформ не требует настройки. Этот шаг можно пропустить."
+  },
+  "popularSelected": {
+    "message": "Популярные платформы выбраны"
+  },
+  "clickToolbarIcon": {
+    "message": "Нажмите на значок Omnipic на панели инструментов"
+  },
+  "unknownPlatform": {
+    "message": "Неизвестная платформа: {id}"
+  },
+  "choosePhotoFirst": {
+    "message": "Сначала выберите фото."
+  },
+  "updated": {
+    "message": "Обновлено."
+  },
+  "uploadingAuto": {
+    "message": "Автоматическая загрузка во вкладке."
+  },
+  "waitingInLine": {
+    "message": "В очереди."
+  },
+  "tabClosed": {
+    "message": "Вкладка закрыта."
+  },
+  "noSettingsPage": {
+    "message": "Для этой платформы не задана страница настроек."
+  },
+  "settingsOpenedDownloaded": {
+    "message": "Страница настроек открыта, фото скачано."
+  },
+  "pageTimeout": {
+    "message": "Страница не загрузилась вовремя."
+  },
+  "notSignedIn": {
+    "message": "Похоже, вы не вошли в {name}. Войдите и попробуйте снова."
+  },
+  "panelNotFound": {
+    "message": "Панель во вкладке не найдена."
+  },
+  "photoUpdated": {
+    "message": "Фото в {name} обновлено."
+  },
+  "panelTitle": {
+    "message": "Обновить фото в {name}"
+  },
+  "panelSub": {
+    "message": "Ваше фото будет загружено в этот аккаунт."
+  },
+  "upload": {
+    "message": "Загрузить"
+  },
+  "uploading": {
+    "message": "Загрузка…"
+  },
+  "panelDone": {
+    "message": "Ваше фото обновлено."
+  },
+  "panelDoneSub": {
+    "message": "Изменение может появиться на странице через несколько секунд."
+  },
+  "panelFailed": {
+    "message": "{error} Возможно, изменился дизайн страницы. Можно выбрать фото и сохранить его вручную."
+  },
+  "panelAutoFailed": {
+    "message": "Автоматическая загрузка не завершена: {error}"
+  },
+  "panelStarting": {
+    "message": "Сейчас начнётся автоматически…"
+  },
+  "panelWaiting": {
+    "message": "В очереди, скоро начнётся…"
+  },
+  "panelRobot": {
+    "message": "Сайт просит пройти проверку на робота. Отметьте флажок сами, а я продолжу автоматически."
+  },
+  "panelRobotFailed": {
+    "message": "Проверка на робота не пройдена."
+  },
+  "panelCheckDone": {
+    "message": "Проверка пройдена, сохраняем…"
+  },
+  "panelNoPhoto": {
+    "message": "В расширении нет сохранённого фото."
+  },
+  "panelOpeningDialog": {
+    "message": "Открываем окно фото…"
+  },
+  "panelDialogNotOpened": {
+    "message": "Окно фото не открылось."
+  },
+  "panelStepNotFound": {
+    "message": "Шаг {n}: элемент для нажатия не найден."
+  },
+  "panelChoosing": {
+    "message": "Выбираем фото…"
+  },
+  "panelFileNotFound": {
+    "message": "Поле файла не найдено."
+  },
+  "panelSaving": {
+    "message": "Сохранение…"
+  },
+  "panelSaveNotFound": {
+    "message": "Кнопка сохранения не найдена."
+  },
+  "panelDialogNotClosed": {
+    "message": "Окно не закрылось, поэтому сохранение не подтверждено."
+  },
+  "panelNoRecipe": {
+    "message": "Нет рецепта для: {id}"
+  }
+}

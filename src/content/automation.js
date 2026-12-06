@@ -1,9 +1,12 @@
 // Generic in-session upload engine. Injected (with recipes.js and the MAIN
 // world page-hook.js) into a platform's settings page. It shows a status panel
-// and runs the recipe on its own after a short pause; "Vazgeç" stops it before
-// it starts.
+// and runs the recipe on its own after a short pause; Cancel stops it before
+// it starts. Its strings come from the extension (globalThis.OMNIPIC_T, set
+// right before this file is injected), in the user's chosen language.
 (() => {
   if (globalThis.omnipicStart) return;
+
+  const T = (key, vars = {}) => String(globalThis.OMNIPIC_T?.[key] ?? key).replace(/\{(\w+)\}/g, (m, k) => (vars[k] ?? m));
 
   const AUTO_START_MS = 1500;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -90,17 +93,17 @@
   const captchaShown = () => [...document.querySelectorAll(CAPTCHA)].some(visible);
   async function waitCaptcha(setMsg) {
     if (!captchaShown()) return;
-    setMsg('The site wants a robot check. Tick the box yourself and I’ll carry on automatically.', 'warn');
+    setMsg(T('panelRobot'), 'warn');
     chrome.runtime.sendMessage({ type: 'focusMe' }).catch(() => {});
     const gone = await waitFor(() => !captchaShown(), 180_000, 500);
-    if (!gone) throw new Error('The robot check wasn’t completed.');
-    setMsg('Check done, saving…', 'run');
+    if (!gone) throw new Error(T('panelRobotFailed'));
+    setMsg(T('panelCheckDone'), 'run');
     await sleep(2500);
   }
 
   async function photoFile() {
     const { photo } = await chrome.storage.local.get('photo');
-    if (!photo) throw new Error('No photo saved in the extension.');
+    if (!photo) throw new Error(T('panelNoPhoto'));
     const blob = await (await fetch(photo.dataUrl)).blob();
     return { file: new File([blob], 'avatar.jpg', { type: blob.type || 'image/jpeg' }), dataUrl: photo.dataUrl };
   }
@@ -112,13 +115,13 @@
       if (step.wait) { await sleep(step.wait); continue; }
 
       if (step.frame) {
-        setMsg('Opening the photo dialog…', 'run', i / steps.length);
+        setMsg(T('panelOpeningDialog'), 'run', i / steps.length);
         const frameDoc = await waitFor(() => {
           const f = [...doc.querySelectorAll(step.frame)].find(visible);
           const d = f && f.contentDocument;
           return d && d.readyState !== 'loading' && d.body && d.body.childElementCount ? d : null;
         }, 15_000);
-        if (!frameDoc) throw new Error('The photo dialog didn’t open.');
+        if (!frameDoc) throw new Error(T('panelDialogNotOpened'));
         doc = frameDoc;
         arm(doc);
         await sleep(800);
@@ -130,14 +133,14 @@
           const next = steps.slice(i + 1).find((s) => s.file);
           if (next && findFileInput(next.file, next.pick)) continue;
         }
-        setMsg('Opening the photo dialog…', 'run', i / steps.length);
+        setMsg(T('panelOpeningDialog'), 'run', i / steps.length);
         const el = await waitFor(() => {
           const root = step.scope === 'dialog' ? lastDialog() : doc;
           return root && bySelectors(step.click, root, step.pick);
         }, step.optional ? 3000 : 10_000);
         if (!el) {
           if (step.optional) continue;
-          throw new Error(`Step ${i + 1}: element to click not found.`);
+          throw new Error(T('panelStepNotFound', { n: i + 1 }));
         }
         el.click();
         await sleep(800);
@@ -145,9 +148,9 @@
       }
 
       if (step.file) {
-        setMsg('Choosing the photo…', 'run', i / steps.length);
+        setMsg(T('panelChoosing'), 'run', i / steps.length);
         const input = await waitFor(() => findFileInput(step.file, step.pick), 10_000);
-        if (!input) throw new Error('File input not found.');
+        if (!input) throw new Error(T('panelFileNotFound'));
         const dt = new DataTransfer();
         dt.items.add(file);
         input.files = dt.files;
@@ -159,7 +162,7 @@
       }
 
       if (step.save) {
-        setMsg('Saving…', 'run', i / steps.length);
+        setMsg(T('panelSaving'), 'run', i / steps.length);
         let clicked = 0;
         for (let n = 0; n < (step.max || 4); n++) {
           const btn = await waitFor(() => {
@@ -175,14 +178,14 @@
           await sleep(1500);
           await waitCaptcha(setMsg);
         }
-        if (!clicked && !step.optional) throw new Error('Save button not found.');
+        if (!clicked && !step.optional) throw new Error(T('panelSaveNotFound'));
       }
     }
 
     await waitCaptcha(setMsg);
     if ((recipe.done || 'dialog-closed') === 'dialog-closed') {
       const closed = await waitFor(() => !lastDialog(), recipe.doneTimeout || 8000);
-      if (!closed) throw new Error('The dialog didn’t close, so the save couldn’t be confirmed.');
+      if (!closed) throw new Error(T('panelDialogNotClosed'));
     }
   }
 
@@ -191,7 +194,7 @@
   function showPanel(id, name, { autoStart = true } = {}) {
     const recipe = globalThis.OMNIPIC_RECIPES?.[id];
     const report = (ok, message) => chrome.runtime.sendMessage({ type: 'automationResult', id, ok, message });
-    if (!recipe) { report(false, `No recipe for: ${id}`); return; }
+    if (!recipe) { report(false, T('panelNoRecipe', { id })); return; }
 
     document.getElementById('omnipic-panel')?.remove();
     const host = document.createElement('div');
@@ -232,16 +235,16 @@
         button[disabled] { opacity:.5; cursor:default; }
       </style>
       <div class="card" role="dialog" aria-labelledby="q" aria-describedby="sub">
-        <div class="head"><span>Omnipic</span><button class="x" id="x" aria-label="Close">×</button></div>
+        <div class="head"><span>Omnipic</span><button class="x" id="x" aria-label="${T('close')}">×</button></div>
         <div class="main"><img id="thumb" alt=""><div><div class="q" id="q"></div><div class="sub" id="sub"></div></div></div>
         <div class="bar" id="bar"><i id="fill"></i></div>
         <div class="msg" id="msg" role="status" aria-live="polite"></div>
-        <div class="btns"><button class="b" id="cancel">Cancel</button><button class="b primary" id="go" hidden>Upload</button></div>
+        <div class="btns"><button class="b" id="cancel">${T('cancel')}</button><button class="b primary" id="go" hidden>${T('upload')}</button></div>
       </div>`;
     document.documentElement.appendChild(host);
     const $ = (x) => shadow.getElementById(x);
-    $('q').textContent = `Update your ${name} photo`;
-    $('sub').textContent = 'Your photo will be uploaded to this account.';
+    $('q').textContent = T('panelTitle', { name });
+    $('sub').textContent = T('panelSub');
     let finished = false;
     const setMsg = (text, kind = 'run', fraction) => {
       $('msg').textContent = text;
@@ -264,31 +267,31 @@
       started = true;
       $('go').disabled = true;
       $('cancel').disabled = true;
-      $('go').textContent = 'Uploading…';
+      $('go').textContent = T('uploading');
       doc = document;
       arm(document);
       try {
         const { file } = await photoFile();
         await runRecipe(recipe, file, setMsg);
         finished = true;
-        setMsg('Your photo is updated.', 'ok', 1);
-        $('sub').textContent = 'It may take a few seconds to show on the page.';
+        setMsg(T('panelDone'), 'ok', 1);
+        $('sub').textContent = T('panelDoneSub');
         $('go').style.display = 'none';
         $('cancel').disabled = false;
-        $('cancel').textContent = 'Close';
+        $('cancel').textContent = T('close');
         // Give the page a moment to show the new photo, then remember it.
         // The extension closes this tab once it gets the result.
         await sleep(2500);
         const avatar = avatarUrl(recipe);
-        chrome.runtime.sendMessage({ type: 'automationResult', id, ok: true, message: `${name} photo updated.`, avatar });
+        chrome.runtime.sendMessage({ type: 'automationResult', id, ok: true, message: T('photoUpdated', { name }), avatar });
         setTimeout(close, 3500);
       } catch (e) {
         finished = true;
-        setMsg(`${e.message} The page design may have changed. You can choose the photo and save it by hand.`, 'error');
-        report(false, `Automatic upload didn’t finish: ${e.message}`);
+        setMsg(T('panelFailed', { error: e.message }), 'error');
+        report(false, T('panelAutoFailed', { error: e.message }));
         $('go').style.display = 'none';
         $('cancel').disabled = false;
-        $('cancel').textContent = 'Close';
+        $('cancel').textContent = T('close');
       } finally {
         for (const d of docs) {
           d.documentElement?.removeAttribute('data-omnipic-armed');
@@ -301,10 +304,10 @@
 
     if (autoStart) {
       // Start on its own once the page has had a moment to settle.
-      setMsg('Starting automatically in a moment…', 'run');
+      setMsg(T('panelStarting'), 'run');
       setTimeout(start, AUTO_START_MS);
     } else {
-      setMsg('Waiting in line, starting soon…', 'run');
+      setMsg(T('panelWaiting'), 'run');
       globalThis.omnipicGo = () => { setTimeout(start, AUTO_START_MS); return true; };
     }
   }

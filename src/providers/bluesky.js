@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n.js';
 // Bluesky (AT Protocol): log in with an App Password, upload the image as a
 // blob, then write it into the app.bsky.actor.profile "self" record while
 // keeping the rest of the profile (name, bio, banner) unchanged.
@@ -43,5 +44,5 @@ export async function sync({ blob, settings }) {
     },
   });
   if (!put.ok) throw new Error(`Bluesky profile: ${put.data.message || put.status}`);
-  return 'Bluesky photo updated.';
+  return t('photoUpdated', { name: 'Bluesky' });
 }

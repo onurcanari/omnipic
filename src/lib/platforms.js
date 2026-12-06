@@ -5,6 +5,7 @@
 //   manual     – no safe automation yet: open settings + download the photo
 //
 // setup: what the setup page shows for platforms that need credentials.
+//   steps, note, labelKey, placeholderKey and hintKey are i18n message keys.
 // session: a cookie that exists only while you're signed in to the site, used
 //   to find the accounts you're logged in to without opening any tab.
 //   value: the cookie must also have this value (GitHub sets logged_in=no).
@@ -13,56 +14,50 @@ export const PLATFORMS = [
     setup: {
       link: 'https://api.slack.com/apps',
       steps: [
-        'At api.slack.com/apps choose <b>Create New App → From scratch</b>.',
-        'Under <b>OAuth &amp; Permissions → User Token Scopes</b> add <code>users.profile:write</code>.',
-        'Click <b>Install to Workspace</b> and copy the <b>User OAuth Token</b> that starts with <code>xoxp-</code>.',
+        'slackStep1', 'slackStep2', 'slackStep3',
       ],
       fields: [{ key: 'slackToken', label: 'User OAuth Token', type: 'password', placeholder: 'xoxp-…' }],
     } },
   { id: 'microsoft', name: 'Microsoft 365', hint: 'Teams, Outlook', kind: 'api', color: '#0078D4', needs: ['msClientId'],
     setup: {
       link: 'https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade',
-      note: 'Works with work or school accounts only.',
+      note: 'msNote',
       steps: [
-        'In the Azure portal choose <b>App registrations → New registration</b>.',
-        'Under <b>Authentication → Add a platform → Web</b>, enter the redirect URL below and tick <b>Access tokens (implicit)</b>.',
-        'Under <b>API permissions</b> add Microsoft Graph <code>User.ReadWrite</code>, then copy the <b>Application (client) ID</b>.',
+        'msStep1', 'msStep2', 'msStep3',
       ],
       redirect: true,
       fields: [{ key: 'msClientId', label: 'Application (client) ID', placeholder: '00000000-0000-0000-0000-000000000000' }],
     } },
-  { id: 'gravatar', name: 'Gravatar', hint: 'WordPress and many sites', kind: 'api', color: '#1D4FC4', needs: ['gravatarClientId'],
+  { id: 'gravatar', name: 'Gravatar', hintKey: 'gravatarHint', kind: 'api', color: '#1D4FC4', needs: ['gravatarClientId'],
     setup: {
       link: 'https://gravatar.com/developers',
       steps: [
-        'Create a new application at gravatar.com/developers.',
-        'Add the redirect URL below and copy the <b>Client ID</b>.',
+        'gravatarStep1', 'gravatarStep2',
       ],
       redirect: true,
       fields: [
         { key: 'gravatarClientId', label: 'Client ID' },
-        { key: 'gravatarEmail', label: 'Email', type: 'email', placeholder: 'The photo is assigned to this address', optional: true },
+        { key: 'gravatarEmail', labelKey: 'email', type: 'email', placeholderKey: 'gravatarEmailPlaceholder', optional: true },
       ],
     } },
   { id: 'mastodon', name: 'Mastodon', kind: 'api', color: '#6364FF', needs: ['mastodonInstance', 'mastodonToken'],
     setup: {
       steps: [
-        'On your server go to <b>Preferences → Development → New application</b>.',
-        'Tick only the <code>write:accounts</code> scope, save, and copy <b>Your access token</b>.',
+        'mastodonStep1', 'mastodonStep2',
       ],
       fields: [
-        { key: 'mastodonInstance', label: 'Server', placeholder: 'mastodon.social' },
-        { key: 'mastodonToken', label: 'Access token', type: 'password' },
+        { key: 'mastodonInstance', labelKey: 'server', placeholder: 'mastodon.social' },
+        { key: 'mastodonToken', labelKey: 'accessToken', type: 'password' },
       ],
     } },
   { id: 'bluesky', name: 'Bluesky', kind: 'api', color: '#0085FF', needs: ['bskyHandle', 'bskyAppPassword'],
     setup: {
       link: 'https://bsky.app/settings/app-passwords',
-      steps: ['On bsky.app create a new password under <b>Settings → Privacy and security → App passwords</b>. Don’t use your main password.'],
+      steps: ['blueskyStep1'],
       fields: [
-        { key: 'bskyHandle', label: 'Handle', placeholder: 'you.bsky.social' },
-        { key: 'bskyAppPassword', label: 'App password', type: 'password', placeholder: 'xxxx-xxxx-xxxx-xxxx' },
-        { key: 'bskyService', label: 'Server', placeholder: 'https://bsky.social', optional: true },
+        { key: 'bskyHandle', labelKey: 'handle', placeholder: 'you.bsky.social' },
+        { key: 'bskyAppPassword', labelKey: 'appPassword', type: 'password', placeholder: 'xxxx-xxxx-xxxx-xxxx' },
+        { key: 'bskyService', labelKey: 'server', placeholder: 'https://bsky.social', optional: true },
       ],
     } },
 
@@ -92,16 +87,17 @@ export const PLATFORMS = [
   { id: 'telegram', name: 'Telegram', kind: 'manual', color: '#26A5E4', url: 'https://web.telegram.org/k/' },
 ];
 
+// i18n message keys
 export const KIND_LABEL = {
-  api: 'Automatic',
-  automation: 'Automatic in a tab',
-  manual: 'Manual',
+  api: 'kindApi',
+  automation: 'kindAutomation',
+  manual: 'kindManual',
 };
 
 export const KIND_HELP = {
-  api: 'Updated in the background through the official API. Needs a one-time setup.',
-  automation: 'While you’re signed in, the settings page opens and the photo is uploaded automatically.',
-  manual: 'Opens the settings page and downloads the photo. You upload it yourself.',
+  api: 'helpApi',
+  automation: 'helpAutomation',
+  manual: 'helpManual',
 };
 
 export function getPlatform(id) {

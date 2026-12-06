@@ -1,0 +1,440 @@
+{
+  "extName": {
+    "message": "Omnipic"
+  },
+  "extDescription": {
+    "message": "Slack, Microsoft 365, Gravatar, Bluesky, LinkedIn, Instagram, X, GitHub और अन्य पर अपनी प्रोफ़ाइल फ़ोटो एक ही जगह से अपडेट करें।"
+  },
+  "notImage": {
+    "message": "यह फ़ाइल कोई इमेज नहीं है।"
+  },
+  "cantOpenImage": {
+    "message": "यह इमेज खुल नहीं सकी। अगर यह HEIC है, तो पहले इसे JPG में बदलें।"
+  },
+  "photoSaved": {
+    "message": "फ़ोटो सेव हो गई।"
+  },
+  "cropArea": {
+    "message": "क्रॉप क्षेत्र। खिसकाने के लिए ड्रैग करें या ऐरो कुंजियाँ दबाएँ, ज़ूम के लिए प्लस और माइनस।"
+  },
+  "zoom": {
+    "message": "ज़ूम"
+  },
+  "lowRes": {
+    "message": "रिज़ॉल्यूशन कम है ({px}px)। बड़ी फ़ोटो ज़्यादा साफ़ दिखेगी।"
+  },
+  "output": {
+    "message": "आउटपुट: {size}×{size} px"
+  },
+  "adjustPhoto": {
+    "message": "अपनी फ़ोटो ठीक करें"
+  },
+  "cancel": {
+    "message": "रद्द करें"
+  },
+  "save": {
+    "message": "सेव करें"
+  },
+  "close": {
+    "message": "बंद करें"
+  },
+  "choosePhoto": {
+    "message": "अपनी प्रोफ़ाइल फ़ोटो चुनें"
+  },
+  "dragDrop": {
+    "message": "या यहाँ खींचकर छोड़ें · JPG, PNG, WebP"
+  },
+  "changePhoto": {
+    "message": "फ़ोटो बदलें"
+  },
+  "yourPhoto": {
+    "message": "आपकी प्रोफ़ाइल फ़ोटो"
+  },
+  "platformsUpToDate": {
+    "message": "{total} में से {fresh} प्लेटफ़ॉर्म अपडेट"
+  },
+  "chosenAt": {
+    "message": "{time} चुनी गई"
+  },
+  "platformsUpToDateLabel": {
+    "message": "अपडेट प्लेटफ़ॉर्म"
+  },
+  "change": {
+    "message": "बदलें"
+  },
+  "setUp": {
+    "message": "सेट अप करें"
+  },
+  "goToTab": {
+    "message": "टैब पर जाएँ"
+  },
+  "manualTitle": {
+    "message": "सेटिंग पेज खोलें और फ़ोटो डाउनलोड करें"
+  },
+  "manualLabel": {
+    "message": "{name}: सेटिंग पेज खोलें"
+  },
+  "updateNow": {
+    "message": "अभी अपडेट करें"
+  },
+  "updateNowLabel": {
+    "message": "{name}: अभी अपडेट करें"
+  },
+  "photoOnProfile": {
+    "message": "आपकी {name} प्रोफ़ाइल की फ़ोटो · {time}"
+  },
+  "signedOut": {
+    "message": "साइन आउट है, साइट पर साइन इन करें"
+  },
+  "whichPlatforms": {
+    "message": "आप कौन-से प्लेटफ़ॉर्म इस्तेमाल करते हैं?"
+  },
+  "pickedShowHere": {
+    "message": "आपके चुने हुए प्लेटफ़ॉर्म यहाँ दिखेंगे।"
+  },
+  "choosePlatforms": {
+    "message": "प्लेटफ़ॉर्म चुनें"
+  },
+  "findAccountsTitle": {
+    "message": "जिन साइटों पर आप साइन इन हैं उन्हें ढूँढता है, सूची में जोड़ता है और बैकग्राउंड में हर साइट पर आपकी मौजूदा फ़ोटो पढ़ता है"
+  },
+  "findingAccounts": {
+    "message": "आपके साइन-इन खाते ढूँढे जा रहे हैं। साइटें बैकग्राउंड में खुलेंगी और बंद होंगी।"
+  },
+  "looking": {
+    "message": "ढूँढ रहे हैं…"
+  },
+  "findAccounts": {
+    "message": "मेरे खाते ढूँढें"
+  },
+  "addRemovePlatforms": {
+    "message": "प्लेटफ़ॉर्म जोड़ें या हटाएँ"
+  },
+  "updating": {
+    "message": "अपडेट हो रहा है"
+  },
+  "stop": {
+    "message": "रोकें"
+  },
+  "updatingName": {
+    "message": "{name} अपडेट हो रहा है"
+  },
+  "waitingCount": {
+    "message": "{count} कतार में"
+  },
+  "tabsWillOpen": {
+    "message": "सभी टैब एक साथ खुलेंगे और एक-एक करके अपडेट होंगे। पूरा होने पर हर टैब बंद हो जाएगा।"
+  },
+  "updateEverywhere": {
+    "message": "हर जगह अपडेट करें"
+  },
+  "updateEverywhereCount": {
+    "message": "हर जगह अपडेट करें · {count}"
+  },
+  "allUpToDate": {
+    "message": "सब अपडेट है"
+  },
+  "autosNote": {
+    "message": "{count} टैब एक साथ खुलेंगे और एक-एक करके अपडेट होंगे।"
+  },
+  "addedSignedIn": {
+    "message": "जोड़े गए क्योंकि आप साइन इन हैं: {names}"
+  },
+  "settingsAndPlatforms": {
+    "message": "सेटिंग और प्लेटफ़ॉर्म"
+  },
+  "profilePhoto": {
+    "message": "प्रोफ़ाइल फ़ोटो"
+  },
+  "platforms": {
+    "message": "प्लेटफ़ॉर्म"
+  },
+  "justNow": {
+    "message": "अभी"
+  },
+  "setupNeeded": {
+    "message": "सेटअप ज़रूरी"
+  },
+  "updatingEllipsis": {
+    "message": "अपडेट हो रहा है…"
+  },
+  "uploadingInTab": {
+    "message": "टैब में अपलोड हो रहा है"
+  },
+  "updateFailed": {
+    "message": "अपडेट नहीं हो सका"
+  },
+  "cancelled": {
+    "message": "रद्द किया गया"
+  },
+  "oldPhoto": {
+    "message": "पुरानी फ़ोटो"
+  },
+  "settingsOpenedAt": {
+    "message": "सेटिंग पेज खोला गया · {time}"
+  },
+  "upToDateAt": {
+    "message": "अपडेट · {time}"
+  },
+  "notUpdatedYet": {
+    "message": "अभी अपडेट नहीं हुआ"
+  },
+  "kindApi": {
+    "message": "अपने आप"
+  },
+  "kindAutomation": {
+    "message": "टैब में अपने आप"
+  },
+  "kindManual": {
+    "message": "मैन्युअल"
+  },
+  "helpApi": {
+    "message": "आधिकारिक API से बैकग्राउंड में अपडेट होता है। एक बार सेटअप ज़रूरी है।"
+  },
+  "helpAutomation": {
+    "message": "साइन इन होने पर सेटिंग पेज खुलता है और फ़ोटो अपने आप अपलोड होती है।"
+  },
+  "helpManual": {
+    "message": "सेटिंग पेज खोलता है और फ़ोटो डाउनलोड करता है। अपलोड आप ख़ुद करते हैं।"
+  },
+  "slackStep1": {
+    "message": "api.slack.com/apps पर <b>Create New App → From scratch</b> चुनें।"
+  },
+  "slackStep2": {
+    "message": "<b>OAuth &amp; Permissions → User Token Scopes</b> में <code>users.profile:write</code> जोड़ें।"
+  },
+  "slackStep3": {
+    "message": "<b>Install to Workspace</b> पर क्लिक करें और <code>xoxp-</code> से शुरू होने वाला <b>User OAuth Token</b> कॉपी करें।"
+  },
+  "msNote": {
+    "message": "सिर्फ़ ऑफ़िस या स्कूल खातों के साथ काम करता है।"
+  },
+  "msStep1": {
+    "message": "Azure पोर्टल में <b>App registrations → New registration</b> चुनें।"
+  },
+  "msStep2": {
+    "message": "<b>Authentication → Add a platform → Web</b> में नीचे दिया रीडायरेक्ट URL डालें और <b>Access tokens (implicit)</b> पर टिक करें।"
+  },
+  "msStep3": {
+    "message": "<b>API permissions</b> में Microsoft Graph <code>User.ReadWrite</code> जोड़ें, फिर <b>Application (client) ID</b> कॉपी करें।"
+  },
+  "gravatarHint": {
+    "message": "WordPress और कई साइटें"
+  },
+  "gravatarStep1": {
+    "message": "gravatar.com/developers पर नया ऐप्लिकेशन बनाएँ।"
+  },
+  "gravatarStep2": {
+    "message": "नीचे दिया रीडायरेक्ट URL जोड़ें और <b>Client ID</b> कॉपी करें।"
+  },
+  "email": {
+    "message": "ईमेल"
+  },
+  "gravatarEmailPlaceholder": {
+    "message": "फ़ोटो इस पते से जोड़ी जाएगी"
+  },
+  "mastodonStep1": {
+    "message": "अपने सर्वर पर <b>Preferences → Development → New application</b> पर जाएँ।"
+  },
+  "mastodonStep2": {
+    "message": "सिर्फ़ <code>write:accounts</code> पर टिक करें, सेव करें और <b>अपना ऐक्सेस टोकन</b> कॉपी करें।"
+  },
+  "server": {
+    "message": "सर्वर"
+  },
+  "accessToken": {
+    "message": "ऐक्सेस टोकन"
+  },
+  "blueskyStep1": {
+    "message": "bsky.app पर <b>Settings → Privacy and security → App passwords</b> में नया पासवर्ड बनाएँ। अपना मुख्य पासवर्ड इस्तेमाल न करें।"
+  },
+  "handle": {
+    "message": "हैंडल"
+  },
+  "appPassword": {
+    "message": "ऐप पासवर्ड"
+  },
+  "setupPageTitle": {
+    "message": "Omnipic · सेटअप"
+  },
+  "setupHeading": {
+    "message": "Omnipic सेट अप करें"
+  },
+  "tagline": {
+    "message": "अपनी फ़ोटो एक बार चुनें और जहाँ भी इस्तेमाल करते हैं वहाँ उसे अपडेट रखें।"
+  },
+  "welcome": {
+    "message": "<b>स्वागत है!</b> शुरू करने के लिए वे प्लेटफ़ॉर्म चुनें जो आप इस्तेमाल करते हैं। आप इन्हें कभी भी बदल सकते हैं।"
+  },
+  "pickPopular": {
+    "message": "लोकप्रिय चुनें"
+  },
+  "chooseYourPlatforms": {
+    "message": "अपने प्लेटफ़ॉर्म चुनें"
+  },
+  "connectAccounts": {
+    "message": "खाते कनेक्ट करें"
+  },
+  "connectLead": {
+    "message": "ऑटोमैटिक प्लेटफ़ॉर्म को एक बार कनेक्शन चाहिए। जानकारी सिर्फ़ इसी ब्राउज़र में रहती है और टाइप करते ही सेव हो जाती है।"
+  },
+  "allSet": {
+    "message": "सब तैयार है"
+  },
+  "allSetLead": {
+    "message": "टूलबार में Omnipic आइकन पर क्लिक करें (न दिखे तो पज़ल आइकन से पिन करें), अपनी फ़ोटो चुनें और <b>हर जगह अपडेट करें</b> दबाएँ।"
+  },
+  "openOmnipic": {
+    "message": "Omnipic खोलें"
+  },
+  "privacyFooter": {
+    "message": "Omnipic का कोई सर्वर नहीं है और यह डेवलपर को कुछ नहीं भेजता। आपकी फ़ोटो और कनेक्शन की जानकारी इसी ब्राउज़र के लोकल स्टोरेज में रहती है। ऑटोमेटेड प्लेटफ़ॉर्म पर एक्सटेंशन तब तक किसी पेज को नहीं छूता जब तक आप “हर जगह अपडेट करें” नहीं दबाते।"
+  },
+  "language": {
+    "message": "भाषा"
+  },
+  "languageAuto": {
+    "message": "अपने आप"
+  },
+  "missing": {
+    "message": "अधूरा"
+  },
+  "ready": {
+    "message": "तैयार"
+  },
+  "saved": {
+    "message": "सेव हो गया"
+  },
+  "redirectUrl": {
+    "message": "रीडायरेक्ट URL"
+  },
+  "copyRedirect": {
+    "message": "रीडायरेक्ट URL कॉपी करें"
+  },
+  "copy": {
+    "message": "कॉपी करें"
+  },
+  "copied": {
+    "message": "कॉपी हो गया"
+  },
+  "optional": {
+    "message": "वैकल्पिक"
+  },
+  "openSettingsPage": {
+    "message": "सेटिंग पेज खोलें"
+  },
+  "noSetupNeeded": {
+    "message": "आपके चुने किसी भी प्लेटफ़ॉर्म को सेटअप की ज़रूरत नहीं है। आप यह चरण छोड़ सकते हैं।"
+  },
+  "popularSelected": {
+    "message": "लोकप्रिय प्लेटफ़ॉर्म चुने गए"
+  },
+  "clickToolbarIcon": {
+    "message": "टूलबार में Omnipic आइकन पर क्लिक करें"
+  },
+  "unknownPlatform": {
+    "message": "अज्ञात प्लेटफ़ॉर्म: {id}"
+  },
+  "choosePhotoFirst": {
+    "message": "पहले एक फ़ोटो चुनें।"
+  },
+  "updated": {
+    "message": "अपडेट हो गया।"
+  },
+  "uploadingAuto": {
+    "message": "टैब में अपने आप अपलोड हो रहा है।"
+  },
+  "waitingInLine": {
+    "message": "कतार में है।"
+  },
+  "tabClosed": {
+    "message": "टैब बंद हो गया।"
+  },
+  "noSettingsPage": {
+    "message": "इस प्लेटफ़ॉर्म के लिए कोई सेटिंग पेज तय नहीं है।"
+  },
+  "settingsOpenedDownloaded": {
+    "message": "सेटिंग पेज खुला, फ़ोटो डाउनलोड हो गई।"
+  },
+  "pageTimeout": {
+    "message": "पेज समय पर लोड नहीं हुआ।"
+  },
+  "notSignedIn": {
+    "message": "लगता है आप {name} में साइन इन नहीं हैं। साइन इन करके फिर कोशिश करें।"
+  },
+  "panelNotFound": {
+    "message": "टैब में पैनल नहीं मिला।"
+  },
+  "photoUpdated": {
+    "message": "{name} फ़ोटो अपडेट हो गई।"
+  },
+  "panelTitle": {
+    "message": "अपनी {name} फ़ोटो अपडेट करें"
+  },
+  "panelSub": {
+    "message": "आपकी फ़ोटो इस खाते पर अपलोड होगी।"
+  },
+  "upload": {
+    "message": "अपलोड करें"
+  },
+  "uploading": {
+    "message": "अपलोड हो रहा है…"
+  },
+  "panelDone": {
+    "message": "आपकी फ़ोटो अपडेट हो गई।"
+  },
+  "panelDoneSub": {
+    "message": "पेज पर दिखने में कुछ सेकंड लग सकते हैं।"
+  },
+  "panelFailed": {
+    "message": "{error} शायद पेज का डिज़ाइन बदल गया है। आप फ़ोटो चुनकर ख़ुद सेव कर सकते हैं।"
+  },
+  "panelAutoFailed": {
+    "message": "ऑटोमैटिक अपलोड पूरा नहीं हुआ: {error}"
+  },
+  "panelStarting": {
+    "message": "कुछ ही पल में अपने आप शुरू होगा…"
+  },
+  "panelWaiting": {
+    "message": "कतार में है, जल्द शुरू होगा…"
+  },
+  "panelRobot": {
+    "message": "साइट रोबोट जाँच माँग रही है। बॉक्स पर ख़ुद टिक करें, फिर मैं अपने आप आगे बढ़ूँगा।"
+  },
+  "panelRobotFailed": {
+    "message": "रोबोट जाँच पूरी नहीं हुई।"
+  },
+  "panelCheckDone": {
+    "message": "जाँच पूरी, सेव हो रहा है…"
+  },
+  "panelNoPhoto": {
+    "message": "एक्सटेंशन में कोई फ़ोटो सेव नहीं है।"
+  },
+  "panelOpeningDialog": {
+    "message": "फ़ोटो विंडो खुल रही है…"
+  },
+  "panelDialogNotOpened": {
+    "message": "फ़ोटो विंडो नहीं खुली।"
+  },
+  "panelStepNotFound": {
+    "message": "चरण {n}: क्लिक करने वाला एलिमेंट नहीं मिला।"
+  },
+  "panelChoosing": {
+    "message": "फ़ोटो चुनी जा रही है…"
+  },
+  "panelFileNotFound": {
+    "message": "फ़ाइल फ़ील्ड नहीं मिला।"
+  },
+  "panelSaving": {
+    "message": "सेव हो रहा है…"
+  },
+  "panelSaveNotFound": {
+    "message": "सेव बटन नहीं मिला।"
+  },
+  "panelDialogNotClosed": {
+    "message": "विंडो बंद नहीं हुई, इसलिए सेव की पुष्टि नहीं हो सकी।"
+  },
+  "panelNoRecipe": {
+    "message": "इसके लिए कोई तरीका नहीं: {id}"
+  }
+}

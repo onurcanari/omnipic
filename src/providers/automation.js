@@ -1,10 +1,12 @@
 // Platforms without a usable API: open the settings page in the user's own
 // logged-in session and inject the status panel + recipe engine.
+import { t, panelStrings } from '../lib/i18n.js';
+
 function waitForTabComplete(tabId, timeoutMs = 30_000) {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       chrome.tabs.onUpdated.removeListener(listener);
-      reject(new Error('The page didn’t load in time.'));
+      reject(new Error(t('pageTimeout')));
     }, timeoutMs);
     function listener(id, info) {
       if (id === tabId && info.status === 'complete') {
@@ -34,12 +36,13 @@ async function openAndInject(platform, active) {
     await waitForTabComplete(tab.id);
     const current = await chrome.tabs.get(tab.id);
     if (loggedOut(platform, current.url)) {
-      const err = new Error(`You don’t seem to be signed in to ${platform.name}. Sign in and try again.`);
+      const err = new Error(t('notSignedIn', { name: platform.name }));
       err.loggedOut = true;
       throw err;
     }
     const target = { tabId: tab.id };
     await chrome.scripting.executeScript({ target, world: 'MAIN', files: ['src/content/page-hook.js'] });
+    await chrome.scripting.executeScript({ target, func: (s) => { globalThis.OMNIPIC_T = s; }, args: [panelStrings()] });
     await chrome.scripting.executeScript({ target, files: ['src/content/recipes.js', 'src/content/automation.js'] });
     return tab.id;
   } catch (e) {
@@ -58,12 +61,12 @@ export async function sync({ platform, active = true, autoStart = true }) {
     func: (id, name, auto) => globalThis.omnipicStart(id, name, { autoStart: auto }),
     args: [platform.id, platform.name, autoStart],
   });
-  return { pending: true, tabId, message: autoStart ? 'Uploading automatically in a tab.' : 'Waiting in line.' };
+  return { pending: true, tabId, message: autoStart ? t('uploadingAuto') : t('waitingInLine') };
 }
 
 export async function start(tabId) {
   const [res] = await chrome.scripting.executeScript({ target: { tabId }, func: () => (globalThis.omnipicGo ? globalThis.omnipicGo() : false) });
-  if (!res?.result) throw new Error('The panel in the tab wasn’t found.');
+  if (!res?.result) throw new Error(t('panelNotFound'));
 }
 
 // Reads the profile photo the platform currently shows, in a background tab

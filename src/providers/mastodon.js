@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n.js';
 // Mastodon (and compatible servers): PATCH /api/v1/accounts/update_credentials
 // with multipart "avatar". Token from Preferences > Development, scope write:accounts.
 export function instanceOrigin(instance) {
@@ -14,5 +15,5 @@ export async function sync({ blob, settings }) {
     body: form,
   });
   if (!res.ok) throw new Error(`Mastodon ${res.status}: ${await res.text()}`);
-  return 'Mastodon photo updated.';
+  return t('photoUpdated', { name: 'Mastodon' });
 }

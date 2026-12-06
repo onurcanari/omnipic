@@ -10,7 +10,7 @@ Update your profile photo on Slack, Microsoft 365, Gravatar, Bluesky, LinkedIn, 
 Productivity
 
 ## Language
-English
+English (default). The manifest name and summary are localized through _locales, so the store shows them in each supported language.
 
 ## Description
 Pick your profile photo once, crop it, and update it everywhere you use it with one click.
@@ -26,7 +26,7 @@ How it works
 3. Press "Update everywhere": API platforms update in the background; the others open their settings page in your own session, the photo is uploaded automatically and the tab closes.
 4. Next to each platform you see the photo that site shows right now.
 
-Works whatever language the sites are shown in: the automation matches page structure, never visible text.
+Works whatever language the sites are shown in: the automation matches page structure, never visible text. The extension itself is available in English, Spanish, Chinese, Hindi, Arabic, Portuguese, Russian, Japanese, German, French and Turkish.
 
 Privacy
 • No server, no account. Your photo and connection details stay in this browser only.
