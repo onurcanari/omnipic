@@ -118,3 +118,42 @@ test('every automation platform has a recipe and matching hosts', async () => {
     assert.ok(p.hosts.includes(new URL(p.url).host), `url host for ${p.id}`);
   }
 });
+
+test('dev reload watches every extension source file', async () => {
+  const { WATCHED_FILES } = await import('../src/dev/reload.js');
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  const walk = (d) => fs.readdirSync(path.join(root, d), { withFileTypes: true })
+    .flatMap((e) => (e.isDirectory() ? walk(path.posix.join(d, e.name)) : [path.posix.join(d, e.name)]));
+  const actual = ['manifest.json', ...['src', 'popup', 'options'].flatMap(walk)].filter((f) => /\.(js|css|html|json)$/.test(f)).sort();
+  assert.deepEqual([...WATCHED_FILES].sort(), actual);
+});
+
+test('every session cookie check has host permission for its site', async () => {
+  const { PLATFORMS } = await import('../src/lib/platforms.js');
+  const fs = await import('node:fs');
+  const manifest = JSON.parse(fs.readFileSync(new URL('../manifest.json', import.meta.url), 'utf8'));
+  assert.ok(manifest.permissions.includes('cookies'));
+  const allowed = (url) => manifest.host_permissions.some((pat) => {
+    const re = new RegExp(`^${pat.replace(/[.]/g, '\.').replace(/\*/g, '[^/]*')}$`);
+    return re.test(url) || re.test(`${url}x`);
+  });
+  for (const p of PLATFORMS.filter((x) => x.session)) {
+    assert.ok(allowed(p.session.url), `host permission for ${p.id} session check`);
+    assert.ok(p.session.cookie, `cookie name for ${p.id}`);
+  }
+});
+
+test('recipes never match on visible text or localized labels', async () => {
+  await import('../src/content/recipes.js');
+  for (const [id, r] of Object.entries(globalThis.OMNIPIC_RECIPES)) {
+    const all = [...(r.avatar || []), ...r.steps.flatMap((s) => [s.click, s.save, s.file, s.when, s.frame].flat().filter(Boolean))];
+    for (const v of all) {
+      assert.equal(typeof v, 'string', `${id}: selectors only, no RegExp`);
+      assert.ok(!/aria-label|title=|alt=|placeholder/i.test(v), `${id}: no localized attribute in ${v}`);
+    }
+    for (const s of r.steps) assert.ok(!('text' in s), `${id}: no text matching`);
+  }
+});
