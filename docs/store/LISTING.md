@@ -4,7 +4,7 @@
 Omnipic
 
 ## Summary (≤132)
-Profil fotoğrafını tek yerden Slack, Microsoft 365, Gravatar, Bluesky, LinkedIn, Facebook, Instagram, X, GitHub ve daha fazlasında güncelle.
+Profil fotoğrafını tek yerden Slack, Microsoft 365, Gravatar, Bluesky, LinkedIn, Instagram, X, GitHub ve daha fazlasında güncelle.
 
 ## Category
 Productivity (Verimlilik)

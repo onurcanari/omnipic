@@ -157,3 +157,10 @@ test('recipes never match on visible text or localized labels', async () => {
     for (const s of r.steps) assert.ok(!('text' in s), `${id}: no text matching`);
   }
 });
+
+test('manifest fits Chrome Web Store limits', () => {
+  const manifest = JSON.parse(fs.readFileSync(new URL('../manifest.json', import.meta.url), 'utf8'));
+  assert.ok(manifest.name.length <= 75, `name is ${manifest.name.length} chars`);
+  assert.ok(manifest.description.length <= 132, `description is ${manifest.description.length} chars (max 132)`);
+  assert.match(manifest.version, /^\d+(\.\d+){0,3}$/);
+});
