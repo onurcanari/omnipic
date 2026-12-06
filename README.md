@@ -14,7 +14,7 @@ Pick your photo once. The extension crops it to a square (up to 1024×1024 JPEG)
 | LinkedIn, Facebook, Instagram, X, GitHub, Reddit, Pinterest, TikTok, Discord, WhatsApp Web, Google (YouTube, Gmail) | UI automation in your own signed-in session, **automatic in a tab** | None |
 | Telegram | Opens the settings page and downloads the photo | None |
 
-Available in 11 languages: English, Español, 简体中文, हिन्दी, العربية (right-to-left), Português (Brasil), Русский, 日本語, Deutsch, Français and Türkçe. It follows the browser's language by default; pick another under **Language** on the setup page.
+Available in 11 languages: English, Español, 简体中文, हिन्दी, العربية (right-to-left), Português (Brasil), Русский, 日本語, Deutsch, Français and Türkçe. It follows the browser's language by default; switch it any time from the language menu in the popup header or on the setup page.
 
 No passwords are stored and there is no server. Tokens and the photo live only in the browser's `chrome.storage.local`.
 

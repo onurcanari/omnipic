@@ -1,7 +1,7 @@
 import { PLATFORMS, KIND_LABEL, KIND_HELP, getPlatform, missingSetup, isEnabled } from '../src/lib/platforms.js';
-import { getSettings } from '../src/lib/storage.js';
+import { getSettings, saveSettings } from '../src/lib/storage.js';
 import { ICON, monogram, relTime, statusView, isUpToDate } from '../src/lib/ui.js';
-import { t, initI18n, applyI18n } from '../src/lib/i18n.js';
+import { t, initI18n, applyI18n, LANGUAGES } from '../src/lib/i18n.js';
 
 await initI18n();
 applyI18n();
@@ -309,6 +309,16 @@ async function load() {
 }
 
 $('#openSettings').innerHTML = ICON.settings;
+
+// Opens in the browser's language; this picker (and the setup page's) switches it.
+const langSelect = $('#language');
+langSelect.replaceChildren(h('option', { value: 'auto' }, t('languageAuto')),
+  ...LANGUAGES.map(([code, name]) => h('option', { value: code }, name)));
+getSettings().then((s) => { langSelect.value = s.language || 'auto'; });
+langSelect.addEventListener('change', async () => {
+  await saveSettings({ language: langSelect.value });
+  location.reload();
+});
 $('#openSettings').addEventListener('click', () => openSetup());
 $('#file').addEventListener('change', (e) => { startCrop(e.target.files[0]); e.target.value = ''; });
 

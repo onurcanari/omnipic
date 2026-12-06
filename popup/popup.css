@@ -2,6 +2,9 @@ body { width: 380px; min-height: 420px; max-height: 600px; display: flex; flex-d
 main { flex: 1; overflow-y: auto; padding: 0 16px 12px; }
 
 .top { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 6px 16px; }
+.top .tools { display: flex; align-items: center; gap: 4px; }
+.top .lang { height: 28px; max-width: 120px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg-2); font: inherit; font-size: 12px; cursor: pointer; }
+.top .lang:focus-visible { outline: none; box-shadow: var(--focus); }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
 
 /* Photo card */
