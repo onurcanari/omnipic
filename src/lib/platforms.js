@@ -13,56 +13,56 @@ export const PLATFORMS = [
     setup: {
       link: 'https://api.slack.com/apps',
       steps: [
-        'api.slack.com/apps adresinde <b>Create New App → From scratch</b> de.',
-        '<b>OAuth &amp; Permissions → User Token Scopes</b> altına <code>users.profile:write</code> ekle.',
-        '<b>Install to Workspace</b> de ve <code>xoxp-</code> ile başlayan <b>User OAuth Token</b>’ı kopyala.',
+        'At api.slack.com/apps choose <b>Create New App → From scratch</b>.',
+        'Under <b>OAuth &amp; Permissions → User Token Scopes</b> add <code>users.profile:write</code>.',
+        'Click <b>Install to Workspace</b> and copy the <b>User OAuth Token</b> that starts with <code>xoxp-</code>.',
       ],
       fields: [{ key: 'slackToken', label: 'User OAuth Token', type: 'password', placeholder: 'xoxp-…' }],
     } },
   { id: 'microsoft', name: 'Microsoft 365', hint: 'Teams, Outlook', kind: 'api', color: '#0078D4', needs: ['msClientId'],
     setup: {
       link: 'https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade',
-      note: 'Sadece iş veya okul hesaplarında çalışır.',
+      note: 'Works with work or school accounts only.',
       steps: [
-        'Azure portalında <b>App registrations → New registration</b> de.',
-        '<b>Authentication → Add a platform → Web</b>, yönlendirme adresi olarak aşağıdakini gir ve <b>Access tokens (implicit)</b> kutusunu işaretle.',
-        '<b>API permissions</b> altına Microsoft Graph <code>User.ReadWrite</code> ekle, <b>Application (client) ID</b>’yi kopyala.',
+        'In the Azure portal choose <b>App registrations → New registration</b>.',
+        'Under <b>Authentication → Add a platform → Web</b>, enter the redirect URL below and tick <b>Access tokens (implicit)</b>.',
+        'Under <b>API permissions</b> add Microsoft Graph <code>User.ReadWrite</code>, then copy the <b>Application (client) ID</b>.',
       ],
       redirect: true,
       fields: [{ key: 'msClientId', label: 'Application (client) ID', placeholder: '00000000-0000-0000-0000-000000000000' }],
     } },
-  { id: 'gravatar', name: 'Gravatar', hint: 'WordPress ve birçok site', kind: 'api', color: '#1D4FC4', needs: ['gravatarClientId'],
+  { id: 'gravatar', name: 'Gravatar', hint: 'WordPress and many sites', kind: 'api', color: '#1D4FC4', needs: ['gravatarClientId'],
     setup: {
       link: 'https://gravatar.com/developers',
       steps: [
-        'gravatar.com/developers adresinde yeni uygulama oluştur.',
-        'Yönlendirme adresi olarak aşağıdakini ekle ve <b>Client ID</b>’yi kopyala.',
+        'Create a new application at gravatar.com/developers.',
+        'Add the redirect URL below and copy the <b>Client ID</b>.',
       ],
       redirect: true,
       fields: [
         { key: 'gravatarClientId', label: 'Client ID' },
-        { key: 'gravatarEmail', label: 'E-posta (isteğe bağlı)', type: 'email', placeholder: 'Fotoğraf bu adrese atanır', optional: true },
+        { key: 'gravatarEmail', label: 'Email', type: 'email', placeholder: 'The photo is assigned to this address', optional: true },
       ],
     } },
   { id: 'mastodon', name: 'Mastodon', kind: 'api', color: '#6364FF', needs: ['mastodonInstance', 'mastodonToken'],
     setup: {
       steps: [
-        'Sunucunda <b>Tercihler → Geliştirme → Yeni uygulama</b> de.',
-        'Sadece <code>write:accounts</code> iznini işaretle, kaydet ve <b>erişim token’ını</b> kopyala.',
+        'On your server go to <b>Preferences → Development → New application</b>.',
+        'Tick only the <code>write:accounts</code> scope, save, and copy <b>Your access token</b>.',
       ],
       fields: [
-        { key: 'mastodonInstance', label: 'Sunucu', placeholder: 'mastodon.social' },
-        { key: 'mastodonToken', label: 'Erişim token’ı', type: 'password' },
+        { key: 'mastodonInstance', label: 'Server', placeholder: 'mastodon.social' },
+        { key: 'mastodonToken', label: 'Access token', type: 'password' },
       ],
     } },
   { id: 'bluesky', name: 'Bluesky', kind: 'api', color: '#0085FF', needs: ['bskyHandle', 'bskyAppPassword'],
     setup: {
       link: 'https://bsky.app/settings/app-passwords',
-      steps: ['bsky.app’te <b>Ayarlar → Gizlilik ve güvenlik → Uygulama şifreleri</b> altından yeni şifre oluştur. Ana şifreni kullanma.'],
+      steps: ['On bsky.app create a new password under <b>Settings → Privacy and security → App passwords</b>. Don’t use your main password.'],
       fields: [
-        { key: 'bskyHandle', label: 'Kullanıcı adı', placeholder: 'ad.bsky.social' },
-        { key: 'bskyAppPassword', label: 'Uygulama şifresi', type: 'password', placeholder: 'xxxx-xxxx-xxxx-xxxx' },
-        { key: 'bskyService', label: 'Sunucu (isteğe bağlı)', placeholder: 'https://bsky.social', optional: true },
+        { key: 'bskyHandle', label: 'Handle', placeholder: 'you.bsky.social' },
+        { key: 'bskyAppPassword', label: 'App password', type: 'password', placeholder: 'xxxx-xxxx-xxxx-xxxx' },
+        { key: 'bskyService', label: 'Server', placeholder: 'https://bsky.social', optional: true },
       ],
     } },
 
@@ -93,15 +93,15 @@ export const PLATFORMS = [
 ];
 
 export const KIND_LABEL = {
-  api: 'Otomatik',
-  automation: 'Sekmede otomatik',
-  manual: 'Elle',
+  api: 'Automatic',
+  automation: 'Automatic in a tab',
+  manual: 'Manual',
 };
 
 export const KIND_HELP = {
-  api: 'Resmi API ile arka planda güncellenir. Bir kerelik kurulum gerekir.',
-  automation: 'Sitede oturumun açıkken ayar sayfası açılır, fotoğraf otomatik yüklenir.',
-  manual: 'Ayar sayfası açılır ve fotoğraf indirilir, yüklemeyi sen yaparsın.',
+  api: 'Updated in the background through the official API. Needs a one-time setup.',
+  automation: 'While you’re signed in, the settings page opens and the photo is uploaded automatically.',
+  manual: 'Opens the settings page and downloads the photo. You upload it yourself.',
 };
 
 export function getPlatform(id) {

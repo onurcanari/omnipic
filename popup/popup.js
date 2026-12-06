@@ -37,10 +37,10 @@ const openSetup = (hash = '') => chrome.tabs.create({ url: chrome.runtime.getURL
 function pickFile() { $('#file').click(); }
 
 async function startCrop(file) {
-  if (!file || !file.type.startsWith('image/')) return toast('Bu dosya bir görsel değil.');
+  if (!file || !file.type.startsWith('image/')) return toast('That file is not an image.');
   let bitmap;
   try { bitmap = await createImageBitmap(file); } catch {
-    return toast('Bu görsel açılamadı. HEIC ise önce JPG’ye çevir.');
+    return toast('Couldn’t open this image. If it’s HEIC, convert it to JPG first.');
   }
   const base = Math.max(STAGE / bitmap.width, STAGE / bitmap.height);
   editing = { bitmap, base, zoom: 1, ox: (STAGE - bitmap.width * base) / 2, oy: (STAGE - bitmap.height * base) / 2 };
@@ -98,15 +98,15 @@ async function saveCrop() {
   });
   editing = null;
   await chrome.storage.local.set({ photo: { dataUrl, updatedAt: Date.now(), size: out } });
-  toast('Fotoğraf kaydedildi.');
+  toast('Photo saved.');
 }
 
 function cropView() {
   const e = editing;
   const canvas = h('canvas', { 'aria-hidden': 'true' });
   const stage = h('div', { class: 'stage', tabindex: '0', role: 'application',
-    'aria-label': 'Kırpma alanı. Sürükle ya da ok tuşlarıyla kaydır, artı ve eksi ile yakınlaştır.' }, canvas, h('div', { class: 'mask' }));
-  const slider = h('input', { type: 'range', min: '1', max: '4', step: '0.01', value: String(e.zoom), 'aria-label': 'Yakınlaştırma' });
+    'aria-label': 'Crop area. Drag or use the arrow keys to move, plus and minus to zoom.' }, canvas, h('div', { class: 'mask' }));
+  const slider = h('input', { type: 'range', min: '1', max: '4', step: '0.01', value: String(e.zoom), 'aria-label': 'Zoom' });
   const quality = h('p', { class: 'hint' });
   const redraw = () => {
     drawCrop(canvas);
@@ -114,8 +114,8 @@ function cropView() {
     const side = Math.round(sourceSide());
     quality.className = side < MIN_GOOD ? 'warn' : 'hint';
     quality.textContent = side < MIN_GOOD
-      ? `Çözünürlük düşük (${side}px). Daha büyük bir fotoğraf daha net görünür.`
-      : `Çıktı: ${Math.min(OUTPUT_MAX, side)}×${Math.min(OUTPUT_MAX, side)} px`;
+      ? `Low resolution (${side}px). A larger photo will look sharper.`
+      : `Output: ${Math.min(OUTPUT_MAX, side)}×${Math.min(OUTPUT_MAX, side)} px`;
   };
 
   let drag = null;
@@ -141,13 +141,13 @@ function cropView() {
   slider.addEventListener('input', () => { setZoom(Number(slider.value)); redraw(); });
 
   const view = h('div', { class: 'crop' },
-    h('h2', {}, 'Fotoğrafı ayarla'),
+    h('h2', {}, 'Adjust your photo'),
     stage,
     h('div', { class: 'zoom' }, h('span', { 'aria-hidden': 'true' }, '−'), slider, h('span', { 'aria-hidden': 'true' }, '+')),
     quality,
     h('div', { class: 'actions' },
-      h('button', { class: 'btn', onclick: () => { editing = null; render(); } }, 'Vazgeç'),
-      h('button', { class: 'btn primary', onclick: saveCrop }, 'Kaydet')));
+      h('button', { class: 'btn', onclick: () => { editing = null; render(); } }, 'Cancel'),
+      h('button', { class: 'btn primary', onclick: saveCrop }, 'Save')));
   requestAnimationFrame(() => { redraw(); stage.focus(); });
   return view;
 }
@@ -158,22 +158,22 @@ function photoView() {
   if (!photo) {
     return h('button', { class: 'drop', onclick: pickFile },
       h('div', { class: 'ic', html: ICON.camera }),
-      h('b', {}, 'Profil fotoğrafını seç'),
-      h('span', {}, 'Sürükleyip bırakabilirsin · JPG, PNG, WebP'));
+      h('b', {}, 'Choose your profile photo'),
+      h('span', {}, 'Or drag and drop · JPG, PNG, WebP'));
   }
   const targets = activeTargets();
   const fresh = targets.filter((p) => isUpToDate(p, state.statuses[p.id], photo)).length;
   return h('div', { class: 'current' },
-    h('button', { class: 'avatar', onclick: pickFile, 'aria-label': 'Fotoğrafı değiştir', title: 'Fotoğrafı değiştir' },
+    h('button', { class: 'avatar', onclick: pickFile, 'aria-label': 'Change photo', title: 'Change photo' },
       h('img', { src: photo.dataUrl, alt: '' }), h('span', { class: 'ov', html: ICON.camera })),
     h('div', { class: 'meta' },
-      h('div', { class: 'title' }, 'Profil fotoğrafın'),
+      h('div', { class: 'title' }, 'Your profile photo'),
       h('div', { class: 'sub' }, targets.length
-        ? `${fresh}/${targets.length} platform güncel`
-        : `Seçildi ${relTime(photo.updatedAt)}`),
-      targets.length ? h('div', { class: 'progress-ring', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(targets.length), 'aria-valuenow': String(fresh), 'aria-label': 'Güncel platformlar' },
+        ? `${fresh}/${targets.length} platforms up to date`
+        : `Chosen ${relTime(photo.updatedAt)}`),
+      targets.length ? h('div', { class: 'progress-ring', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(targets.length), 'aria-valuenow': String(fresh), 'aria-label': 'Platforms up to date' },
         Object.assign(h('i'), { style: `width:${(fresh / targets.length) * 100}%` })) : null),
-    h('button', { class: 'btn', onclick: pickFile }, 'Değiştir'));
+    h('button', { class: 'btn', onclick: pickFile }, 'Change'));
 }
 
 // ---- Platforms --------------------------------------------------------------
@@ -185,17 +185,17 @@ const activeTargets = () => enabledPlatforms().filter((p) => p.kind !== 'manual'
 function rowAction(p, status) {
   const label = (verb) => `${p.name}: ${verb}`;
   if (missingSetup(p, state.settings).length) {
-    return h('button', { class: 'btn', onclick: () => openSetup(`#p-${p.id}`) }, 'Kur');
+    return h('button', { class: 'btn', onclick: () => openSetup(`#p-${p.id}`) }, 'Set up');
   }
   if (status?.state === 'pending' && status.tabId) {
-    return h('button', { class: 'btn', onclick: () => send({ type: 'focusTab', tabId: status.tabId }) }, 'Sekmeye git');
+    return h('button', { class: 'btn', onclick: () => send({ type: 'focusTab', tabId: status.tabId }) }, 'Go to tab');
   }
   if (p.kind === 'manual') {
-    return h('button', { class: 'btn ghost icon', html: ICON.external, title: 'Ayar sayfasını aç ve fotoğrafı indir',
-      'aria-label': label('ayar sayfasını aç'), disabled: !state.photo, onclick: () => send({ type: 'openManual', id: p.id }) });
+    return h('button', { class: 'btn ghost icon', html: ICON.external, title: 'Open the settings page and download the photo',
+      'aria-label': label('open settings page'), disabled: !state.photo, onclick: () => send({ type: 'openManual', id: p.id }) });
   }
   const running = status?.state === 'running';
-  return h('button', { class: 'btn ghost icon', html: ICON.sync, title: 'Şimdi güncelle', 'aria-label': label('şimdi güncelle'),
+  return h('button', { class: 'btn ghost icon', html: ICON.sync, title: 'Update now', 'aria-label': label('update now'),
     disabled: !state.photo || running || state.run.active, onclick: () => send({ type: 'sync', id: p.id }) });
 }
 
@@ -205,7 +205,7 @@ function faceView(p) {
   const av = state.avatars[p.id];
   if (!av?.url) return monogram(p, 32);
   const img = h('img', { src: av.url, alt: '', referrerpolicy: 'no-referrer',
-    title: `${p.name} profilindeki fotoğraf · ${relTime(av.at)}` });
+    title: `Photo on your ${p.name} profile · ${relTime(av.at)}` });
   const face = h('span', { class: 'face' }, img, monogram(p, 14));
   img.addEventListener('error', () => face.replaceWith(monogram(p, 32)));
   return face;
@@ -223,7 +223,7 @@ function rowView(p) {
       h('div', { class: 'name' }, p.name, p.hint ? h('small', {}, p.hint) : null),
       h('div', { class: `st tone-${v.tone}${status?.state === 'pending' ? ' no-spin' : ''}` },
         h('i', { html: v.icon, style: 'display:inline-flex' }), h('span', {}, v.label)),
-      signedOut && !busy ? h('div', { class: 'st tone-warn' }, h('span', {}, 'Oturum kapalı, sitede giriş yap')) : null,
+      signedOut && !busy ? h('div', { class: 'st tone-warn' }, h('span', {}, 'Signed out, sign in on the site')) : null,
       v.detail ? h('div', { class: 'detail' }, v.detail) : null),
     h('div', { class: 'act' }, rowAction(p, status)));
 }
@@ -232,23 +232,23 @@ function platformsView() {
   const enabled = enabledPlatforms();
   if (!enabled.length) {
     return h('div', { class: 'empty' },
-      h('b', {}, 'Hangi platformları kullanıyorsun?'),
-      h('p', {}, 'Seçtiğin platformlar burada listelenir.'),
-      h('button', { class: 'btn primary', onclick: () => openSetup() }, 'Platformları seç'));
+      h('b', {}, 'Which platforms do you use?'),
+      h('p', {}, 'The platforms you pick show up here.'),
+      h('button', { class: 'btn primary', onclick: () => openSetup() }, 'Choose platforms'));
   }
   const groups = ['api', 'automation', 'manual']
     .map((kind) => [kind, enabled.filter((p) => p.kind === kind)])
     .filter(([, list]) => list.length);
   const peekBtn = () => h('button', { class: 'peek', disabled: state.peek.active || state.run.active,
-    title: 'Oturumun açık olduğu siteleri bulur, listeye ekler ve her sitedeki mevcut profil fotoğrafını arka planda okur',
-    onclick: () => { send({ type: 'peekAll' }); toast('Oturum açık hesapların bulunuyor, siteler arka planda açılıp kapanacak.'); } },
-  state.peek.active ? 'Bakılıyor…' : 'Hesaplarımı bul');
+    title: 'Finds the sites you’re signed in to, adds them to the list and reads your current photo on each in the background',
+    onclick: () => { send({ type: 'peekAll' }); toast('Finding your signed-in accounts. Sites will open and close in the background.'); } },
+  state.peek.active ? 'Looking…' : 'Find my accounts');
   return h('div', {}, ...groups.map(([kind, list]) => h('div', { class: 'group' },
     h('h3', {}, KIND_LABEL[kind], h('span', { class: 'tools' },
       kind === 'automation' ? peekBtn() : null, h('span', { title: KIND_HELP[kind] }, 'ⓘ'))),
     h('ul', {}, ...list.map(rowView)))),
   h('div', { class: 'group' }, h('button', { class: 'btn ghost', style: 'margin-left:-8px;color:var(--fg-2)', onclick: () => openSetup() },
-    h('i', { html: ICON.plus, style: 'display:inline-flex' }), 'Platform ekle veya kaldır')));
+    h('i', { html: ICON.plus, style: 'display:inline-flex' }), 'Add or remove platforms')));
 }
 
 // ---- Footer -----------------------------------------------------------------
@@ -266,24 +266,24 @@ function footerView() {
     const current = run.current && getPlatform(run.current);
     const waiting = (run.queue || []).map(getPlatform).filter(Boolean);
     return h('div', { class: 'run' },
-      h('div', { class: 'line' }, h('b', {}, 'Güncelleniyor', h('span', { class: 'count' }, `${finished}/${total}`)),
-        h('button', { class: 'btn ghost', onclick: () => send({ type: 'cancelRun' }) }, 'Durdur')),
+      h('div', { class: 'line' }, h('b', {}, 'Updating', h('span', { class: 'count' }, `${finished}/${total}`)),
+        h('button', { class: 'btn ghost', onclick: () => send({ type: 'cancelRun' }) }, 'Stop')),
       h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(finished) },
         Object.assign(h('i'), { style: `width:${(finished / total) * 100}%` })),
       current ? h('div', { class: 'now' }, monogram(current, 20),
-        h('span', {}, `${current.name} güncelleniyor${waiting.length ? ` · ${waiting.length} sırada` : ''}`),
-        statuses[current.id]?.tabId ? h('button', { class: 'btn', onclick: () => send({ type: 'focusTab', tabId: statuses[current.id].tabId }) }, 'Sekmeye git') : null) : null);
+        h('span', {}, `Updating ${current.name}${waiting.length ? ` · ${waiting.length} waiting` : ''}`),
+        statuses[current.id]?.tabId ? h('button', { class: 'btn', onclick: () => send({ type: 'focusTab', tabId: statuses[current.id].tabId }) }, 'Go to tab') : null) : null);
   }
 
   const targets = activeTargets();
   const outdated = targets.filter((p) => !isUpToDate(p, statuses[p.id], state.photo));
   const autos = outdated.filter((p) => p.kind === 'automation').length;
   const btn = h('button', { class: `btn block ${outdated.length ? 'primary' : 'done'}`, disabled: !outdated.length,
-    onclick: () => { send({ type: 'syncAll' }); if (autos) toast('Sekmeler hepsi birden açılıp sırayla güncellenecek, biten kapanacak.'); } },
-  outdated.length ? h('span', {}, `Her yerde güncelle · ${outdated.length}`) : h('span', {}, 'Hepsi güncel'),
+    onclick: () => { send({ type: 'syncAll' }); if (autos) toast('All tabs open at once and update one by one. Each closes when done.'); } },
+  outdated.length ? h('span', {}, `Update everywhere · ${outdated.length}`) : h('span', {}, 'All up to date'),
   outdated.length ? h('i', { html: ICON.arrow, style: 'display:inline-flex' }) : h('i', { html: ICON.check, style: 'display:inline-flex' }));
   return h('div', {}, btn,
-    autos ? h('div', { class: 'note' }, `${autos} platformun sekmesi birlikte açılıp sırayla güncellenecek.`) : null);
+    autos ? h('div', { class: 'note' }, `${autos} platform tabs will open together and update one by one.`) : null);
 }
 
 // ---- Render -----------------------------------------------------------------
@@ -325,5 +325,5 @@ load();
 // check only, no tabs) and add the new ones to the list.
 send({ type: 'detectSessions' }).then((res) => {
   const added = (res?.value?.added || []).map((id) => getPlatform(id)?.name).filter(Boolean);
-  if (added.length) toast(`Oturumun açık olduğu için eklendi: ${added.join(', ')}`);
+  if (added.length) toast(`Added because you’re signed in: ${added.join(', ')}`);
 }).catch(() => {});

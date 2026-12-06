@@ -4,7 +4,7 @@ function waitForTabComplete(tabId, timeoutMs = 30_000) {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       chrome.tabs.onUpdated.removeListener(listener);
-      reject(new Error('Sayfa zamanında yüklenmedi.'));
+      reject(new Error('The page didn’t load in time.'));
     }, timeoutMs);
     function listener(id, info) {
       if (id === tabId && info.status === 'complete') {
@@ -34,7 +34,7 @@ async function openAndInject(platform, active) {
     await waitForTabComplete(tab.id);
     const current = await chrome.tabs.get(tab.id);
     if (loggedOut(platform, current.url)) {
-      const err = new Error(`${platform.name} oturumu açık değil gibi görünüyor. Giriş yapıp tekrar dene.`);
+      const err = new Error(`You don’t seem to be signed in to ${platform.name}. Sign in and try again.`);
       err.loggedOut = true;
       throw err;
     }
@@ -58,12 +58,12 @@ export async function sync({ platform, active = true, autoStart = true }) {
     func: (id, name, auto) => globalThis.omnipicStart(id, name, { autoStart: auto }),
     args: [platform.id, platform.name, autoStart],
   });
-  return { pending: true, tabId, message: autoStart ? 'Sekmede otomatik yükleniyor.' : 'Sırada bekliyor.' };
+  return { pending: true, tabId, message: autoStart ? 'Uploading automatically in a tab.' : 'Waiting in line.' };
 }
 
 export async function start(tabId) {
   const [res] = await chrome.scripting.executeScript({ target: { tabId }, func: () => (globalThis.omnipicGo ? globalThis.omnipicGo() : false) });
-  if (!res?.result) throw new Error('Sekmedeki panel bulunamadı.');
+  if (!res?.result) throw new Error('The panel in the tab wasn’t found.');
 }
 
 // Reads the profile photo the platform currently shows, in a background tab

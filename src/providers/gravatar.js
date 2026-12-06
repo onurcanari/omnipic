@@ -29,5 +29,5 @@ export async function sync({ blob, settings }) {
   });
   if (res.status === 401) await clearToken('gravatar');
   if (!res.ok) throw new Error(`Gravatar ${res.status}: ${await res.text()}`);
-  return 'Gravatar fotoğrafı güncellendi.';
+  return 'Gravatar photo updated.';
 }

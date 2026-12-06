@@ -10,5 +10,5 @@ export async function sync({ blob, settings }) {
   });
   const json = await res.json();
   if (!json.ok) throw new Error(`Slack: ${json.error}`);
-  return 'Slack fotoğrafı güncellendi.';
+  return 'Slack photo updated.';
 }

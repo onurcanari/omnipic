@@ -14,5 +14,5 @@ export async function sync({ blob, settings }) {
     body: form,
   });
   if (!res.ok) throw new Error(`Mastodon ${res.status}: ${await res.text()}`);
-  return 'Mastodon fotoğrafı güncellendi.';
+  return 'Mastodon photo updated.';
 }

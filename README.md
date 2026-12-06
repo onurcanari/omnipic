@@ -1,114 +1,107 @@
 # Omnipic
 
-Profil fotoğrafını tek yerden bütün platformlarda güncelleyen Chrome/Edge eklentisi (Manifest V3).
+A Chrome/Edge extension (Manifest V3) that updates your profile photo on every platform from one place.
 
-Fotoğrafı bir kere seçersin. Eklenti onu kare olarak kırpar (en fazla 1024×1024 JPEG) ve:
+Pick your photo once. The extension crops it to a square (up to 1024×1024 JPEG) and:
 
-| Platform | Yöntem | Kurulum |
+| Platform | Method | Setup |
 |---|---|---|
-| Slack | Resmi API (`users.setPhoto`) | Kendi Slack uygulamanın user token'ı |
-| Microsoft 365 (Teams, Outlook) | Microsoft Graph (`PUT /me/photo/$value`) | Entra ID uygulama kaydı (client ID) |
-| Gravatar | Gravatar REST API v3 (`POST /v3/me/avatars`) | Gravatar geliştirici uygulaması (client ID) |
-| Mastodon | Resmi API (`PATCH /api/v1/accounts/update_credentials`) | Sunucu adresi + `write:accounts` token'ı |
-| Bluesky | AT Protocol (`uploadBlob` + profil kaydı) | Kullanıcı adı + uygulama şifresi |
-| LinkedIn, Facebook, Instagram, X, GitHub, Reddit, Pinterest, TikTok, Discord, WhatsApp Web, Google (YouTube, Gmail) | Açık oturumunda arayüz otomasyonu, **sekmede otomatik** | Gerekmez |
-| Telegram | Ayar sayfasını açar ve fotoğrafı indirir | Gerekmez |
+| Slack | Official API (`users.setPhoto`) | A user token from your own Slack app |
+| Microsoft 365 (Teams, Outlook) | Microsoft Graph (`PUT /me/photo/$value`) | An Entra ID app registration (client ID) |
+| Gravatar | Gravatar REST API v3 (`POST /v3/me/avatars`) | A Gravatar developer app (client ID) |
+| Mastodon | Official API (`PATCH /api/v1/accounts/update_credentials`) | Server address + `write:accounts` token |
+| Bluesky | AT Protocol (`uploadBlob` + profile record) | Handle + app password |
+| LinkedIn, Facebook, Instagram, X, GitHub, Reddit, Pinterest, TikTok, Discord, WhatsApp Web, Google (YouTube, Gmail) | UI automation in your own signed-in session, **automatic in a tab** | None |
+| Telegram | Opens the settings page and downloads the photo | None |
 
-Şifre saklanmaz, sunucu yoktur. Token'lar ve fotoğraf sadece tarayıcının `chrome.storage.local` alanında durur.
+No passwords are stored and there is no server. Tokens and the photo live only in the browser's `chrome.storage.local`.
 
-## Kurulum: bir kere kur, düzeltmeler kendiliğinden gelsin
+## Install: set it up once, fixes arrive on their own
 
-Zip indirmene gerek yok. Klasörü bir kere klonlarsın, sonra her düzeltme kendiliğinden gelir ve eklenti kendini yeniler.
+No zip needed. Clone the folder once; after that every fix arrives by itself and the extension reloads itself.
 
-1. Klonla (Git gerekir; Windows'ta PowerShell'e yapıştır):
+1. Clone (needs Git; on Windows paste into PowerShell):
    ```
    git clone https://github.com/onurcanari/omnipic.git $HOME\omnipic
    ```
-   PR birleştikten sonra `main` dalına geçmek için: `git -C $HOME\omnipic checkout main`.
-2. Chrome'da `chrome://extensions` sayfasını aç, **Geliştirici modu**nu aç, **Paketlenmemiş öğe yükle** deyip `omnipic` klasörünü seç. Bunu sadece bir kere yaparsın.
-3. `omnipic\scripts\otomatik-guncelle.bat` dosyasına çift tıkla (macOS/Linux: `scripts/otomatik-guncelle.sh`). Pencere açık kaldıkça her 20 saniyede bir GitHub'daki yeni düzeltmeleri çeker.
-4. Eklenti, paketlenmemiş yüklendiğinde kendi dosyalarını birkaç saniyede bir kontrol eder. Dosyalar değişince kendini yeniden yükler. Senin bir şey yapmana gerek kalmaz, açık popup veya ayar sayfası varsa sadece kapanıp yeniden açılır.
+2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the `omnipic` folder. You only do this once.
+3. Double-click `omnipic\scripts\otomatik-guncelle.bat` (macOS/Linux: `scripts/otomatik-guncelle.sh`). While the window stays open it pulls new fixes from GitHub every 20 seconds.
+4. When loaded unpacked, the extension checks its own files every few seconds and reloads itself when they change. You don't need to do anything; an open popup or setup page just closes and reopens.
 
-Notlar:
-- Otomatik yenileme sadece "Paketlenmemiş öğe yükle" ile kurulduğunda çalışır. Chrome Web Store sürümünde kapalıdır.
-- Bir "Her yerde güncelle" işlemi sürerken yenileme yapılmaz, işlem bitince yapılır.
-- Pencereyi açık tutmak istemezsen tek seferlik güncelleme için klasörde `git pull` yeterli.
+Notes:
+- Auto-reload only works for "Load unpacked" installs. It is off in the Chrome Web Store version.
+- No reload happens while an "Update everywhere" run is in progress; it waits until the run ends.
+- If you don't want to keep the window open, `git pull` in the folder does a one-off update.
 
-> Eklenti kimliği klasör yoluna göre değişir. Kimliği sabitlemek için `manifest.json` içine bir `key` ekleyebilirsin; Chrome Web Store'a yükleyince de kimlik sabit olur.
+> The extension ID depends on the folder path. Add a `key` to `manifest.json` to pin it; the Chrome Web Store version has a fixed ID too.
 
 ### Slack
-1. https://api.slack.com/apps adresinde **Create New App > From scratch**.
-2. **OAuth & Permissions > User Token Scopes** altına `users.profile:write` ekle.
-3. **Install to Workspace** de, `xoxp-` ile başlayan **User OAuth Token**'ı ayarlara yapıştır.
+1. At https://api.slack.com/apps choose **Create New App > From scratch**.
+2. Under **OAuth & Permissions > User Token Scopes** add `users.profile:write`.
+3. Click **Install to Workspace** and paste the **User OAuth Token** (starts with `xoxp-`) into the setup page.
 
 ### Microsoft 365
-1. https://portal.azure.com > **App registrations > New registration**. Hesap türü olarak “any organizational directory” seç.
-2. **Authentication > Add a platform > Web**, redirect URI olarak eklentinin yönlendirme adresini gir ve **Access tokens (used for implicit flows)** kutusunu işaretle.
-3. **API permissions** altına Microsoft Graph `User.ReadWrite` (delegated) ekle.
-4. **Application (client) ID**'yi ayarlara yapıştır.
+1. https://portal.azure.com > **App registrations > New registration**. Pick "any organizational directory" as the account type.
+2. **Authentication > Add a platform > Web**: enter the extension's redirect URL as the redirect URI and tick **Access tokens (used for implicit flows)**.
+3. Under **API permissions** add Microsoft Graph `User.ReadWrite` (delegated).
+4. Paste the **Application (client) ID** into the setup page.
 
-Not: Graph'ta fotoğraf güncelleme iş/okul hesaplarında çalışır, kişisel Microsoft hesaplarında çalışmaz. Bazı şirketler kullanıcıların fotoğraf değiştirmesini politika ile kapatır.
+Note: Graph photo updates work for work/school accounts only, not personal Microsoft accounts. Some organizations block users from changing their photo by policy.
 
 ### Gravatar
-1. https://gravatar.com/developers adresinde yeni uygulama oluştur, redirect URL olarak eklentinin yönlendirme adresini ekle.
-2. Client ID'yi ayarlara yapıştır. İstersen fotoğrafın atanacağı e-posta adresini de gir.
+1. Create a new application at https://gravatar.com/developers and add the extension's redirect URL.
+2. Paste the Client ID into the setup page. Optionally enter the email address the photo should be assigned to.
 
 ### Mastodon
-Sunucunda **Tercihler > Geliştirme > Yeni uygulama**, sadece `write:accounts` iznini seç, erişim token'ını ve sunucu adresini ayarlara yapıştır. Kaydederken tarayıcı o sunucuya erişim izni ister.
+On your server go to **Preferences > Development > New application**, tick only `write:accounts`, then paste the access token and the server address into the setup page. The browser asks for permission to reach that server when you save.
 
 ### Bluesky
-bsky.app'te **Ayarlar > Gizlilik ve güvenlik > Uygulama şifreleri** ile yeni bir şifre oluştur. Kullanıcı adınla birlikte ayarlara gir. Ana şifreni kullanma. Profilindeki isim, açıklama ve kapak fotoğrafı korunur, sadece avatar değişir.
+On bsky.app create a new password under **Settings > Privacy and security > App passwords** and enter it with your handle. Don't use your main password. Your display name, bio and banner are kept; only the avatar changes.
 
-### Otomasyonlu platformlar (LinkedIn, Facebook, Instagram, X, GitHub, Reddit, Pinterest, TikTok, Discord, WhatsApp Web)
-Kurulum yok, sadece o sitede oturumun açık olmalı. Popup'ta **Senkronla** deyince ilgili ayar sayfası yeni sekmede açılır, sağ üstte bir panel çıkar. **Yükle**'ye bastığında eklenti fotoğraf penceresini açar, dosyayı seçer ve kaydeder. İşletim sisteminin dosya seçme penceresi açılmaz, eklenti dosyayı doğrudan verir. Bir adım bulunamazsa panel bunu söyler, işlemi elle bitirebilirsin.
+### Automated platforms (LinkedIn, Facebook, Instagram, X, GitHub, Reddit, Pinterest, TikTok, Discord, WhatsApp Web, Google)
+No setup; you just need to be signed in to the site. The settings page opens in a tab, a small panel appears in the top right, and the extension opens the photo dialog, hands it the file and saves. The operating system's file picker never opens. If a step can't be found the panel says so and you can finish by hand.
 
-## Kullanım
-1. İlk kurulumda açılan sayfada kullandığın platformları seç. Kurulum isteyenlerin adımları aynı sayfada açılır, yazdıkça kaydedilir.
-2. Araç çubuğundaki Omnipic simgesine tıkla, fotoğrafını seç ya da sürükleyip bırak.
-3. Kırpma ekranında fotoğrafı sürükleyerek ortala, kaydırıcıyla yakınlaştır, **Kaydet** de. Fotoğraf çok küçükse uyarı çıkar.
-4. **Her yerde güncelle**’ye bas. API’li platformlar arka planda aynı anda güncellenir. Otomasyonlu olanların sekmeleri hepsi birden arka planda yüklenir, sonra sırayla öne alınıp güncellenir (siteler gizli sekmede yarıda takılıyor). Fotoğraf yüklenince sekme kendiliğinden kapanır ve sıradaki başlar. Discord gibi bir site robot doğrulaması isterse panel sekmeyi öne getirip senin işaretlemeni bekler. Durdurmak için popup’taki **Durdur**’a bas.
-   Popup her açıldığında tarayıcıda oturumun açık olduğu siteler (giriş çerezine bakarak, sekme açmadan) bulunur ve listeye eklenir; kendin kapattığın platformlar kapalı kalır. Otomasyonlu platformların listesindeki **Hesaplarımı bul**, aynı kontrolü yapıp her sitede şu an görünen profil fotoğrafını da arka planda okuyup listede gösterir (fotoğraf yüklemez).
-5. Her platformun durumu listede görünür: Güncel, Eski fotoğraf, Sekmede yükleniyor, Güncellenemedi (nedeniyle birlikte).
+Recipes match page structure only (data-testid, roles, input types, element order), never visible text, so they work whatever language the site is shown in.
 
-| Fotoğraf seç | Kırp | Güncelleniyor | Hepsi güncel | Koyu tema |
-|---|---|---|---|---|
-| ![](docs/screenshots/popup-empty.png) | ![](docs/screenshots/popup-crop.png) | ![](docs/screenshots/popup-running.png) | ![](docs/screenshots/popup-done.png) | ![](docs/screenshots/popup-dark.png) |
+## Usage
+1. On first run, pick the platforms you use on the setup page. Those that need setup show their steps on the same page, saved as you type.
+2. Click the Omnipic icon in the toolbar and choose or drag in your photo.
+3. In the crop view drag to center, zoom with the slider and press **Save**. You get a warning if the photo is too small.
+4. Press **Update everywhere**. API platforms update in parallel in the background. Automated platforms' tabs all load at once, then are brought to the front and updated one by one (sites stall in hidden tabs). Each tab closes when its upload finishes and the next one starts. If a site like Discord asks for a robot check, the panel brings the tab forward and waits for you to tick it. Press **Stop** in the popup to stop.
+   Every time the popup opens, the sites you're signed in to are found (by checking for their sign-in cookie, without opening tabs) and added to the list; platforms you turned off stay off. **Find my accounts** in the automated list does the same check and also reads the photo each site shows now, in the background (it uploads nothing).
+5. Each platform's status shows in the list: Up to date, Old photo, Uploading in tab, Update failed (with the reason).
 
-Kurulum sayfası ve sitede çıkan durum paneli:
+## Risks and limits
+- **Fragility:** Automation depends on each site's markup and breaks when a site changes. All site steps live in one file, `src/content/recipes.js`.
+- **Terms of service:** The terms of LinkedIn, Facebook, Instagram, X, TikTok and others restrict automation. That's why the extension only opens tabs when you press **Update everywhere** and never touches a site on its own. This part may cause trouble in store review.
+- **Telegram:** The official user API (MTProto) is heavy to use from a browser, so it's "open settings page" for now.
+- **Tokens:** Slack and Mastodon tokens, the Bluesky app password and OAuth tokens are stored unencrypted in the browser (standard for Chrome extensions). Microsoft and Gravatar tokens are short-lived and ask you to sign in again when they expire.
 
-![](docs/screenshots/setup.png)
-![](docs/screenshots/panel.png)
-
-## Riskler ve sınırlar
-- **Kırılganlık:** Otomasyon sitelerin HTML yapısına bağlıdır ve site arayüzü değişince bozulur. Bütün site adımları tek dosyada, `src/content/recipes.js` içinde durur. Tarifler sahte sayfalarla test edildi, gerçek sitelerde ilk kullanımda ayar gerekebilir.
-- **Kullanım şartları:** LinkedIn, Facebook, Instagram, X, TikTok ve diğerlerinin kullanım şartları otomasyonu kısıtlar. Bu yüzden eklenti yalnızca sen **Her yerde güncelle**’ye bastığında sekmeleri açar ve arka planda kendiliğinden hiçbir siteye dokunmaz. Mağaza incelemesinde bu kısım sorun çıkarabilir.
-- **Telegram:** Resmi kullanıcı API'si (MTProto) tarayıcıdan kullanmak için ağır, şimdilik "ayar sayfasını aç" modunda. Google'ın fotoğraf penceresi aynı alan adındaki bir iframe; motor { frame } adımıyla oraya geçiyor.
-- **Token'lar:** Slack, Mastodon token'ları, Bluesky uygulama şifresi ve OAuth token'ları tarayıcıda şifrelenmeden saklanır (Chrome eklentilerinde standart durum). Microsoft ve Gravatar token'ları kısa ömürlüdür, süre dolunca yeniden giriş istenir.
-- **Chrome Web Store:** Yayınlarken `tabs`, `scripting`, `downloads` ve LinkedIn host izninin gerekçesini mağaza formunda açıklaman gerekir. Gizlilik politikası sayfası da istenir.
-
-## Geliştirme
+## Development
 ```
-npm test          # sağlayıcı birim testleri (Node 20+)
-npm run test:e2e  # gerçek Chromium'da eklentiyi yükler; kurulum, kırpma, "Her yerde güncelle" sırası ve iptal akışını LinkedIn, Facebook, X, GitHub sahte sayfalarında test eder, docs/screenshots'ı yeniler (Playwright gerekir)
-npm run test:reload # paketlenmemiş modda dosya değişince eklentinin kendini yenilediğini test eder
-npm run zip       # mağazaya yüklenecek zip
+npm test            # unit tests (Node 20+)
+npm run test:e2e    # loads the extension in real Chromium against mock pages (needs Playwright)
+npm run test:reload # checks that the unpacked extension reloads itself when files change
+npm run zip         # builds omnipic.zip for the Chrome Web Store
+npm run logo        # regenerates the procedural logo and icons (node scripts/logo.mjs [seed])
 ```
 
-### Klasör yapısı
+### Layout
 ```
 manifest.json
-src/background.js        servis çalışanı: senkron, durumlar, mesajlar
-src/lib/                 platform listesi, OAuth, depolama
-src/providers/           API sağlayıcıları + automation.js (sekme açıp betikleri enjekte eder)
-src/content/recipes.js   site başına otomasyon adımları
-src/content/automation.js durum paneli + tarif motoru
-src/content/page-hook.js sitenin dosya seçiciyi açmasını engeller (MAIN world)
-popup/  options/         arayüz (ortak tasarım değişkenleri: src/lib/theme.css, yardımcılar: src/lib/ui.js)
-test/                    birim ve uçtan uca testler
+src/background.js         service worker: sync, statuses, messages
+src/lib/                  platform list, OAuth, storage, shared UI helpers
+src/providers/            API providers + automation.js (opens tabs, injects scripts)
+src/content/recipes.js    per-site automation steps
+src/content/automation.js status panel + recipe engine
+src/content/page-hook.js  stops the site from opening the file picker (MAIN world)
+popup/  options/          UI (design tokens: src/lib/theme.css)
+docs/                     logo, privacy policy, store listing and images
+test/                     unit and end-to-end tests
 ```
 
-### Yeni platform eklemek
-- **Otomasyon:** `src/lib/platforms.js` içine `kind: 'automation'` kaydı (url, hosts), `src/content/recipes.js` içine adımları ekle, alan adını `manifest.json` > `host_permissions`'a yaz.
-- **API:** `src/providers/<id>.js` yaz, `src/background.js` içindeki `API_PROVIDERS`'a ve `platforms.js`'e ekle.
+### Adding a platform
+- **Automation:** add a `kind: 'automation'` entry to `src/lib/platforms.js` (url, hosts), its steps to `src/content/recipes.js`, and the domain to `host_permissions` in `manifest.json`.
+- **API:** write `src/providers/<id>.js` and register it in `API_PROVIDERS` in `src/background.js` and in `platforms.js`.
 
-Sıradaki adaylar: Zoom (`PUT /users/me/picture`), Threads, Snapchat, Twitch, Spotify, Steam, Telegram.
+Next candidates: Zoom (`PUT /users/me/picture`), Threads, Snapchat, Twitch, Spotify, Steam, Telegram.

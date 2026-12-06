@@ -24,12 +24,12 @@ export async function sync({ blob, settings }) {
   const login = await xrpc(service, 'com.atproto.server.createSession', {
     json: { identifier: settings.bskyHandle.replace(/^@/, ''), password: settings.bskyAppPassword },
   });
-  if (!login.ok) throw new Error(`Bluesky giriş: ${login.data.message || login.status}`);
+  if (!login.ok) throw new Error(`Bluesky sign-in: ${login.data.message || login.status}`);
   const { accessJwt: token, did, didDoc } = login.data;
   const pds = didDoc?.service?.find((s) => s.id === '#atproto_pds')?.serviceEndpoint || service;
 
   const upload = await xrpc(pds, 'com.atproto.repo.uploadBlob', { token, body: blob, contentType: blob.type || 'image/jpeg' });
-  if (!upload.ok) throw new Error(`Bluesky yükleme: ${upload.data.message || upload.status}`);
+  if (!upload.ok) throw new Error(`Bluesky upload: ${upload.data.message || upload.status}`);
 
   const current = await xrpc(pds, 'com.atproto.repo.getRecord', {
     token, query: { repo: did, collection: 'app.bsky.actor.profile', rkey: 'self' },
@@ -42,6 +42,6 @@ export async function sync({ blob, settings }) {
       ...(current.ok && current.data.cid ? { swapRecord: current.data.cid } : {}),
     },
   });
-  if (!put.ok) throw new Error(`Bluesky profil: ${put.data.message || put.status}`);
-  return 'Bluesky fotoğrafı güncellendi.';
+  if (!put.ok) throw new Error(`Bluesky profile: ${put.data.message || put.status}`);
+  return 'Bluesky photo updated.';
 }

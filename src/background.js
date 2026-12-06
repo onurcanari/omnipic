@@ -20,23 +20,23 @@ async function okStatus(message) {
 async function syncOne(id, { active = true, autoStart = true } = {}) {
   const platform = getPlatform(id);
   const provider = platform && providerFor(platform);
-  if (!platform || !provider) throw new Error(`Bilinmeyen platform: ${id}`);
+  if (!platform || !provider) throw new Error(`Unknown platform: ${id}`);
 
   const [settings, photo] = await Promise.all([getSettings(), getPhoto()]);
-  if (!photo) throw new Error('Önce bir fotoğraf seç.');
+  if (!photo) throw new Error('Choose a photo first.');
   if (missingSetup(platform, settings).length) {
-    const status = { state: 'needs-setup', message: 'Kurulum gerekli.' };
+    const status = { state: 'needs-setup', message: 'Setup needed.' };
     await setStatus(id, status);
     return status;
   }
 
-  await setStatus(id, { state: 'running', message: 'Güncelleniyor…' });
+  await setStatus(id, { state: 'running', message: 'Updating…' });
   try {
     const blob = await dataUrlToBlob(photo.dataUrl);
     const result = await provider.sync({ blob, settings, photo, platform, active, autoStart });
     const status = result && result.pending
       ? { state: 'pending', message: result.message, tabId: result.tabId }
-      : await okStatus(result || 'Güncellendi.');
+      : await okStatus(result || 'Updated.');
     await setStatus(id, status);
     return status;
   } catch (err) {
@@ -72,7 +72,7 @@ async function checkRunDone() {
 
 async function syncAll() {
   const [settings, photo] = await Promise.all([getSettings(), getPhoto()]);
-  if (!photo) throw new Error('Önce bir fotoğraf seç.');
+  if (!photo) throw new Error('Choose a photo first.');
   const enabled = PLATFORMS.filter((p) => isEnabled(p, settings));
   const targets = enabled.filter((p) => (p.kind === 'api' && !missingSetup(p, settings).length) || p.kind === 'automation');
   const api = targets.filter((p) => p.kind === 'api');
@@ -105,7 +105,7 @@ async function nextAutomation() {
     try {
       await focusTab(s.tabId);
       await automation.start(s.tabId);
-      await setStatus(id, { ...s, message: 'Sekmede otomatik yükleniyor.' });
+      await setStatus(id, { ...s, message: 'Uploading automatically in a tab.' });
       return; // the result message (or the tab closing) moves on
     } catch (e) {
       await setStatus(id, { state: 'error', message: String(e.message || e) });
@@ -127,7 +127,7 @@ async function onAutomationResult(id, ok, message, avatar) {
   const { statuses = {} } = await chrome.storage.local.get('statuses');
   const tabId = statuses[id]?.state === 'pending' ? statuses[id].tabId : null;
   await setStatus(id, ok ? await okStatus(message) : { state: message === 'cancelled' ? 'cancelled' : 'error',
-    message: message === 'cancelled' ? 'İptal edildi.' : message });
+    message: message === 'cancelled' ? 'Cancelled.' : message });
   if (ok && avatar) await setAvatar(id, { url: avatar, loggedIn: true });
   // The tab was opened only for the upload: close it once it worked.
   if (ok && tabId) await chrome.tabs.remove(tabId).catch(() => {});
@@ -140,7 +140,7 @@ chrome.tabs.onRemoved.addListener(async (tabId) => {
   const { statuses = {} } = await chrome.storage.local.get('statuses');
   for (const [id, s] of Object.entries(statuses)) {
     if (s.state === 'pending' && s.tabId === tabId) {
-      await setStatus(id, { state: 'cancelled', message: 'Sekme kapatıldı.' });
+      await setStatus(id, { state: 'cancelled', message: 'Tab closed.' });
       const run = await getRun();
       if (run.active && run.current === id) await nextAutomation();
     }
@@ -199,10 +199,10 @@ async function peekAll() {
 async function openManual(id) {
   const platform = getPlatform(id);
   const photo = await getPhoto();
-  if (!platform?.url) throw new Error('Bu platformun ayar sayfası tanımlı değil.');
+  if (!platform?.url) throw new Error('No settings page is defined for this platform.');
   if (photo) await chrome.downloads.download({ url: photo.dataUrl, filename: 'omnipic-avatar.jpg', saveAs: false });
   await chrome.tabs.create({ url: platform.url, active: true });
-  await setStatus(id, { state: 'manual', message: 'Ayar sayfası açıldı, fotoğraf indirildi.', photoAt: photo?.updatedAt || 0 });
+  await setStatus(id, { state: 'manual', message: 'Settings page opened, photo downloaded.', photoAt: photo?.updatedAt || 0 });
 }
 
 async function focusTab(tabId) {

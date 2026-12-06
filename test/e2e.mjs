@@ -98,7 +98,7 @@ try {
 
   assert.equal(await popup.locator('li.row').count(), 5);
   assert.match(await popup.locator('li.row').first().innerText(), /Kurulum gerekli/);
-  assert.match(await popup.locator('footer').innerText(), /Her yerde güncelle · 4/);
+  assert.match(await popup.locator('footer').innerText(), /Update everywhere · 4/);
   await shot(popup, 'popup-ready');
   console.log('ok popup: 5 chosen platforms listed, CTA targets 4');
 
@@ -136,8 +136,8 @@ try {
     return !run.active && ['linkedin', 'facebook', 'x', 'github'].every((id) => statuses[id]?.state === 'ok');
   });
   await popup.waitForTimeout(300);
-  assert.match(await popup.locator('footer').innerText(), /Hepsi güncel/);
-  assert.match(await popup.locator('.current .sub').innerText(), /4\/4 platform güncel/);
+  assert.match(await popup.locator('footer').innerText(), /All up to date/);
+  assert.match(await popup.locator('.current .sub').innerText(), /4\/4 platforms up to date/);
   await shot(popup, 'popup-done');
   await popup.emulateMedia({ colorScheme: 'dark' });
   await popup.mouse.move(0, 0);

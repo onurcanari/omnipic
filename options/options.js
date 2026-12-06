@@ -62,7 +62,7 @@ function saveField(platform, key, value, savedEl) {
 
 function pill(platform) {
   const missing = missingSetup(platform, settings).length;
-  return h('span', { class: `pill ${missing ? 'warn' : 'ok'}` }, missing ? 'Eksik' : h('span', { html: ICON.check, style: 'display:inline-flex' }), missing ? null : 'Hazır');
+  return h('span', { class: `pill ${missing ? 'warn' : 'ok'}` }, missing ? 'Missing' : h('span', { html: ICON.check, style: 'display:inline-flex' }), missing ? null : 'Ready');
 }
 function updatePill(platform) {
   const old = document.querySelector(`#p-${platform.id} .pill`);
@@ -71,20 +71,20 @@ function updatePill(platform) {
 
 function setupCard(p) {
   const s = p.setup;
-  const saved = h('span', { class: 'saved', 'aria-live': 'polite' }, h('span', { html: ICON.check, style: 'display:inline-flex' }), 'Kaydedildi');
+  const saved = h('span', { class: 'saved', 'aria-live': 'polite' }, h('span', { html: ICON.check, style: 'display:inline-flex' }), 'Saved');
   const body = h('div', { class: 'body' },
     h('ol', {}, ...s.steps.map((step) => h('li', { html: step }))),
     s.note ? h('p', { class: 'note' }, s.note) : null,
-    s.redirect ? h('div', { class: 'field' }, h('label', {}, 'Yönlendirme adresi'),
+    s.redirect ? h('div', { class: 'field' }, h('label', {}, 'Redirect URL'),
       h('div', { class: 'redirect' }, h('code', {}, redirect),
-        h('button', { class: 'btn icon', html: ICON.copy, 'aria-label': 'Yönlendirme adresini kopyala', title: 'Kopyala',
-          onclick: async () => { await navigator.clipboard.writeText(redirect); toast('Kopyalandı'); } }))) : null,
+        h('button', { class: 'btn icon', html: ICON.copy, 'aria-label': 'Copy redirect URL', title: 'Copy',
+          onclick: async () => { await navigator.clipboard.writeText(redirect); toast('Copied'); } }))) : null,
     ...s.fields.map((f) => h('div', { class: 'field' },
-      h('label', { for: `f-${f.key}` }, f.label.replace(/ \(isteğe bağlı\)$/, ''), f.optional ? h('small', {}, ' · isteğe bağlı') : null),
+      h('label', { for: `f-${f.key}` }, f.label, f.optional ? h('small', {}, ' · optional') : null),
       h('input', { id: `f-${f.key}`, type: f.type || 'text', placeholder: f.placeholder || '', autocomplete: 'off', spellcheck: 'false',
         value: settings[f.key] || '', oninput: (e) => saveField(p, f.key, e.target.value, saved) }))),
     h('div', { class: 'row-links' },
-      s.link ? h('a', { href: s.link, target: '_blank', rel: 'noopener' }, 'Ayar sayfasını aç', h('span', { html: ICON.external, style: 'display:inline-flex' })) : null,
+      s.link ? h('a', { href: s.link, target: '_blank', rel: 'noopener' }, 'Open settings page', h('span', { html: ICON.external, style: 'display:inline-flex' })) : null,
       saved));
   return h('details', { class: 'setup', id: `p-${p.id}`, open: missingSetup(p, settings).length > 0 },
     h('summary', {}, monogram(p, 32), h('span', { class: 't' }, p.name, p.hint ? h('small', {}, p.hint) : null), pill(p),
@@ -95,7 +95,7 @@ function setupCard(p) {
 function renderSetups() {
   const list = PLATFORMS.filter((p) => p.setup && settings.enabled[p.id]);
   $('#setups').replaceChildren(...(list.length ? list.map(setupCard)
-    : [h('p', { class: 'empty-note' }, 'Seçtiğin platformların hiçbiri kurulum istemiyor. Bu adımı atlayabilirsin.')]));
+    : [h('p', { class: 'empty-note' }, 'None of the platforms you picked need setup. You can skip this step.')]));
 }
 
 function renderWelcome() {
@@ -107,18 +107,18 @@ $('#pickSuggested').addEventListener('click', async () => {
   SUGGESTED.forEach((id) => { enabled[id] = true; });
   settings = await saveSettings({ enabled });
   renderGroups(); renderSetups(); renderWelcome();
-  toast('Popüler platformlar seçildi');
+  toast('Popular platforms selected');
 });
 
 $('#openPopup').addEventListener('click', async () => {
-  try { await chrome.action.openPopup(); } catch { toast('Araç çubuğundaki Omnipic simgesine tıkla'); }
+  try { await chrome.action.openPopup(); } catch { toast('Click the Omnipic icon in the toolbar'); }
 });
 
 renderGroups();
 renderSetups();
 renderWelcome();
 
-// Deep link from the popup's "Kur" button: #p-<id>
+// Deep link from the popup's "Set up" button: #p-<id>
 const target = location.hash && document.querySelector(location.hash);
 if (target) {
   target.open = true;

@@ -28,12 +28,12 @@ export function monogram(platform, size = 32) {
   return el;
 }
 
-const rtf = new Intl.RelativeTimeFormat('tr', { numeric: 'auto' });
+const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
 export function relTime(ts) {
   if (!ts) return '';
   const s = Math.round((ts - Date.now()) / 1000);
   const abs = Math.abs(s);
-  if (abs < 45) return 'az önce';
+  if (abs < 45) return 'just now';
   if (abs < 3600) return rtf.format(Math.round(s / 60), 'minute');
   if (abs < 86400) return rtf.format(Math.round(s / 3600), 'hour');
   return rtf.format(Math.round(s / 86400), 'day');
@@ -42,20 +42,20 @@ export function relTime(ts) {
 // Maps raw status + context to what the user should see.
 // tone: ok | busy | warn | error | muted
 export function statusView(platform, status, settings, photo) {
-  if (missingSetup(platform, settings).length) return { tone: 'warn', icon: ICON.alert, label: 'Kurulum gerekli' };
+  if (missingSetup(platform, settings).length) return { tone: 'warn', icon: ICON.alert, label: 'Setup needed' };
   const s = status || {};
   switch (s.state) {
-    case 'running': return { tone: 'busy', icon: ICON.sync, label: 'Güncelleniyor…' };
-    case 'pending': return { tone: 'busy', icon: ICON.clock, label: 'Sekmede yükleniyor' };
-    case 'error': return { tone: 'error', icon: ICON.alert, label: 'Güncellenemedi', detail: s.message };
-    case 'cancelled': return { tone: 'muted', icon: ICON.dot, label: s.message || 'İptal edildi' };
+    case 'running': return { tone: 'busy', icon: ICON.sync, label: 'Updating…' };
+    case 'pending': return { tone: 'busy', icon: ICON.clock, label: 'Uploading in tab' };
+    case 'error': return { tone: 'error', icon: ICON.alert, label: 'Update failed', detail: s.message };
+    case 'cancelled': return { tone: 'muted', icon: ICON.dot, label: s.message || 'Cancelled' };
     case 'ok':
     case 'manual':
-      if (photo && (s.photoAt || 0) < photo.updatedAt) return { tone: 'muted', icon: ICON.dot, label: 'Eski fotoğraf' };
+      if (photo && (s.photoAt || 0) < photo.updatedAt) return { tone: 'muted', icon: ICON.dot, label: 'Old photo' };
       return s.state === 'manual'
-        ? { tone: 'muted', icon: ICON.external, label: `Ayar sayfası açıldı · ${relTime(s.at)}` }
-        : { tone: 'ok', icon: ICON.check, label: `Güncel · ${relTime(s.at)}` };
-    default: return { tone: 'muted', icon: ICON.dot, label: 'Henüz güncellenmedi' };
+        ? { tone: 'muted', icon: ICON.external, label: `Settings page opened · ${relTime(s.at)}` }
+        : { tone: 'ok', icon: ICON.check, label: `Up to date · ${relTime(s.at)}` };
+    default: return { tone: 'muted', icon: ICON.dot, label: 'Not updated yet' };
   }
 }
 

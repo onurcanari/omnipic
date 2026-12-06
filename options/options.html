@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Omnipic · Kurulum</title>
+  <title>Omnipic · Setup</title>
   <link rel="stylesheet" href="../src/lib/theme.css">
   <link rel="stylesheet" href="options.css">
 </head>
@@ -12,36 +12,36 @@
     <header class="hero">
       <img src="../icons/icon128.png" alt="" width="48" height="48">
       <div>
-        <h1>Omnipic kurulumu</h1>
-        <p>Fotoğrafını bir kere seç, kullandığın her yerde güncellensin.</p>
+        <h1>Set up Omnipic</h1>
+        <p>Pick your photo once and keep it updated everywhere you use it.</p>
       </div>
     </header>
 
     <div id="welcome" class="banner" hidden>
-      <div><b>Hoş geldin!</b> Başlamak için kullandığın platformları seç. İstediğin zaman değiştirebilirsin.</div>
-      <button class="btn" id="pickSuggested">Popüler olanları seç</button>
+      <div><b>Welcome!</b> Choose the platforms you use to get started. You can change them any time.</div>
+      <button class="btn" id="pickSuggested">Pick popular ones</button>
     </div>
 
     <section aria-labelledby="s1">
-      <h2 id="s1"><span class="num">1</span>Platformlarını seç</h2>
+      <h2 id="s1"><span class="num">1</span>Choose your platforms</h2>
       <div id="groups"></div>
     </section>
 
     <section aria-labelledby="s2" id="connections">
-      <h2 id="s2"><span class="num">2</span>Bağlantıları kur</h2>
-      <p class="lead">Otomatik platformlar bir kerelik bağlantı ister. Bilgiler sadece bu tarayıcıda saklanır, yazdıkça kaydedilir.</p>
+      <h2 id="s2"><span class="num">2</span>Connect accounts</h2>
+      <p class="lead">Automatic platforms need a one-time connection. Details stay in this browser only and save as you type.</p>
       <div id="setups"></div>
     </section>
 
     <section aria-labelledby="s3" id="done">
-      <h2 id="s3"><span class="num">3</span>Hazırsın</h2>
-      <p class="lead">Araç çubuğundaki Omnipic simgesine tıkla (görmüyorsan yapboz simgesinden sabitle), fotoğrafını seç ve <b>Her yerde güncelle</b>’ye bas.</p>
-      <button class="btn primary" id="openPopup">Omnipic’i aç</button>
+      <h2 id="s3"><span class="num">3</span>You’re all set</h2>
+      <p class="lead">Click the Omnipic icon in the toolbar (pin it from the puzzle icon if you don’t see it), choose your photo and press <b>Update everywhere</b>.</p>
+      <button class="btn primary" id="openPopup">Open Omnipic</button>
     </section>
 
     <footer class="privacy">
-      Omnipic şifrelerini saklamaz ve bir sunucuya veri göndermez. Fotoğrafın ve bağlantı bilgilerin yalnızca bu tarayıcının yerel depolamasında durur.
-      Otomasyonlu platformlarda eklenti, sen “Her yerde güncelle”ye basmadan hiçbir sayfaya dokunmaz.
+      Omnipic has no server and sends nothing to its developer. Your photo and connection details stay in this browser’s local storage.
+      On automated platforms the extension touches no page until you press “Update everywhere”.
     </footer>
   </main>
   <div id="toast" role="status" aria-live="polite"></div>

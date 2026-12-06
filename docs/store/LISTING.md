@@ -3,59 +3,60 @@
 ## Name
 Omnipic
 
-## Summary (≤132)
-Profil fotoğrafını tek yerden Slack, Microsoft 365, Gravatar, Bluesky, LinkedIn, Instagram, X, GitHub ve daha fazlasında güncelle.
+## Summary (≤132, same as manifest description)
+Update your profile photo on Slack, Microsoft 365, Gravatar, Bluesky, LinkedIn, Instagram, X, GitHub and more, from one place.
 
 ## Category
-Productivity (Verimlilik)
+Productivity
 
 ## Language
-Türkçe
+English
 
 ## Description
-Profil fotoğrafını bir kere seç, kırp ve kullandığın her yerde tek tıkla güncelle.
+Pick your profile photo once, crop it, and update it everywhere you use it with one click.
 
-Desteklenen platformlar
-• Resmi API ile arka planda: Slack, Microsoft 365 (Teams, Outlook), Gravatar, Mastodon, Bluesky
-• Kendi oturumunda, sekmede otomatik: LinkedIn, Facebook, Instagram, X, GitHub, Reddit, Pinterest, TikTok, Discord, WhatsApp Web, Google (YouTube, Gmail)
-• Elle: Telegram (ayar sayfası açılır, fotoğraf indirilir)
+Supported platforms
+• In the background through official APIs: Slack, Microsoft 365 (Teams, Outlook), Gravatar, Mastodon, Bluesky
+• Automatically in a tab, in your own signed-in session: LinkedIn, Facebook, Instagram, X, GitHub, Reddit, Pinterest, TikTok, Discord, WhatsApp Web, Google (YouTube, Gmail)
+• Manual: Telegram (opens the settings page and downloads the photo)
 
-Nasıl çalışır
-1. Fotoğrafını seç ve dairesel önizlemede kırp.
-2. Popup, tarayıcında oturumun açık olduğu hesapları kendiliğinden bulur.
-3. "Her yerde güncelle"ye bas: API'li platformlar arka planda güncellenir; diğerlerinin ayar sayfaları kendi oturumunda açılır, fotoğraf otomatik yüklenir ve sekme kapanır.
-4. Her platformun yanında, o sitede şu an görünen profil fotoğrafını görürsün.
+How it works
+1. Choose your photo and crop it in the round preview.
+2. The popup finds the accounts you're signed in to in this browser.
+3. Press "Update everywhere": API platforms update in the background; the others open their settings page in your own session, the photo is uploaded automatically and the tab closes.
+4. Next to each platform you see the photo that site shows right now.
 
-Gizlilik
-• Sunucu yok, hesap yok. Fotoğrafın ve bağlantı bilgilerin yalnızca bu tarayıcıda saklanır.
-• Fotoğraf yalnızca seçtiğin platformlara yüklenir.
-• Eklenti, sen düğmeye basmadan hiçbir siteye dokunmaz.
+Works whatever language the sites are shown in: the automation matches page structure, never visible text.
 
-Not: Sitelerde otomatik yükleme, o sitelerin sayfa yapısına bağlıdır; bir site tasarımını değiştirirse ilgili platform güncellenene kadar çalışmayabilir. Bazı siteler kaydederken robot doğrulaması isteyebilir, bu durumda eklenti senin işaretlemeni bekler. Otomasyon, bazı platformların kullanım şartlarıyla çelişebilir; kullanım sorumluluğu sana aittir.
+Privacy
+• No server, no account. Your photo and connection details stay in this browser only.
+• Your photo is uploaded only to the platforms you choose.
+• The extension touches no site until you press a button.
 
-Kaynak kodu: https://github.com/onurcanari/omnipic
+Note: Automatic uploads depend on each site's page structure; if a site changes its design, that platform may not work until it is updated. Some sites may ask for a robot check when saving; the extension then waits for you to tick it. Automation may conflict with some platforms' terms of service; use it at your own discretion.
+
+Source code: https://github.com/onurcanari/omnipic
 
 ## Privacy policy URL
 https://github.com/onurcanari/omnipic/blob/main/docs/PRIVACY.md
 
 ## Single purpose
-Kullanıcının seçtiği tek bir profil fotoğrafını, seçtiği platformlardaki profillerine yüklemek.
+Upload one profile photo chosen by the user to the user's profiles on the platforms they select.
 
 ## Permission justifications
-- storage / unlimitedStorage: Seçilen profil fotoğrafını (yüksek çözünürlüklü görsel), platform seçimlerini, bağlantı bilgilerini ve güncelleme durumlarını yerelde saklamak için.
-- cookies: Hangi sitelerde oturumun açık olduğunu anlamak için yalnızca o sitelerin giriş çerezinin var olup olmadığını kontrol eder; çerez değerleri saklanmaz veya gönderilmez.
-- identity: Microsoft 365 ve Gravatar'a resmi OAuth ile bağlanmak için (chrome.identity.launchWebAuthFlow).
-- scripting: API'si olmayan platformlarda, kullanıcı güncellemeyi başlattığında o sitenin ayar sayfasına fotoğrafı yükleyen betiği eklemek için.
-- tabs: Güncelleme için platformun ayar sayfasını açmak, sırayla öne almak ve bitince kapatmak için.
-- downloads: Otomatik desteklenmeyen platformlarda (Telegram) fotoğrafı kullanıcının elle yükleyebilmesi için indirmek.
-- alarms: Paketlenmemiş geliştirme kurulumunda dosya değişince yeniden yükleme (mağaza kurulumunda çalışmaz).
-- Host permissions: Fotoğrafı yalnızca listelenen platformların resmi API'lerine (slack.com, graph.microsoft.com, api.gravatar.com, bsky.social, Mastodon) ve kullanıcının kendi oturumundaki ayar sayfalarına yüklemek; google.com yalnızca oturum çerezi kontrolü için.
-- Remote code: Hayır. Tüm kod pakette.
+- storage / unlimitedStorage: Stores the chosen profile photo (a high-resolution image), platform choices, connection details and update statuses locally.
+- cookies: Only checks whether each supported site's sign-in cookie exists, to show which sites the user is signed in to. Cookie values are never stored or sent.
+- identity: Connects to Microsoft 365 and Gravatar through their official OAuth flow (chrome.identity.launchWebAuthFlow).
+- scripting: For platforms without an API, injects the script that uploads the photo on that site's settings page, only after the user starts an update.
+- tabs: Opens each platform's settings page for the update, brings it to the front in turn, and closes it when done.
+- downloads: For platforms that can't be automated (Telegram), downloads the photo so the user can upload it by hand.
+- alarms: Reloads the extension when its files change in an unpacked development install (does nothing in the store version).
+- Host permissions: Upload the photo only to the listed platforms' official APIs (slack.com, graph.microsoft.com, api.gravatar.com, bsky.social, Mastodon) and to their settings pages in the user's own session; google.com is used only for the sign-in cookie check.
+- Remote code: No. All code ships in the package.
 
-## Data usage disclosures (for the developer to certify)
-- Collected by the developer: none.
-- Handled locally: personally identifiable info? No. Authentication info: tokens the user enters, stored locally only. Website content: the extension reads page structure on the platforms' settings pages to upload the photo.
-- Not sold, not used for unrelated purposes, not used for creditworthiness.
+## Data usage disclosures
+- Collected by the developer: none. Leave every data type unchecked.
+- Certify all three statements (not sold, not used for unrelated purposes, not used for creditworthiness).
 
 ## Assets
 - Icon: icons/icon128.png

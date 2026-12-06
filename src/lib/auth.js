@@ -22,7 +22,7 @@ export async function implicitToken(id, authUrl, params) {
   const error = fragment.get('error');
   if (error) throw new Error(`${error}: ${fragment.get('error_description') || ''}`.trim());
   const token = fragment.get('access_token');
-  if (!token) throw new Error('Yetkilendirme yanıtında access_token yok.');
+  if (!token) throw new Error('No access_token in the authorization response.');
   const expiresIn = Number(fragment.get('expires_in') || 3600);
   await cacheToken(id, token, Date.now() + expiresIn * 1000);
   return token;
