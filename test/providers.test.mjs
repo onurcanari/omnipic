@@ -158,7 +158,8 @@ test('recipes never match on visible text or localized labels', async () => {
   }
 });
 
-test('manifest fits Chrome Web Store limits', () => {
+test('manifest fits Chrome Web Store limits', async () => {
+  const fs = await import('node:fs');
   const manifest = JSON.parse(fs.readFileSync(new URL('../manifest.json', import.meta.url), 'utf8'));
   assert.ok(manifest.name.length <= 75, `name is ${manifest.name.length} chars`);
   assert.ok(manifest.description.length <= 132, `description is ${manifest.description.length} chars (max 132)`);
